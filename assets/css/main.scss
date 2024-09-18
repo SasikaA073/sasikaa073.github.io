@@ -61,3 +61,23 @@ $max-content-width: {{ site.max_width }};
 ::-webkit-scrollbar {
   display: none !important;
 }
+
+/* Default to light theme */
+#light-theme-image {
+  display: block;
+}
+
+#dark-theme-image {
+  display: none;
+}
+
+/* When dark theme is preferred */
+@media (prefers-color-scheme: dark) {
+  #light-theme-image {
+      display: none;
+  }
+
+  #dark-theme-image {
+      display: block;
+  }
+}
