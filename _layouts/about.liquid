@@ -71,7 +71,15 @@ layout: default
         </h2>
         {% include selected_papers.liquid %}
         {% endif %}
+        
 
+        <!-- Other content -->
+        {% if page.other_content %}
+        <h2>
+            <a href="{{ '/content/' | relative_url }}" style="color: inherit">other content</a>
+        </h2>
+        {% include other_content.liquid %}
+        {% endif %}
 
 
 
@@ -90,7 +98,48 @@ layout: default
             <div class="social">
                 <div class="contact-icons">{% include social.liquid %}</div>
 
-                <div class="contact-note">{{ site.contact_note }}</div>
+            <div class="contact-note" style="font-size: 1rem !important;">
+                    You can contact me through<button id="copy-button" onclick="copyEmail()" class="copy-btn">
+    <b><span id="email">amarasingheywsp.21@uom.lk</span></b> <i class="fas fa-copy"></i> 
+</button>
+                    
+                    
+                </div>
+            
+                <!-- Add styles -->
+                <style>
+                    .copy-btn {
+                        background-color: #1c1c1d; /* Initial background color (Bootstrap primary blue or any color) */
+                        border: none; /* Remove borders */
+                        border-radius: 1px; /* Rounded corners */
+                        padding: 5px 5px; /* Add padding for better look */
+                        color: white; /* Text color */
+                        cursor: pointer; /* Change cursor on hover */
+                        font-size: 16px; /* Adjust font size */
+                        transition: background-color 0.3s ease; /* Smooth transition on hover */
+                    }
+
+                    .copy-btn:hover {
+                        background-color: #2698ba; /* Change to the hover color */
+                    }
+
+                    .copy-btn:focus {
+                        outline: none; /* Remove outline when the button is focused */
+                    }
+                </style>
+
+                <script>
+                function copyEmail() {
+                    const email = document.getElementById('email').innerText;
+
+                    navigator.clipboard.writeText(email).then(() => {
+                        alert('Email address copied to clipboard!');
+                    }).catch(err => {
+                        console.error('Failed to copy: ', err);
+                    });
+                }
+                </script>
+
             </div>
             {% endif %}
     </article>
