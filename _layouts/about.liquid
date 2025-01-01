@@ -1,218 +1,249 @@
----
-layout: default
----
-<div class="post">
-    <header class="post-header">
-        <h1 class="post-title">
-            {% if site.title == 'blank' %}
-            <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-            {{ site.last_name }}
-            {% else %}
-            {{ site.title }}
-            {% endif %}
-        </h1>
-        <p class="desc">{{ page.subtitle }}</p>
-    </header>
-
-    <article>
-        {% if page.profile %}
-        <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-            {% if page.profile.image %}
-            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-            {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-            {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-            rounded' %}
-            {% endif %}
-            {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px,
-            (min-width: 576px)
-            30vw, 95vw"{% endcapture %}
-            {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes
-            alt=page.profile.image
-            cache_bust=true
-            %}
-            {% endif %}
-            {% if page.profile.more_info %}
-            <div class="more-info">{{ page.profile.more_info }}</div>
-            {% endif %}
-        </div>
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+    {% if page.redirect %}
+        {% if page.redirect == true %}
+          {% assign redirect = site.baseurl | append: '/' %}
+        {% elsif page.redirect contains '://' %}
+          {% assign redirect = page.redirect %}
+        {% else %}
+          {% assign redirect = page.redirect | relative_url %}
         {% endif %}
+        <meta http-equiv="refresh" content="3; url={{ redirect }}">
+    {% endif %}
+    {% include head.liquid %}
 
 
+    <style>
+        /* Main layout containers */
+.main-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+}
 
+.content-section {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
 
-        <div class="clearfix">{{ content }}</div>
+/* Timeline container styling */
+.timeline-container {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background: #757373;
+    padding: 2rem 0;
+    margin-top: 0.5rem;
+    margin-bottom: 3rem;
+}
 
+.logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 0rem;
+}
 
+.logo-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
 
-       
-        <!-- News -->
-        {% if page.news and site.announcements.enabled %}
-        <h2>
-            <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-        </h2>
-        {% include news.liquid limit=true %}
-        {% endif %}
+.logo-item img {
+   
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
 
-        <!-- Latest posts -->
-        {% if page.latest_posts %}
-        <h2>
-            <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-        </h2>
-        {% include latest_posts.liquid %}
-        {% endif %}
+.logo-item:hover img {
+    filter: brightness(1.5);
+}
 
-        <!-- Selected papers -->
-        {% if page.selected_papers %}
-        <h2>
-            <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-        </h2>
-        {% include selected_papers.liquid %}
-        {% endif %}
-        
+/* News section styling */
+.news-section {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
 
-        <!-- Other content -->
-        {% if page.other_content %}
-        <h2>
-            <a href="{{ '/content/' | relative_url }}" style="color: inherit">other content</a>
-        </h2>
-        {% include other_content.liquid %}
-        {% endif %}
+.copy-btn {
+    background-color: #1c1c1d;
+    border: none;
+    border-radius: 1px;
+    padding: 5px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
 
+.copy-btn:hover {
+    background-color: #2698ba;
+}
 
+    </style>
+</head>
 
+<!-- Body -->
+<body>
+    <!-- Header: Navigation bar -->
+    {% include header.liquid %}
 
+    <div class="post container mt-5" role="main">
+        <header class="post-header">
+            <h1 class="post-title">
+                {% if site.title == 'blank' %}
+                    <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+                    {{ site.last_name }}
+                {% else %}
+                    {{ site.title }}
+                {% endif %}
+            </h1>
+            <p class="desc">{{ page.subtitle }}</p>
+        </header>
 
-
-
-
-        
-
-
-
-
-            <!-- Social -->
-            {% if page.social %}
-            <div class="social">
-                <div class="contact-icons">{% include social.liquid %}</div>
-
-            <div class="contact-note" style="font-size: 1rem !important;">
-                    You can contact me through<button id="copy-button" onclick="copyEmail()" class="copy-btn">
-    <b><span id="email">amarasingheywsp.21@uom.lk</span></b> <i class="fas fa-copy"></i> 
-</button>
-                    
-                    
+        <article>
+            {% if page.profile %}
+                <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
+                    {% if page.profile.image %}
+                        {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+                        {% if page.profile.image_circular %}
+                            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+                        {% else %}
+                            {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+                        {% endif %}
+                        {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px) 30vw, 95vw"{% endcapture %}
+                        {%
+                            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image cache_bust=true
+                        %}
+                    {% endif %}
+                    {% if page.profile.more_info %}
+                        <div class="more-info">{{ page.profile.more_info }}</div>
+                    {% endif %}
                 </div>
-            
-                <!-- Add styles -->
-                <style>
-                    .copy-btn {
-                        background-color: #1c1c1d; /* Initial background color (Bootstrap primary blue or any color) */
-                        border: none; /* Remove borders */
-                        border-radius: 1px; /* Rounded corners */
-                        padding: 5px 5px; /* Add padding for better look */
-                        color: white; /* Text color */
-                        cursor: pointer; /* Change cursor on hover */
-                        font-size: 16px; /* Adjust font size */
-                        transition: background-color 0.3s ease; /* Smooth transition on hover */
-                    }
-
-                    .copy-btn:hover {
-                        background-color: #2698ba; /* Change to the hover color */
-                    }
-
-                    .copy-btn:focus {
-                        outline: none; /* Remove outline when the button is focused */
-                    }
-                </style>
-
-                <script>
-                function copyEmail() {
-                    const email = document.getElementById('email').innerText;
-
-                    navigator.clipboard.writeText(email).then(() => {
-                        alert('Email address copied to clipboard!');
-                    }).catch(err => {
-                        console.error('Failed to copy: ', err);
-                    });
-                }
-                </script>
-
-            </div>
             {% endif %}
-    </article>
-    <div class="container-fluid" style="">
 
-    <div class="row">
-        <div class="col">
+            <div class="clearfix">{{ content }}</div>
+        </article>
+    </div>
 
-            <div class="level-item has-text-centered">
-                <div>
-                    <p class="heading pb-2">
-                        {% comment %} <b>UoM</b><br> {% endcomment %}
-                        {% comment %} July 2022 - Present {% endcomment %}
-                    </p>
-                    <a class="image is-96x144 text-decoration-none" target="_blank"
-                        href="https://uom.lk/">
-                        <img id="uom" height="100px"
-                        style="filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.7));"
-                            src="../assets/img/Bio/uom.png"></a>
-                </div>
+    <!-- Logo Timeline -->
+    <div class="timeline-container">
+        <div class="logo-grid" style="">
+            <div class="logo-item">
+                <a href="https://computing.smu.edu.sg/people/staff/research-staffvisitor" target="_blank">
+                    <img src="https://computing.smu.edu.sg/themes/smubase_5g/assets/site-headers/logo-smu-d.svg?revised=20240229" alt="SMU"
+                     height="100px"
+                     style="filter: drop-shadow(0 0 2px rgba(244, 244, 244, 0.7));">
+                </a>
             </div>
 
-        </div>
-        <div class="col">
+            <div class="logo-item">
+                <a class="image is-96x144 text-decoration-none" target="_blank"
+                href="https://uom.lk/">
+                <img id="uom" height="100px" 
+     style="filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.7));"
+     src="../assets/img/Bio/uom.png">
 
-          
+            </div>
 
-            <div class="level-item has-text-centered">
-                <div>
-                    <p class="heading pb-2">
-                        {% comment %} <b>ENTC</b><br> {% endcomment %}
-                        {% comment %} July 2022 - Present {% endcomment %}
-                    </p>
-                    <a class="image is-96x144 text-decoration-none" target="_blank"
+            <div class="logo-item">
+                <a class="image is-96x144 text-decoration-none" target="_blank"
                         href="https://ent.uom.lk/">
-                        <img id="entc" width="150px" 
-                        style="padding-top: 25px !important; filter: drop-shadow(0 0 3px rgba(0, 0, 0, 1));"
+                        <img id="entc" height="100px" 
+                        style="padding-top: 10px !important; filter: drop-shadow(0 0 3px rgba(0, 0, 0, 1));"
      src="https://ent.uom.lk/wp-content/uploads/2021/07/logo-entc-copy.png">
                    </a>
-                </div>
             </div>
 
-
-        </div>
-        <div class="col">
-
-        <div class="level-item has-text-centered">
-          <div>
-              <p class="heading pb-2">
-                  {% comment %} <b>IEEE SPS</b><br> {% endcomment %}
-                  {% comment %} July 2022 - Present {% endcomment %}
-                  {% comment %} "/assets/img/ieee-sps-uom.jpg" {% endcomment %}
-                  </p>
-                  <a class="image is-96x144 text-decoration-none" target="_blank"
-                  href="https://edu.ieee.org/lk-uomsps/">
-
-
-                    <img src="../assets/img/Bio/cropped-sps-web-banner-3.png" alt="Dark Theme Image" width="300px" style="padding-top: 10px !important;  filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 1));">
-
-
-                  
-                  
-             
-               </a>
-               
-          </div>
-      </div>
-
-
+            <div class="logo-item">
+                <a href="https://edu.ieee.org/lk-uomsps/" target="_blank">
+                    <img src="../assets/img/Bio/cropped-sps-web-banner-3.png" alt="IEEE SPS" height="100px">
+                </a>
+            </div>
         </div>
     </div>
 
+    <!-- News items -->
+    <div class="post container mt-5">
+        <article>
+            {% if page.news and site.announcements.enabled %}
+                <h2>
+                    <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
+                </h2>
+                {% include news.liquid limit=true %}
+            {% endif %}
 
-</div>
+            {% if site.latest_posts.enabled %}
+                <h2>
+                    <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
+                </h2>
+                {% include latest_posts.liquid %}
+            {% endif %}
 
-</div>
+            {% if page.selected_papers %}
+                <h2>
+                    <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
+                </h2>
+                {% include selected_papers.liquid %}
+            {% endif %}
+
+            {% if page.social %}
+                <div class="social">
+                    <div class="contact-icons">{% include social.liquid %}</div>
+                    <div class="contact-note">{{ site.contact_note }}</div>
+                </div>
+            {% endif %}
+
+            {% if site.newsletter.enabled and site.footer_fixed %}
+                {% include newsletter.liquid center=true %}
+            {% endif %}
+        </article>
+    </div>
+
+    <!-- Footer -->
+    {% include footer.liquid %}
+
+    <!-- JavaScripts -->
+    <script>
+        function copyEmail() {
+            const email = document.getElementById('email').innerText;
+            navigator.clipboard.writeText(email)
+                .then(() => alert('Email copied to clipboard!'))
+                .catch(err => console.error('Failed to copy:', err));
+        }
+    </script>
+
+    {% include scripts/jquery.liquid %}
+    {% include scripts/bootstrap.liquid %}
+    {% include scripts/masonry.liquid %}
+    {% include scripts/mermaid.liquid %}
+    {% include scripts/diff2html.liquid %}
+    {% include scripts/leaflet.liquid %}
+    {% include scripts/chartjs.liquid %}
+    {% include scripts/echarts.liquid %}
+    {% include scripts/vega.liquid %}
+    {% include scripts/tikzjax.liquid %}
+    {% include scripts/misc.liquid %}
+    {% include scripts/badges.liquid %}
+    {% include scripts/mathjax.liquid %}
+    {% include scripts/analytics.liquid %}
+    {% include scripts/progressBar.liquid %}
+    {% include scripts/wechatModal.liquid %}
+    {% include scripts/imageLayouts.liquid %}
+</body>
+</html>

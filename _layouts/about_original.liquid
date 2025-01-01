@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <!-- Head -->
+  <head>
+    {% if page.redirect %}
+      {% if page.redirect == true %}
+        {% assign redirect = site.baseurl | append: '/' %}
+      {% elsif page.redirect contains '://' %}
+        {% assign redirect = page.redirect %}
+      {% else %}
+        {% assign redirect = page.redirect | relative_url %}
+      {% endif %}
+      <meta http-equiv="refresh" content="3; url={{ redirect }}">
+    {% endif %}
+    {% include head.liquid %}
+  </head>
+
+  <!-- Body -->
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+    <!-- Header -->
+    {% include header.liquid %}
+
+    <!-- Content -->
+    <div class="container mt-5" role="main">
+      {% if page.toc and page.toc.sidebar %}
+        {% if page.toc.sidebar == 'right' %}
+          <div class="row">
+            <!-- main content area -->
+            <div class="col-sm-9">{{ content }}</div>
+            <!-- sidebar, which will move to the top on a small screen -->
+            <div class="col-sm-3">
+              <nav id="toc-sidebar" class="sticky-top"></nav>
+            </div>
+          </div>
+        {% else %}
+          <div class="row">
+            <!-- sidebar, which will move to the top on a small screen -->
+            <div class="col-sm-3">
+              <nav id="toc-sidebar" class="sticky-top"></nav>
+            </div>
+            <!-- main content area -->
+            <div class="col-sm-9">{{ content }}</div>
+          </div>
+        {% endif %}
+      {% else %}
+        {{ content }}
+      {% endif %}
+    </div>
+
+
+    <div class="timeline-container">
+      <div class="logo-grid">
+          <div class="logo-item">
+              <div class="timeline-header">SMU</div>
+              <a href="https://computing.smu.edu.sg/people/staff/research-staffvisitor" target="_blank">
+                  <img src="https://computing.smu.edu.sg/themes/smubase_5g/assets/site-headers/logo-smu-d.svg?revised=20240229" alt="SMU">
+              </a>
+          </div>
+          
+          <div class="logo-item">
+              <div class="timeline-header">UNIVERSITY OF MORATUWA</div>
+              <a href="https://uom.lk/" target="_blank">
+                  <img src="../assets/img/Bio/uom.png" alt="UOM">
+              </a>
+          </div>
+          
+          <div class="logo-item">
+              <div class="timeline-header">ENTC</div>
+              <a href="https://ent.uom.lk/" target="_blank">
+                  <img src="https://ent.uom.lk/wp-content/uploads/2021/07/logo-entc-copy.png" alt="ENTC">
+              </a>
+          </div>
+          
+          <div class="logo-item">
+              <div class="timeline-header">IEEE SPS UOM</div>
+              <a href="https://edu.ieee.org/lk-uomsps/" target="_blank">
+                  <img src="../assets/img/Bio/cropped-sps-web-banner-3.png" alt="IEEE SPS">
+              </a>
+          </div>
+      </div>
+  </div>
+
+
+  <div class="post">
+    <header class="post-header">
+        <h1 class="post-title">
+            {% if site.title == 'blank' %}
+            <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+            {{ site.last_name }}
+            {% else %}
+            {{ site.title }}
+            {% endif %}
+        </h1>
+        <p class="desc">{{ page.subtitle }}</p>
+    </header>
+
+    <article>
+        {% if page.profile %}
+        <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
+            {% if page.profile.image %}
+            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+            {% if page.profile.image_circular %}
+            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+            {% else %}
+            {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+            {% endif %}
+            {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px,
+            (min-width: 576px) 30vw, 95vw"{% endcapture %}
+            {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes
+            alt=page.profile.image cache_bust=true %}
+            {% endif %}
+            {% if page.profile.more_info %}
+            <div class="more-info">{{ page.profile.more_info }}</div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="clearfix">{{ content }}</div>
+
+        <!-- News -->
+        {% if page.news and site.announcements.enabled %}
+        <h2><a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a></h2>
+        {% include news.liquid limit=true %}
+        {% endif %}
+
+        <!-- Latest posts -->
+        {% if page.latest_posts %}
+        <h2><a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a></h2>
+        {% include latest_posts.liquid %}
+        {% endif %}
+
+        <!-- Selected papers -->
+        {% if page.selected_papers %}
+        <h2><a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a></h2>
+        {% include selected_papers.liquid %}
+        {% endif %}
+
+        <!-- Other content -->
+        {% if page.other_content %}
+        <h2><a href="{{ '/content/' | relative_url }}" style="color: inherit">other content</a></h2>
+        {% include other_content.liquid %}
+        {% endif %}
+
+        <!-- Social -->
+        {% if page.social %}
+        <div class="social">
+            <div class="contact-icons">{% include social.liquid %}</div>
+            <div class="contact-note" style="font-size: 1rem !important;">
+                You can contact me through
+                <button id="copy-button" onclick="copyEmail()" class="copy-btn">
+                    <b><span id="email">sasikayw@smu.edu.sg</span></b> <i class="fas fa-copy"></i>
+                </button>
+            </div>
+        </div>
+        {% endif %}
+    </article>
+
+    <style>
+    .timeline-container {
+        width: 100% !important  ;
+        background: #1a1a1a;
+        padding: 2rem 0;
+        margin: 2rem 0;
+    }
+    
+    .timeline-header {
+        color: #999;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        text-align: center;
+        font-weight: 500;
+    }
+    
+    .timeline-dates {
+        color: #666;
+        font-size: 0.8rem;
+        margin-top: 0.5rem;
+        text-align: center;
+    }
+    
+    .logo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        align-items: center;
+        max-width: 100%;
+        padding: 0 2rem;
+    }
+    
+    .logo-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .logo-item img {
+        height: 60px;
+        width: auto;
+        object-fit: contain;
+        filter: brightness(0.9);
+        transition: filter 0.3s;
+    }
+    
+    .logo-item:hover img {
+        filter: brightness(1.5);
+    }
+
+    .copy-btn {
+        background-color: #1c1c1d;
+        border: none;
+        border-radius: 1px;
+        padding: 5px 5px;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s ease;
+    }
+
+    .copy-btn:hover {
+        background-color: #2698ba;
+    }
+
+    .copy-btn:focus {
+        outline: none;
+    }
+    </style>
+
+
+
+    <script>
+    function copyEmail() {
+        const email = document.getElementById('email').innerText;
+        navigator.clipboard.writeText(email).then(() => {
+            alert('Email address copied to clipboard!');
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+        });
+    }
+    </script>
+</div>
+
+
+
+    <!-- Footer -->
+    {% include footer.liquid %}
+
+    <!-- JavaScripts -->
+    {% include scripts/jquery.liquid %}
+    {% include scripts/bootstrap.liquid %}
+    {% include scripts/masonry.liquid %}
+    {% include scripts/mermaid.liquid %}
+    {% include scripts/diff2html.liquid %}
+    {% include scripts/leaflet.liquid %}
+    {% include scripts/chartjs.liquid %}
+    {% include scripts/echarts.liquid %}
+    {% include scripts/vega.liquid %}
+    {% include scripts/tikzjax.liquid %}
+    {% include scripts/misc.liquid %}
+    {% include scripts/badges.liquid %}
+    {% include scripts/mathjax.liquid %}
+    {% include scripts/analytics.liquid %}
+    {% include scripts/progressBar.liquid %}
+    {% include scripts/wechatModal.liquid %}
+    {% include scripts/imageLayouts.liquid %}
+  </body>
+</html>
+
+
+
+
+
