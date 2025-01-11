@@ -1,17 +1,17 @@
----
+<!-- --- -->
 title: "🌸 Flower Images Classifier"
 date: 2023-02-16T21:21:32+05:30
-draft: false
+draft: true
 tags : ['Python','PyTorch']
 
 layout: page
 description: Finetuned model with backbone of VGG16 & Resnet to classify 102 classes of flower images
 # img: assets/img/flower-classifier-bg.png
-importance: 4
+importance: 3
 category: "Data + Machine Learning"
 giscus_comments: false
 github: https://github.com/SasikaA073/flower-classifier-m
----
+<!-- --- -->
 
 >This is my final project in the AI programming with Python Nanodegree program by Udacity. You can find the complete project repository here.
 

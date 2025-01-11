@@ -266,12 +266,13 @@
         <div class="clearfix">
 <div class="magic">On a mission to change how cameras see the world
 </div>
+<p>I am a 3<sup>rd</sup> year Electronic and Telecommunication Engineering undergraduate at the <a href="https://uom.lk" rel="external nofollow noopener" target="_blank">University of Moratuwa</a>.</p>
 
-<p>I am a 3<sup>rd</sup> year Electronic and Telecommunication Engineering undergraduate of <a href="https://uom.lk" rel="external nofollow noopener" target="_blank">University of Moratuwa</a>. My research interests are <strong>Deep Learning</strong>, <strong>Embedded Systems</strong>, <strong>Computer Vision</strong>, and <strong>Computational Photography</strong>.</p>
+<p>I am passionate about working at the intersection of <strong>Computer Vision</strong>, <strong>Deep Learning</strong>, <strong>Embedded Systems</strong> with a strong interest in <strong>Computational Photography</strong> and <strong>Computer Graphics</strong>.</p>
 
-<p>During my free time, I like to go for photowalks and hiking. I regularly post my photos on my photography portfolio. You can find them <a href="https://instagram.com/random_captures_of_my_life" rel="external nofollow noopener" target="_blank">here</a></p>
+<p>In my free time, I enjoy going on photowalks and hiking. I regularly share my photos on my photography portfolio, which you can find <a href="https://instagram.com/random_captures_of_my_life" rel="external nofollow noopener" target="_blank">here</a>.</p>
 
-<p>I also currently serve as the Assistant Webmaster in <a href="https://edu.ieee.org/lk-uomsps/" rel="external nofollow noopener" target="_blank">IEEE Signal Processing Society - University of Moratuwa Student Chapter</a>.</p>
+<p>I also currently serve as the Assistant Webmaster for the <a href="https://edu.ieee.org/lk-uomsps/" rel="external nofollow noopener" target="_blank">IEEE Signal Processing Society - University of Moratuwa Student Chapter</a>.</p>
 </div>
 
 
@@ -341,7 +342,10 @@
 
         <!-- Selected papers -->
         
+        
 
+        <!-- Other content -->
+        
 
 
 
@@ -408,7 +412,48 @@
 
 </div>
 
-                <div class="contact-note">You can contact me through amarasingheywsp.21@uom.lk</div>
+            <div class="contact-note" style="font-size: 1rem !important;">
+                    You can contact me through<button id="copy-button" onclick="copyEmail()" class="copy-btn">
+    <b><span id="email">amarasingheywsp.21@uom.lk</span></b> <i class="fas fa-copy"></i> 
+</button>
+                    
+                    
+                </div>
+            
+                <!-- Add styles -->
+                <style>
+                    .copy-btn {
+                        background-color: #1c1c1d; /* Initial background color (Bootstrap primary blue or any color) */
+                        border: none; /* Remove borders */
+                        border-radius: 1px; /* Rounded corners */
+                        padding: 5px 5px; /* Add padding for better look */
+                        color: white; /* Text color */
+                        cursor: pointer; /* Change cursor on hover */
+                        font-size: 16px; /* Adjust font size */
+                        transition: background-color 0.3s ease; /* Smooth transition on hover */
+                    }
+
+                    .copy-btn:hover {
+                        background-color: #2698ba; /* Change to the hover color */
+                    }
+
+                    .copy-btn:focus {
+                        outline: none; /* Remove outline when the button is focused */
+                    }
+                </style>
+
+                <script>
+                function copyEmail() {
+                    const email = document.getElementById('email').innerText;
+
+                    navigator.clipboard.writeText(email).then(() => {
+                        alert('Email address copied to clipboard!');
+                    }).catch(err => {
+                        console.error('Failed to copy: ', err);
+                    });
+                }
+                </script>
+
             </div>
             
     </article>
@@ -490,13 +535,6 @@
       
       Amarasinghe. 
       
-      
-        <br>
-        <!-- Added this line -->
-        <small>
-          <i>Last updated: September 18, 2024
-          </i>
-        </small>
       
     </div>
   </footer>
