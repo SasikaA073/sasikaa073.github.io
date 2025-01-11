@@ -218,6 +218,164 @@
                 {% include selected_papers.liquid %}
             {% endif %}
 
+            {% if page.visualizations %}
+                <h2>
+                    <a href="{{ '/visualizations/' | relative_url }}" style="color: inherit">Visualization Tools</a>
+                </h2>
+
+                <div>
+                    <div class="card-container" onclick="window.open('https://sasikaa073.github.io/web-tsne-viewer-m/', '_blank')">
+                      <div class="card">
+                        <div class="front-content">
+                          <div class="icon-container">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="width: 60px; height: 60px; margin-bottom: 10px;">
+                              <!-- Nodes -->
+                              <circle cx="20" cy="25" r="5" fill="#f89b29"/>
+                              <circle cx="20" cy="50" r="5" fill="#f89b29"/>
+                              <circle cx="20" cy="75" r="5" fill="#f89b29"/>
+                              
+                              <!-- Hidden layer -->
+                              <circle cx="50" cy="30" r="5" fill="#fa6b56"/>
+                              <circle cx="50" cy="50" r="5" fill="#fa6b56"/>
+                              <circle cx="50" cy="70" r="5" fill="#fa6b56"/>
+                              
+                              <!-- Output layer -->
+                              <circle cx="80" cy="40" r="5" fill="#ff0f7b"/>
+                              <circle cx="80" cy="60" r="5" fill="#ff0f7b"/>
+                              
+                              <!-- Connections -->
+                              <g stroke-width="1" stroke-opacity="0.6">
+                                <!-- Input to hidden connections -->
+                                <line x1="25" y1="25" x2="45" y2="30" stroke="#f89b29"/>
+                                <line x1="25" y1="25" x2="45" y2="50" stroke="#f89b29"/>
+                                <line x1="25" y1="25" x2="45" y2="70" stroke="#f89b29"/>
+                                
+                                <line x1="25" y1="50" x2="45" y2="30" stroke="#fa6b56"/>
+                                <line x1="25" y1="50" x2="45" y2="50" stroke="#fa6b56"/>
+                                <line x1="25" y1="50" x2="45" y2="70" stroke="#fa6b56"/>
+                                
+                                <line x1="25" y1="75" x2="45" y2="30" stroke="#ff0f7b"/>
+                                <line x1="25" y1="75" x2="45" y2="50" stroke="#ff0f7b"/>
+                                <line x1="25" y1="75" x2="45" y2="70" stroke="#ff0f7b"/>
+                                
+                                <!-- Hidden to output connections -->
+                                <line x1="55" y1="30" x2="75" y2="40" stroke="#f89b29"/>
+                                <line x1="55" y1="30" x2="75" y2="60" stroke="#f89b29"/>
+                                
+                                <line x1="55" y1="50" x2="75" y2="40" stroke="#fa6b56"/>
+                                <line x1="55" y1="50" x2="75" y2="60" stroke="#fa6b56"/>
+                                
+                                <line x1="55" y1="70" x2="75" y2="40" stroke="#ff0f7b"/>
+                                <line x1="55" y1="70" x2="75" y2="60" stroke="#ff0f7b"/>
+                              </g>
+                            </svg>
+                          </div>
+                          <p>t-SNE Visualizer <br>
+                          for<br>
+                          Image Data</p>
+                        </div>
+                        <div class="content">
+                          <p class="heading">t-SNE Visualizer for Image Data</p>
+                          <p>
+                            A web-based tool for visualizing high-dimensional data using t-SNE for any image dataset. I wanted to explore the patterns and colors that photographers and artists use in their images.
+                            (<magic>3js</magic>)
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <style>
+                      /* Your existing styles remain the same */
+                      .card-container {
+                        width: 300px;
+                        height: 300px;
+                        position: relative;
+                        border-radius: 10px;
+                        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                        overflow: hidden;
+                      }
+                      
+                      .card {
+                        width: 100%;
+                        height: 100%;
+                        border-radius: inherit;
+                      }
+                      
+                      .card .front-content {
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+                      }
+                      
+                      .card .front-content p {
+                        font-size: 32px;
+                        font-weight: 700;
+                        opacity: 1;
+                        background: linear-gradient(-45deg, #f89b29 0%, #ff0f7b 100%);
+                        background-clip: text;
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                        transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+                      }
+                      
+                      .card .content {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        text-align: center;
+                        gap: 10px;
+                        background: linear-gradient(-45deg, #f89b29 0%, #ff0f7b 100%);
+                        color: #e8e8e8;
+                        padding: 20px;
+                        line-height: 1.5;
+                        border-radius: 5px;
+                        pointer-events: none;
+                        transform: translateY(96%);
+                        transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+                      }
+                      
+                      .card .content .heading {
+                        font-size: 32px;
+                        font-weight: 700;
+                      }
+                      
+                      .card:hover .content {
+                        transform: translateY(0);
+                      }
+                      
+                      .card:hover .front-content {
+                        transform: translateY(-30%);
+                      }
+                      
+                      .card:hover .front-content p {
+                        opacity: 0;
+                      }
+                      
+                      .icon-container {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        margin-bottom: 10px;
+                      }
+                      
+                      .front-content {
+                        flex-direction: column;
+                      }
+                    </style>
+                  </div>
+
+{% endif %}
+
+            <br>
             {% if page.social %}
                 <div class="social">
                     <div class="contact-icons">{% include social.liquid %}</div>
