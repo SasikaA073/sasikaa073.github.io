@@ -16,6 +16,7 @@ latest_posts: true # includes a list of the newest posts
 selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 other_content: false
+visualizations: true # show the visualization tools that I have built
 ---
 
 <div class="magic">On a mission to change how cameras see the world
