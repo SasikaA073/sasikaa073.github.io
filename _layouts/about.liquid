@@ -13,92 +13,110 @@
     {% endif %}
     {% include head.liquid %}
 
-
     <style>
         /* Main layout containers */
-.main-content-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 100%;
-}
+        .main-content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 100%;
+        }
 
-.content-section {
-    width: 100%;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 0 15px;
-}
+        .content-section {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
 
-/* Timeline container styling */
-.timeline-container {
-    width: 100vw;
-    position: relative;
-    left: 50%;
-    right: 50%;
-    margin-left: -50vw;
-    margin-right: -50vw;
-    background: #757373;
-    padding: 2rem 0;
-    margin-top: 0.5rem;
-    margin-bottom: 3rem;
-}
+        /* Timeline container styling */
+        .timeline-container {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            /* background: #1c1c1d; */
+            background: #cdcdd2
+            padding: 1rem 0;
+            margin-top: 0rem;
+            margin-bottom: 0.5rem;
+        }
 
-.logo-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 0rem;
-}
+        /* Logo grid layout */
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
 
-.logo-item {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    
-}
+        /* Logo item container */
+        .logo-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 120px;
+        }
 
-.logo-item img {
-   
-    width: auto;
-    object-fit: contain;
-    transition: transform 0.3s;
-}
+        /* Logo image styling */
+        .logo-item img {
+            max-height: 80px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+            /* filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5)); */
+        }
 
-.logo-item:hover img {
-    filter: brightness(1.5);
-}
+        /* Hover effect */
+        .logo-item:hover img {
+            /* transform: scale(1.05); */
+            /* filter: drop-shadow(0 0 3px rgba(255, 255, 255, 1)); */
+        }
 
-/* News section styling */
-.news-section {
-    width: 100%;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 0 15px;
-}
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .logo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
 
-.copy-btn {
-    background-color: #1c1c1d;
-    border: none;
-    border-radius: 1px;
-    padding: 5px;
-    color: white;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background-color 0.3s;
-}
+        @media (max-width: 576px) {
+            .logo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
 
-.copy-btn:hover {
-    background-color: #2698ba;
-}
+        /* News section styling */
+        .news-section {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
 
+        .copy-btn {
+            background-color: #1c1c1d;
+            border: none;
+            border-radius: 1px;
+            padding: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .copy-btn:hover {
+            background-color: #2698ba;
+        }
     </style>
 </head>
 
-<!-- Body -->
 <body>
     <!-- Header: Navigation bar -->
     {% include header.liquid %}
@@ -143,36 +161,34 @@
 
     <!-- Logo Timeline -->
     <div class="timeline-container">
-        <div class="logo-grid" style="">
+        <div class="logo-grid">
             <div class="logo-item">
                 <a href="https://computing.smu.edu.sg/people/staff/research-staffvisitor" target="_blank">
-                    <img src="https://computing.smu.edu.sg/themes/smubase_5g/assets/site-headers/logo-smu-d.svg?revised=20240229" alt="SMU"
-                     height="100px"
-                     style="filter: drop-shadow(0 0 2px rgba(244, 244, 244, 0.7));">
+                    <img src="../assets/img/Bio/logo-smu-d.png" alt="SMU" 
+                    style="transform: scale(1.3); filter: drop-shadow(0 0 0 0 2px rgb(255, 255, 255));"
+                     
+                    >
                 </a>
             </div>
 
             <div class="logo-item">
-                <a class="image is-96x144 text-decoration-none" target="_blank"
-                href="https://uom.lk/">
-                <img id="uom" height="100px" 
-     style="filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.7));"
-     src="../assets/img/Bio/uom.png">
-
+                <a href="https://uom.lk/" target="_blank" class="text-decoration-none">
+                    <img src="../assets/img/Bio/uom.png" alt="UOM"
+                    style = "transform: scale(1.3);"
+                    >
+                </a>
             </div>
 
             <div class="logo-item">
-                <a class="image is-96x144 text-decoration-none" target="_blank"
-                        href="https://ent.uom.lk/">
-                        <img id="entc" height="100px" 
-                        style="padding-top: 10px !important; filter: drop-shadow(0 0 3px rgba(0, 0, 0, 1));"
-     src="https://ent.uom.lk/wp-content/uploads/2021/07/logo-entc-copy.png">
-                   </a>
+                <a href="https://ent.uom.lk/" target="_blank" class="text-decoration-none">
+                    <img src="https://ent.uom.lk/wp-content/uploads/2021/07/logo-entc-copy.png" alt="ENTC"
+                    style="transform: scale(0.8);">
+                </a>
             </div>
 
             <div class="logo-item">
                 <a href="https://edu.ieee.org/lk-uomsps/" target="_blank">
-                    <img src="../assets/img/Bio/cropped-sps-web-banner-3.png" alt="IEEE SPS" height="100px">
+                    <img src="../assets/img/Bio/cropped-sps-web-banner-3.png" alt="IEEE SPS">
                 </a>
             </div>
         </div>
@@ -183,14 +199,14 @@
         <article>
             {% if page.news and site.announcements.enabled %}
                 <h2>
-                    <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
+                    <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
                 </h2>
                 {% include news.liquid limit=true %}
             {% endif %}
 
             {% if site.latest_posts.enabled %}
                 <h2>
-                    <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
+                    <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Articles</a>
                 </h2>
                 {% include latest_posts.liquid %}
             {% endif %}

@@ -11,7 +11,7 @@ profile:
   more_info: > 
     
 
-news: false # includes a list of news items
+news: true # includes a list of news items
 latest_posts: true # includes a list of the newest posts
 selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
@@ -20,7 +20,11 @@ other_content: false
 
 <div class="magic">On a mission to change how cameras see the world
 </div>
-I am a 3<sup>rd</sup> year Electronic and Telecommunication Engineering undergraduate at the [University of Moratuwa](https://uom.lk).
+
+
+3<sup>rd</sup> year Electronic and Telecommunication Engineering undergraduate at the [University of Moratuwa](https://uom.lk).
+
+I currently work as a Vising Reseach Student at <a href="https://computing.smu.edu.sg/">Singapore Management University</a>. I work under the supervision of <a href="https://sites.google.com/view/archan-misra">Prof. Archan Misra</a> with <a href="https://dulangaweerakoon.com/">Dr. Dulanga Weerakoon </a> on multi-modal sensing for Human-AI Collaboration on pervasive devices. 
 
 I am passionate about working at the intersection of **Computer Vision**, **Deep Learning**, **Embedded Systems** with a strong interest in **Computational Photography** and **Computer Graphics**.
 

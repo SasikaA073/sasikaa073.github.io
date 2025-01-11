@@ -9,7 +9,7 @@ last_name: Amarasinghe
 email: amarasingheywsp.21@uom.lk
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Sasika Amarasinghe's website
-footer_text: >
+footer_text: "Inspired by <a href='https://github.com/alshedivat/al-folio'>alfolio</a>"
  
 keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
