@@ -25,10 +25,10 @@ visualizations: true # show the visualization tools that I have built
 
 3<sup>rd</sup> year Electronic and Telecommunication Engineering undergraduate at the [University of Moratuwa](https://uom.lk).
 
-I currently work as a Vising Reseach Student at <a href="https://computing.smu.edu.sg/">Singapore Management University</a>. I work under the supervision of <a href="https://sites.google.com/view/archan-misra">Prof. Archan Misra</a> with <a href="https://dulangaweerakoon.com/">Dr. Dulanga Weerakoon </a> on multi-modal sensing for Human-AI Collaboration on pervasive devices. 
+I currently work as a Vising Reseach Student at <a href="https://computing.smu.edu.sg/">Singapore Management University</a>. I work under the supervision of <a href="https://sites.google.com/view/archan-misra">Prof. Archan Misra</a> with <a href="https://dulangaweerakoon.com/">Dr. Dulanga Weerakoon </a> on multi-modal sensing for Human-AI Collaboration on pervasive devices as part of the <a href="https://m3s.mit.edu/">Mens, Manus, and Machine (M3S)</a> program. 
 
 I am passionate about working at the intersection of **Computer Vision**, **Deep Learning**, **Embedded Systems** with a strong interest in **Computational Photography** and **Computer Graphics**.
 
-In my free time, I enjoy going on photowalks and hiking. I regularly share my photos on my photography portfolio, which you can find [here](https://instagram.com/random_captures_of_my_life).
+<!-- In my free time, I enjoy going on photowalks and hiking. I regularly share my photos on my photography portfolio, which you can find [here](https://instagram.com/random_captures_of_my_life). -->
 
 I also currently serve as the Assistant Webmaster for the [IEEE Signal Processing Society - University of Moratuwa Student Chapter](https://edu.ieee.org/lk-uomsps/).
