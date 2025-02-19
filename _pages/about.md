@@ -25,7 +25,8 @@ visualizations: true # show the visualization tools that I have built
 
 3<sup>rd</sup> year Electronic and Telecommunication Engineering undergraduate at the [University of Moratuwa](https://uom.lk).
 
-I currently work as a Vising Research Student at <a href="https://computing.smu.edu.sg/">Singapore Management University</a>. I work under the supervision of <a href="https://sites.google.com/view/archan-misra">Prof. Archan Misra</a>, <a href="https://dulangaweerakoon.com/">Dr. Dulanga Weerakoon </a> and <a href="https://scholar.google.com.sg/citations?user=a-XmypoAAAAJ&hl=en">Dr. Vigneshwaran Subbaraju </a> on multi-modal sensing for Human-AI Collaboration on pervasive devices as part of the <a href="https://m3s.mit.edu/">Mens, Manus, and Machina (M3S)</a> program. 
+I currently work as a Vising Research Student at <a href="https://computing.smu.edu.sg/">Singapore Management University</a>. I work under the supervision of <a href="https://sites.google.com/view/archan-misra">Prof. Archan Misra</a> ,      
+<a href="https://scholar.google.com.sg/citations?user=a-XmypoAAAAJ&hl=en">Dr. Vigneshwaran Subbaraju </a>  and <a href="https://dulangaweerakoon.com/">Dr. Dulanga Weerakoon </a> on multi-modal sensing for Human-AI Collaboration on pervasive devices as part of the <a href="https://m3s.mit.edu/">Mens, Manus, and Machina (M3S)</a> program. 
 
 I am passionate about working at the intersection of **Computer Vision**, **Deep Learning**, **Embedded Systems** with a strong interest in **Computational Photography** and **Computer Graphics**.
 
