@@ -19,17 +19,18 @@ other_content: false
 visualizations: true # show the visualization tools that I have built
 ---
 
-<div class="magic">On a mission to change how cameras see the world
+<div class="magic" style="display: none;">On a mission to change how cameras see the world
 </div>
 
+3<sup>rd</sup> year Electronic & Telecommunication Engineering undergraduate at     [University of Moratuwa](https://uom.lk)
 
-3<sup>rd</sup> year Electronic and Telecommunication Engineering undergraduate at the [University of Moratuwa](https://uom.lk).
+Currently, I am a Visiting Research Student at [Singapore Management University](https://computing.smu.edu.sg/) and a research intern at the 
+[Mens, Manus, and Machina (M3S) lab](https://m3s.mit.edu/), working under the supervision of [Prof. Archan Misra](https://sites.google.com/view/archan-misra), [Dr. Vigneshwaran Subbaraju](https://scholar.google.com.sg/citations?user=a-XmypoAAAAJ&hl=en), and [Dr. Dulanga Weerakoon](https://dulangaweerakoon.com/).
 
-I currently work as a Vising Research Student at <a href="https://computing.smu.edu.sg/">Singapore Management University</a>. I work under the supervision of <a href="https://sites.google.com/view/archan-misra">Prof. Archan Misra</a> ,      
-<a href="https://scholar.google.com.sg/citations?user=a-XmypoAAAAJ&hl=en">Dr. Vigneshwaran Subbaraju </a>  and <a href="https://dulangaweerakoon.com/">Dr. Dulanga Weerakoon </a> on multi-modal sensing for Human-AI Collaboration on pervasive devices as part of the <a href="https://m3s.mit.edu/">Mens, Manus, and Machina (M3S)</a> program. 
+My research as an intern focuses on vision-language model sensing for Human-AI collaboration on pervasive devices.
 
 I am passionate about working at the intersection of **Computer Vision**, **Deep Learning**, **Embedded Systems** with a strong interest in **Computational Photography** and **Computer Graphics**.
 
-<!-- In my free time, I enjoy going on photowalks and hiking. I regularly share my photos on my photography portfolio, which you can find [here](https://instagram.com/random_captures_of_my_life). -->
+In my free time, I enjoy going on photowalks and hiking. I regularly share my photos on my photography portfolio, which you can find [here](https://instagram.com/random_captures_of_my_life).
 
-I also currently serve as the Assistant Webmaster for the [IEEE Signal Processing Society - University of Moratuwa Student Chapter](https://edu.ieee.org/lk-uomsps/).
+I also currently serve as the Webmaster for the [IEEE Signal Processing Society - University of Moratuwa Student Chapter](https://edu.ieee.org/lk-uomsps/).
