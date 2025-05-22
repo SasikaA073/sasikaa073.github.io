@@ -120,7 +120,7 @@
     <!-- Header: Navigation bar -->
     {% include header.liquid %}
 
-    <div class="post container mt-4" role="main">
+    <div class="post container mt-5 pt-4" role="main">
         <header class="post-header">
             <h1 class="post-title">
                 {% if site.title == 'blank' %}
@@ -401,7 +401,7 @@
                 Visit Tracker (from 06-03-2025)
             </h3>
 
-            <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=2698ba&w=450&t=n&d=nyKw2o1F7i11z1XY9kfzvcVgWmMU3K50jAc7vIm6Wxk&co=1c1c1d&cmo=3acc3a&cmn=3acc3a&ct=e8e8e8'></script>
+            <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=2698ba&w=450&t=n&d=nyKw2o1F7i11z1XY9kfzvcVgWmMU3K50jAc7vIm6Wxk&co=1c1c1d&cmo=3acc3a&cmn=3acc3a&ct=e8e8e8' defer></script>
             </div>
 
             {% if site.newsletter.enabled and site.footer_fixed %}
@@ -423,22 +423,33 @@
         }
     </script>
 
-    {% include scripts/jquery.liquid %}
-    {% include scripts/bootstrap.liquid %}
-    {% include scripts/masonry.liquid %}
-    {% include scripts/mermaid.liquid %}
-    {% include scripts/diff2html.liquid %}
-    {% include scripts/leaflet.liquid %}
-    {% include scripts/chartjs.liquid %}
-    {% include scripts/echarts.liquid %}
-    {% include scripts/vega.liquid %}
-    {% include scripts/tikzjax.liquid %}
-    {% include scripts/misc.liquid %}
-    {% include scripts/badges.liquid %}
-    {% include scripts/mathjax.liquid %}
-    {% include scripts/analytics.liquid %}
-    {% include scripts/progressBar.liquid %}
-    {% include scripts/wechatModal.liquid %}
-    {% include scripts/imageLayouts.liquid %}
+    <!-- jQuery -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous" defer></script>
+
+    <!-- Bootsrap & MDB scripts -->
+    <script src="{{ 'assets/js/bootstrap.bundle.min.js' | relative_url }}" defer></script>
+    <!-- <script src="{{ 'assets/js/mdb.min.js' | relative_url }}"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous" defer></script>
+
+    
+    <!-- Masonry & imagesLoaded -->
+    <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
+    <script defer src="{{ 'assets/js/masonry.js' | relative_url }}" type="text/javascript"></script>
+
+    <!-- Load Common JS -->
+    <script src="{{ 'assets/js/no_defer.js' | relative_url }}"></script>
+    <script defer src="{{ 'assets/js/common.js' | relative_url }}"></script>
+    <script defer src="{{ 'assets/js/copy_code.js' | relative_url }}" type="text/javascript"></script>
+
+    <!-- Jupyter Open External Links New Tab -->
+    <script defer src="{{ 'assets/js/jupyter_new_tab.js' | relative_url }}"></script>
+
+    
+    <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+    <script async src="https://badge.dimensions.ai/badge.js"></script>
+
 </body>
 </html>
