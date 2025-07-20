@@ -1,6 +1,6 @@
 ---
 layout: gallery
-title: Photography
+title: Photos
 permalink: /photography/
 nav: true
 nav_order: 5

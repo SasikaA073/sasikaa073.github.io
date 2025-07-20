@@ -43,11 +43,30 @@ def get_location_name(gps_info):
             lon_value *= -1
             
         location = geolocator.reverse((lat_value, lon_value), exactly_one=True, timeout=10)
-        return location.address if location else "Location not found"
+        if location:
+            # Extract city/place and country from the address
+            address_parts = location.raw.get('address', {})
+            
+            # Try to get city, town, or other locality
+            place = (address_parts.get('city') or 
+                    address_parts.get('town') or 
+                    address_parts.get('municipality') or 
+                    address_parts.get('county') or 
+                    address_parts.get('state') or 
+                    address_parts.get('suburb') or 
+                    'Unknown Place')
+            
+            # Get country
+            country = address_parts.get('country', 'Unknown Country')
+            
+            return f"{place}, {country}"
+        else:
+            return "Location not found"
     except (GeocoderTimedOut, GeocoderUnavailable) as e:
         print(f"Geocoding service error: {e}")
         return "Geocoding service unavailable"
-    except (KeyError, IndexError):
+    except (KeyError, IndexError) as e:
+        print(f"GPS data error: {e}")
         return "Invalid GPS data"
 
 def get_exif_data(image_path):
