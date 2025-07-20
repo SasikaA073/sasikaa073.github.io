@@ -31,8 +31,8 @@ layout: gallery-full-width
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0.8) 100%);
   color: #fff;
   display: flex;
-  align-items: flex-end;      /* Bottom */
-  justify-content: center;    /* Center horizontally */
+  align-items: center;
+  justify-content: center;
   opacity: 0;
   transition: opacity 0.3s ease;
   padding: 1rem;
@@ -53,7 +53,49 @@ layout: gallery-full-width
   object-fit: cover;
   cursor: pointer;
   display: block;
-  transition: none;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+.gallery img.loaded {
+  opacity: 1;
+}
+
+.gallery img.loading {
+  opacity: 0;
+}
+
+/* Enhanced loading state with shimmer effect */
+.spotlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.spotlight.loaded::before {
+  opacity: 0;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.spotlight img {
+  z-index: 2;
 }
 
 /* Responsive design */
@@ -87,39 +129,89 @@ layout: gallery-full-width
   }
 }
 
-/* Loading state */
-.spotlight::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: loading 1.5s infinite;
-  z-index: -1;
-}
-
-@keyframes loading {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-.spotlight img {
-  z-index: 1;
-}
-
 </style>
+
+<script>
+// Lazy loading with Intersection Observer
+document.addEventListener('DOMContentLoaded', function() {
+  // Check if Intersection Observer is supported
+  if ('IntersectionObserver' in window) {
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const img = entry.target;
+          const spotlight = img.closest('.spotlight');
+          
+          // Load the image
+          img.src = img.dataset.src;
+          img.classList.add('loading');
+          
+          // Handle image load
+          img.onload = function() {
+            img.classList.remove('loading');
+            img.classList.add('loaded');
+            spotlight.classList.add('loaded');
+          };
+          
+          // Handle image error
+          img.onerror = function() {
+            img.classList.remove('loading');
+            spotlight.classList.add('loaded');
+          };
+          
+          // Stop observing this image
+          observer.unobserve(img);
+        }
+      });
+    }, {
+      // Load images when they're 100px away from viewport
+      rootMargin: '100px 0px',
+      threshold: 0.01
+    });
+
+    // Observe all images
+    document.querySelectorAll('.gallery img[data-src]').forEach(img => {
+      imageObserver.observe(img);
+    });
+  } else {
+    // Fallback for browsers without Intersection Observer
+    document.querySelectorAll('.gallery img[data-src]').forEach(img => {
+      const spotlight = img.closest('.spotlight');
+      img.src = img.dataset.src;
+      img.onload = function() {
+        img.classList.add('loaded');
+        spotlight.classList.add('loaded');
+      };
+    });
+  }
+
+  // Preload images that are very close to viewport
+  const preloadObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        if (!img.src && img.dataset.src) {
+          // Create a hidden image to preload
+          const preloadImg = new Image();
+          preloadImg.src = img.dataset.src;
+        }
+      }
+    });
+  }, {
+    rootMargin: '200px 0px'
+  });
+
+  // Observe for preloading
+  document.querySelectorAll('.gallery img[data-src]').forEach(img => {
+    preloadObserver.observe(img);
+  });
+});
+</script>
 
 <div class="post">
 
   <header class="post-header">
-    <h1 class="post-title"> Photography </h1>
+    <h1 class="post-title">{{ page.title }}</h1>
   </header>
 
   <article class="post-content">
@@ -131,7 +223,7 @@ layout: gallery-full-width
           {% if file.extname == '.jpg' or file.extname == '.jpeg' or file.extname == '.png' or file.extname == '.JPG' %}
             {% assign image_data = site.data.photography | where: "filename", file.name | first %}
             {% if image_data.location_name and image_data.year %}
-              {% assign caption = image_data.location_name | append: " • " | append: image_data.year %}
+              {% assign caption = image_data.location_name | append: " * " | append: image_data.year %}
             {% elsif image_data.location_name %}
               {% assign caption = image_data.location_name %}
             {% elsif image_data.year %}
@@ -140,7 +232,7 @@ layout: gallery-full-width
               {% assign caption = "Unknown" %}
             {% endif %}
             <a class="spotlight" href="{{ file.path | relative_url }}" data-title="{{ caption }}">
-              <img src="{{ file.path | relative_url }}" alt="{{ file.name }}">
+              <img data-src="{{ file.path | relative_url }}" alt="{{ file.name }}">
               <div class="overlay">{{ caption }}</div>
             </a>
           {% endif %}
