@@ -31,7 +31,7 @@ layout: gallery-full-width
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0.8) 100%);
   color: #fff;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -54,6 +54,9 @@ layout: gallery-full-width
   cursor: pointer;
   display: block;
   transition: opacity 0.3s ease;
+}
+
+.gallery img[data-src] {
   opacity: 0;
 }
 
@@ -62,7 +65,7 @@ layout: gallery-full-width
 }
 
 .gallery img.loading {
-  opacity: 0;
+  opacity: 0.5;
 }
 
 /* Enhanced loading state with shimmer effect */
@@ -104,8 +107,8 @@ layout: gallery-full-width
     grid-template-columns: repeat(3, 1fr);
     grid-gap: 3px;
     padding: 0.5rem;
-  }
-  
+}
+
   .gallery .overlay {
     font-size: 0.8rem;
     padding: 0.5rem;
@@ -117,8 +120,8 @@ layout: gallery-full-width
     grid-template-columns: repeat(2, 1fr);
     grid-gap: 2px;
     padding: 0.25rem;
-  }
-  
+}
+
   .spotlight {
     aspect-ratio: 307/410;
   }
@@ -127,6 +130,18 @@ layout: gallery-full-width
     font-size: 0.7rem;
     padding: 0.25rem;
   }
+}
+
+/* Center the page title */
+.post-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.post-title {
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin-bottom: 0;
 }
 
 </style>
@@ -143,68 +158,80 @@ document.addEventListener('DOMContentLoaded', function() {
           const spotlight = img.closest('.spotlight');
           
           // Load the image
-          img.src = img.dataset.src;
-          img.classList.add('loading');
-          
-          // Handle image load
-          img.onload = function() {
-            img.classList.remove('loading');
+          const imageSrc = img.dataset.src || img.src;
+          if (imageSrc && imageSrc !== img.src) {
+            img.classList.add('loading');
+            img.src = imageSrc;
+            
+            // Handle image load
+            img.onload = function() {
+              img.classList.remove('loading');
+              img.classList.add('loaded');
+              spotlight.classList.add('loaded');
+            };
+            
+            // Handle image error
+            img.onerror = function() {
+              img.classList.remove('loading');
+              spotlight.classList.add('loaded');
+              console.error('Failed to load image:', imageSrc);
+            };
+          } else if (img.complete) {
+            // Image already loaded
             img.classList.add('loaded');
             spotlight.classList.add('loaded');
-          };
-          
-          // Handle image error
-          img.onerror = function() {
-            img.classList.remove('loading');
-            spotlight.classList.add('loaded');
-          };
+          }
           
           // Stop observing this image
           observer.unobserve(img);
         }
       });
     }, {
-      // Load images when they're 100px away from viewport
-      rootMargin: '100px 0px',
+      // Load images when they're 50px away from viewport
+      rootMargin: '50px 0px',
       threshold: 0.01
     });
 
     // Observe all images
-    document.querySelectorAll('.gallery img[data-src]').forEach(img => {
+    document.querySelectorAll('.gallery img').forEach(img => {
       imageObserver.observe(img);
     });
   } else {
     // Fallback for browsers without Intersection Observer
-    document.querySelectorAll('.gallery img[data-src]').forEach(img => {
+    document.querySelectorAll('.gallery img').forEach(img => {
       const spotlight = img.closest('.spotlight');
-      img.src = img.dataset.src;
-      img.onload = function() {
-        img.classList.add('loaded');
-        spotlight.classList.add('loaded');
-      };
+      const imageSrc = img.dataset.src || img.src;
+      if (imageSrc) {
+        img.src = imageSrc;
+        img.onload = function() {
+          img.classList.add('loaded');
+          spotlight.classList.add('loaded');
+        };
+        img.onerror = function() {
+          spotlight.classList.add('loaded');
+          console.error('Failed to load image:', imageSrc);
+        };
+      }
     });
   }
 
-  // Preload images that are very close to viewport
-  const preloadObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const img = entry.target;
-        if (!img.src && img.dataset.src) {
-          // Create a hidden image to preload
-          const preloadImg = new Image();
-          preloadImg.src = img.dataset.src;
+  // Initial load for images already in viewport
+  setTimeout(() => {
+    document.querySelectorAll('.gallery img').forEach(img => {
+      if (img.getBoundingClientRect().top < window.innerHeight) {
+        const imageSrc = img.dataset.src || img.src;
+        if (imageSrc && imageSrc !== img.src) {
+          img.src = imageSrc;
+          img.classList.add('loading');
+          img.onload = function() {
+            img.classList.remove('loading');
+            img.classList.add('loaded');
+            img.closest('.spotlight').classList.add('loaded');
+          };
         }
       }
     });
-  }, {
-    rootMargin: '200px 0px'
-  });
-
-  // Observe for preloading
-  document.querySelectorAll('.gallery img[data-src]').forEach(img => {
-    preloadObserver.observe(img);
-  });
+  }, 100);
 });
 </script>
 
@@ -218,25 +245,61 @@ document.addEventListener('DOMContentLoaded', function() {
     {{ content }}
 
     <div class="gallery spotlight-group">
-      {% for file in site.static_files %}
-        {% if file.path contains '/Photography/' %}
-          {% if file.extname == '.jpg' or file.extname == '.jpeg' or file.extname == '.png' or file.extname == '.JPG' %}
-            {% assign image_data = site.data.photography | where: "filename", file.name | first %}
-            {% if image_data.location_name and image_data.year %}
-              {% assign caption = image_data.location_name | append: " * " | append: image_data.year %}
-            {% elsif image_data.location_name %}
-              {% assign caption = image_data.location_name %}
-            {% elsif image_data.year %}
-              {% assign caption = "Unknown * " | append: image_data.year %}
-            {% else %}
-              {% assign caption = "Unknown" %}
-            {% endif %}
-            <a class="spotlight" href="{{ file.path | relative_url }}" data-title="{{ caption }}">
-              <img data-src="{{ file.path | relative_url }}" alt="{{ file.name }}">
-              <div class="overlay">{{ caption }}</div>
-            </a>
-          {% endif %}
+      {% comment %} Create arrays for 2025, 2024, 2023, etc. {% endcomment %}
+      {% assign photos_2025 = "" | split: "" %}
+      {% assign photos_2024 = "" | split: "" %}
+      {% assign photos_2023 = "" | split: "" %}
+      {% assign photos_2022 = "" | split: "" %}
+      {% assign photos_2021 = "" | split: "" %}
+      {% assign photos_2018 = "" | split: "" %}
+      {% assign photos_other = "" | split: "" %}
+      
+      {% for photo in site.data.photos_details %}
+        {% assign filename = photo[0] %}
+        {% assign photo_data = photo[1] %}
+        {% assign photo_entry = filename | append: "|" | append: photo_data.place | append: "|" | append: photo_data.year %}
+        
+        {% if photo_data.year == 2025 %}
+          {% assign photos_2025 = photos_2025 | push: photo_entry %}
+        {% elsif photo_data.year == 2024 %}
+          {% assign photos_2024 = photos_2024 | push: photo_entry %}
+        {% elsif photo_data.year == 2023 %}
+          {% assign photos_2023 = photos_2023 | push: photo_entry %}
+        {% elsif photo_data.year == 2022 %}
+          {% assign photos_2022 = photos_2022 | push: photo_entry %}
+        {% elsif photo_data.year == 2021 %}
+          {% assign photos_2021 = photos_2021 | push: photo_entry %}
+        {% elsif photo_data.year == 2018 %}
+          {% assign photos_2018 = photos_2018 | push: photo_entry %}
+        {% else %}
+          {% assign photos_other = photos_other | push: photo_entry %}
         {% endif %}
+      {% endfor %}
+      
+      {% comment %} Combine arrays in desired order (2025 first) {% endcomment %}
+      {% assign all_photos = photos_2025 | concat: photos_2024 | concat: photos_2023 | concat: photos_2022 | concat: photos_2021 | concat: photos_2018 | concat: photos_other %}
+      
+      {% for photo_entry in all_photos %}
+        {% assign photo_parts = photo_entry | split: "|" %}
+        {% assign filename = photo_parts[0] %}
+        {% assign place = photo_parts[1] %}
+        {% assign year = photo_parts[2] %}
+        {% assign image_path = "/Photography/photos/" | append: filename %}
+        
+        {% if place and year %}
+          {% assign caption = place | append: " • " | append: year %}
+        {% elsif place %}
+          {% assign caption = place %}
+        {% elsif year %}
+          {% assign caption = "Unknown • " | append: year %}
+        {% else %}
+          {% assign caption = "Unknown" %}
+        {% endif %}
+        
+        <a class="spotlight" href="{{ image_path | relative_url }}" data-title="{{ caption }}">
+          <img src="{{ image_path | relative_url }}" data-src="{{ image_path | relative_url }}" alt="{{ filename }}" loading="lazy">
+          <div class="overlay">{{ caption }}</div>
+        </a>
       {% endfor %}
     </div>
   </article>
