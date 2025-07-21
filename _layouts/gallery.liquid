@@ -284,7 +284,7 @@ document.addEventListener('DOMContentLoaded', function() {
         {% assign filename = photo_parts[0] %}
         {% assign place = photo_parts[1] %}
         {% assign year = photo_parts[2] %}
-        {% assign image_path = "/Photography/photos/" | append: filename %}
+        {% assign image_path = "/assets/img/Photography/photos/" | append: filename %}
         
         {% if place and year %}
           {% assign caption = place | append: " • " | append: year %}
