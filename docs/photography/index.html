@@ -313,25 +313,41 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, #f8f9fa 25%, #e9ecef 50%, #f8f9fa 75%);
   background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+  animation: shimmer 2s infinite ease-in-out;
   z-index: 1;
   opacity: 1;
-  transition: opacity 0.3s ease;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 8px;
 }
 
 .spotlight.loaded::before {
   opacity: 0;
+  transform: scale(0.95);
 }
 
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
   }
   100% {
     background-position: 200% 0;
+    transform: translateX(100%);
   }
+}
+
+/* Smooth page load */
+body {
+  transition: opacity 0.3s ease;
+}
+
+body:not(.loaded) {
+  opacity: 0.95;
 }
 
 .spotlight img {
@@ -373,6 +389,9 @@
 .post-header {
   text-align: center;
   margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: fadeInDown 0.6s ease-out forwards;
 }
 
 .post-title {
@@ -381,11 +400,98 @@
   margin-bottom: 0;
 }
 
+/* Smooth loading animations */
+@keyframes fadeInDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Gallery loading animations */
+.gallery {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out 0.3s forwards;
+}
+
+.spotlight {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Stagger animation delays for each item */
+.spotlight:nth-child(1) { animation-delay: 0.1s; }
+.spotlight:nth-child(2) { animation-delay: 0.15s; }
+.spotlight:nth-child(3) { animation-delay: 0.2s; }
+.spotlight:nth-child(4) { animation-delay: 0.25s; }
+.spotlight:nth-child(5) { animation-delay: 0.3s; }
+.spotlight:nth-child(6) { animation-delay: 0.35s; }
+.spotlight:nth-child(7) { animation-delay: 0.4s; }
+.spotlight:nth-child(8) { animation-delay: 0.45s; }
+.spotlight:nth-child(9) { animation-delay: 0.5s; }
+.spotlight:nth-child(10) { animation-delay: 0.55s; }
+.spotlight:nth-child(11) { animation-delay: 0.6s; }
+.spotlight:nth-child(12) { animation-delay: 0.65s; }
+.spotlight:nth-child(n+13) { animation-delay: 0.7s; }
+
+/* Enhanced image loading with smooth transition */
+.spotlight img {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(1.05);
+}
+
+.spotlight img.loaded {
+  transform: scale(1);
+}
+
+/* Smooth overlay transition */
+.spotlight .overlay {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.spotlight:hover {
+  transform: translateY(-2px);
+  transition: transform 0.3s ease;
+}
+
+.spotlight:hover img {
+  transform: scale(1.02);
+}
+
 </style>
 
 <script>
-// Lazy loading with Intersection Observer
+// Smooth loading with animations
 document.addEventListener('DOMContentLoaded', function() {
+  // Add a small delay to let CSS animations start
+  setTimeout(function() {
+    // Remove initial loading state
+    document.body.classList.add('loaded');
+  }, 100);
+  
   // Check if Intersection Observer is supported
   if ('IntersectionObserver' in window) {
     const imageObserver = new IntersectionObserver((entries, observer) => {
@@ -400,11 +506,14 @@ document.addEventListener('DOMContentLoaded', function() {
             img.classList.add('loading');
             img.src = imageSrc;
             
-            // Handle image load
+            // Handle image load with animation
             img.onload = function() {
               img.classList.remove('loading');
-              img.classList.add('loaded');
-              spotlight.classList.add('loaded');
+              // Add a small delay for smooth transition
+              setTimeout(function() {
+                img.classList.add('loaded');
+                spotlight.classList.add('loaded');
+              }, 50);
             };
             
             // Handle image error
@@ -441,8 +550,10 @@ document.addEventListener('DOMContentLoaded', function() {
       if (imageSrc) {
         img.src = imageSrc;
         img.onload = function() {
-          img.classList.add('loaded');
-          spotlight.classList.add('loaded');
+          setTimeout(function() {
+            img.classList.add('loaded');
+            spotlight.classList.add('loaded');
+          }, 50);
         };
         img.onerror = function() {
           spotlight.classList.add('loaded');
