@@ -17,6 +17,183 @@ pagination:
     after: 3 # The number of links after the current page
 ---
 
+<style>
+/* Smooth fade-in animations for blog page */
+.post {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease-out forwards;
+  animation-delay: 0.1s;
+}
+
+/* Blog header section */
+.header-bar {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeInUp 0.6s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+.header-bar h1 {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.5s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+.header-bar h2 {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.5s ease-out forwards;
+  animation-delay: 0.4s;
+}
+
+/* Tag and category list */
+.tag-category-list {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeInUp 0.6s ease-out forwards;
+  animation-delay: 0.5s;
+}
+
+.tag-category-list li {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.tag-category-list li:nth-child(1) { animation-delay: 0.6s; }
+.tag-category-list li:nth-child(2) { animation-delay: 0.7s; }
+.tag-category-list li:nth-child(3) { animation-delay: 0.8s; }
+.tag-category-list li:nth-child(4) { animation-delay: 0.9s; }
+.tag-category-list li:nth-child(n+5) { animation-delay: 1.0s; }
+
+/* Featured posts section */
+.featured-posts {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease-out forwards;
+  animation-delay: 0.7s;
+}
+
+.featured-posts .card-item {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.featured-posts .card-item:nth-child(1) { animation-delay: 0.8s; }
+.featured-posts .card-item:nth-child(2) { animation-delay: 0.9s; }
+.featured-posts .card-item:nth-child(3) { animation-delay: 1.0s; }
+.featured-posts .card-item:nth-child(4) { animation-delay: 1.1s; }
+.featured-posts .card-item:nth-child(n+5) { animation-delay: 1.2s; }
+
+/* Regular blog posts list */
+.post-list {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease-out forwards;
+  animation-delay: 1.0s;
+}
+
+.post-list li {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.post-list li:nth-child(1) { animation-delay: 1.2s; }
+.post-list li:nth-child(2) { animation-delay: 1.3s; }
+.post-list li:nth-child(3) { animation-delay: 1.4s; }
+.post-list li:nth-child(4) { animation-delay: 1.5s; }
+.post-list li:nth-child(5) { animation-delay: 1.6s; }
+.post-list li:nth-child(n+6) { animation-delay: 1.7s; }
+
+/* Blog post elements within each list item */
+.post-list li h3 {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.post-list li:nth-child(1) h3 { animation-delay: 1.3s; }
+.post-list li:nth-child(2) h3 { animation-delay: 1.4s; }
+.post-list li:nth-child(3) h3 { animation-delay: 1.5s; }
+.post-list li:nth-child(4) h3 { animation-delay: 1.6s; }
+.post-list li:nth-child(5) h3 { animation-delay: 1.7s; }
+.post-list li:nth-child(n+6) h3 { animation-delay: 1.8s; }
+
+.post-list li p {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeInUp 0.3s ease-out forwards;
+}
+
+.post-list li:nth-child(1) p { animation-delay: 1.4s; }
+.post-list li:nth-child(2) p { animation-delay: 1.5s; }
+.post-list li:nth-child(3) p { animation-delay: 1.6s; }
+.post-list li:nth-child(4) p { animation-delay: 1.7s; }
+.post-list li:nth-child(5) p { animation-delay: 1.8s; }
+.post-list li:nth-child(n+6) p { animation-delay: 1.9s; }
+
+/* Blog post thumbnails */
+.post-list .card-img {
+  opacity: 0;
+  transform: translateX(20px);
+  animation: fadeInRight 0.5s ease-out forwards;
+}
+
+.post-list li:nth-child(1) .card-img { animation-delay: 1.5s; }
+.post-list li:nth-child(2) .card-img { animation-delay: 1.6s; }
+.post-list li:nth-child(3) .card-img { animation-delay: 1.7s; }
+.post-list li:nth-child(4) .card-img { animation-delay: 1.8s; }
+.post-list li:nth-child(5) .card-img { animation-delay: 1.9s; }
+.post-list li:nth-child(n+6) .card-img { animation-delay: 2.0s; }
+
+/* Pagination controls */
+.pagination {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeInUp 0.6s ease-out forwards;
+  animation-delay: 2.0s;
+}
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Enhanced hover effects for animated elements */
+.featured-posts .card-item .card:hover,
+.post-list li:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease;
+}
+
+.featured-posts .card-item .card,
+.post-list li {
+  transition: transform 0.3s ease;
+}
+</style>
+
 <div class="post">
 
 {% assign blog_name_size = site.blog_name | size %}

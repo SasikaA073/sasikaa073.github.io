@@ -1,6 +1,54 @@
 ---
 layout: default
 ---
+
+<style>
+/* Smooth fade-in animation for CV page */
+.post {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease-out forwards;
+  animation-delay: 0.1s;
+}
+
+.post-header {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeInUp 0.6s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+.cv {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeInUp 0.6s ease-out forwards;
+  animation-delay: 0.4s;
+}
+
+.cv .card {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.cv .card:nth-child(1) { animation-delay: 0.5s; }
+.cv .card:nth-child(2) { animation-delay: 0.6s; }
+.cv .card:nth-child(3) { animation-delay: 0.7s; }
+.cv .card:nth-child(4) { animation-delay: 0.8s; }
+.cv .card:nth-child(5) { animation-delay: 0.9s; }
+.cv .card:nth-child(n+6) { animation-delay: 1.0s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
 {% unless site.data.resume %}
   <div class="post">
     <header class="post-header">

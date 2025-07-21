@@ -1,62 +1,49 @@
 <div class="grid-sizer"></div>
 <div class="grid-item">
-  <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
-    <div class="card hoverable">
+  <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}" style="text-decoration: none; color: inherit;">
+    <div class="project-card">
       {% if project.img %}
-        {%
-          include figure.liquid loading="eager" path=project.img sizes = "250px" alt="project thumbnail"
-        %}
-      {% endif %}
-      <div class="card-body">
-        <h2 class="card-title text-lowercase">{{ project.title }}</h2>
-        <p class="card-text">{{ project.description }}</p>
-
-        {% comment %} tags {% endcomment %}
-        <div class="row ml-1 mr-1 p-0" style="font-size: 14px; color: #d2cece;">
-          {% for tag in project.tags %}
-            {{ tag }}
-            {% if forloop.last == false %}
-              •
-            {% endif %}
-          {% endfor %}
+        <div class="project-preview">
+          <img src="{{ project.img | relative_url }}" 
+               alt="{{ project.title }}" 
+               class="project-image">
         </div>
-
-        <div class="row ml-1 mr-1 p-0">
-          {% if project.github %}
-            <div class="github-icon">
-              <div
-                class="icon"
-                data-toggle="tooltip"
-                title="Code Repository">
-                <a href="{{ project.github }}">
-                  <i class="fa-brands fa-github gh-icon"></i>
-                </a>
-              </div>
-              {% if project.github_stars %}
-                <span
-                  class="stars"
-                  data-toggle="tooltip"
-                  title="GitHub Stars">
-                  <i class="fa-solid fa-star"></i>
-                  <span id="{{ project.github_stars }}-stars"></span>
-                </span>
-              {% endif %}
-
+      {% endif %}
+      <div class="project-content">
+        <div class="project-header">
+          <h3 class="project-title">{{ project.title }}</h3>
+        </div>
+        <div class="project-description">
+          <p>{{ project.description }}</p>
+          
+          {% if project.tags and project.tags.size > 0 %}
+            <div class="project-tech">
+              {% for tag in project.tags %}
+                <span class="project-tag">{{ tag }}</span>
+              {% endfor %}
             </div>
           {% endif %}
-          <span style="margin-right: 5px;"></span>
-          {% if project.website %}
-            <div class="github-icon">
-              <div
-                class="icon"
-                data-toggle="tooltip"
-                title="Code Repository">
-                <a href="{{ project.website }}">
-                  <i class="fa-solid fa-globe"></i>
-                </a>
+          
+          <div class="project-links">
+            {% if project.github %}
+              <div class="project-link-item">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub</span>
               </div>
-            </div>
-          {% endif %}
+            {% endif %}
+            {% if project.website %}
+              <div class="project-link-item">
+                <i class="fas fa-external-link-alt"></i>
+                <span>View Project</span>
+              </div>
+            {% endif %}
+            {% unless project.github or project.website %}
+              <div class="project-link-item">
+                <i class="fas fa-info-circle"></i>
+                <span>View Details</span>
+              </div>
+            {% endunless %}
+          </div>
         </div>
       </div>
     </div>
