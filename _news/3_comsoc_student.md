@@ -6,5 +6,4 @@ inline: false
 related_posts: false
 ---
 
----
 Our project "LOTEN and LOTUDP: Enhancing Secure, Reliable, Real-Time Communication for IoT Devices in Critical Applications" received a Honorary mention at <a href=https://www.comsoc.org/membership/ieee-comsoc-student-competition/winners>IEEE ComSoc Student Competition 2024 </a>. 

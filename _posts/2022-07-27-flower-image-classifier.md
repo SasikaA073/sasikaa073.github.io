@@ -1,0 +1,8 @@
+---
+title: Class Image Classifier    
+date: 2025-07-27
+description: This is an exciting new blog post about al-folio.
+layout: post
+---
+
+This is some actual content for the blog post. Adding unique words helps the classifier work properly!
