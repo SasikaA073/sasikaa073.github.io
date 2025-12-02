@@ -1,8 +1,9 @@
 ---
 title: Capture Activations and Attention Maps using PyTorch Hooks
 date: 2025-07-27
-description: This is an exciting new blog post about al-folio.
+description: Hooks is a feature in PyTorch that allows you to change the behavior of the model over the co
 layout: post
+giscus_comments: true
 
 
 ---
