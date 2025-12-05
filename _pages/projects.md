@@ -187,7 +187,7 @@ horizontal: false
   {% if forloop.last == false %}&nbsp;&nbsp;•&nbsp;&nbsp;{% endif %}
 {% endfor %}</h5>
 
-<small>You know what they say - when you’re constantly building things, you don’t always have time to update everything here. These are projects I’ve updated from time to time at different points in my life. For the most recent work, please refer to the Selected Projects section in my CV and GitHub.</small><br>
+<small>You know what they say - when you’re constantly building things, you don’t always have time to update everything here. These are the projects I’ve added from time to time at different points in my life. For the most recent work, please refer to the Selected Projects section in my CV and GitHub.</small><br>
 
 
 {% if site.enable_project_categories and page.display_categories %}

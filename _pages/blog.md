@@ -208,7 +208,7 @@ pagination:
       <p><small>
      This blog documents the mistakes, screw-ups, and little (some huge)  discoveries I make while coding and building things.
 <br>
-If any post includes my personal thoughts, it reflects my current perspective. These views and perceptions are subjected to change over time. I learn. I evolve. Isn’t that the fundamental nature of everything?
+If any post includes my personal thoughts, it reflects my current perspective. These views and perceptions are subject to change over time. I learn. I evolve. Isn’t that the fundamental nature of everything?
       </small></p>
   </div>
   {% endif %}
