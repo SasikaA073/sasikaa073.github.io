@@ -1,9 +1,9 @@
 ---
-title: Class Image Classifier    
-date: 2025-07-27
-description: This is an exciting new blog post about al-folio.
+title: Flower Image Classifier    
+date: 2022-07-27
+description: Flower Image Classification using Transfer Learning
 layout: post
 giscus_comments: true
 ---
 
-This is some actual content for the blog post. Adding unique words helps the classifier work properly!
+Content to be filled

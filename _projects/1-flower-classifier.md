@@ -1,7 +1,7 @@
-<!-- --- -->
+---
 title: "🌸 Flower Images Classifier"
 date: 2023-02-16T21:21:32+05:30
-draft: true
+draft: false
 tags : ['Python','PyTorch']
 
 layout: page
@@ -11,7 +11,7 @@ importance: 3
 category: "Data + Machine Learning"
 giscus_comments: false
 github: https://github.com/SasikaA073/flower-classifier-m
-<!-- --- -->
+---
 
 >This is my final project in the AI programming with Python Nanodegree program by Udacity. You can find the complete project repository here.
 

@@ -355,6 +355,16 @@
                 order: -1; /* Profile appears above content on mobile */
             }
             
+            .profile-sidebar .profile {
+                max-width: 250px; /* Limit profile picture size on mobile */
+                margin: 0 auto; /* Center the profile picture */
+            }
+            
+            .profile-sidebar .profile img {
+                max-width: 100%;
+                height: auto;
+            }
+            
             .bio-content {
                 order: 1;
             }
@@ -484,7 +494,7 @@
                         {% else %}
                             {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
                         {% endif %}
-                        {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px) 30vw, 95vw"{% endcapture %}
+                        {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px) 30vw, 250px"{% endcapture %}
                         {%
                             include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image cache_bust=true
                         %}
@@ -579,7 +589,7 @@
 
             {% if site.latest_posts.enabled %}
                 <h2>
-                    <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Articles</a>
+                    <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Blog Posts</a>
                 </h2>
                 {% include latest_posts.liquid %}
             {% endif %}

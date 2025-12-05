@@ -430,6 +430,16 @@
                 order: -1; /* Profile appears above content on mobile */
             }
             
+            .profile-sidebar .profile {
+                max-width: 250px; /* Limit profile picture size on mobile */
+                margin: 0 auto; /* Center the profile picture */
+            }
+            
+            .profile-sidebar .profile img {
+                max-width: 100%;
+                height: auto;
+            }
+            
             .bio-content {
                 order: 1;
             }
@@ -554,6 +564,12 @@
 
           <!-- Other pages -->
           
+          
+            
+          
+            
+          
+            
           
             
           
@@ -710,7 +726,7 @@
       https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
     -->
     
-      <source class="responsive-img-srcset" srcset="/assets/img/prof_pic-480.webp 480w,/assets/img/prof_pic-800.webp 800w,/assets/img/prof_pic-1400.webp 1400w," sizes="(min-width: 800px) 231.0px, (min-width: 576px) 30vw, 95vw" type="image/webp">
+      <source class="responsive-img-srcset" srcset="/assets/img/prof_pic-480.webp 480w,/assets/img/prof_pic-800.webp 800w,/assets/img/prof_pic-1400.webp 1400w," sizes="(min-width: 800px) 231.0px, (min-width: 576px) 30vw, 250px" type="image/webp">
     
     <img src="/assets/img/prof_pic.jpg?39e4276b90a73c4ef4359890b9b4d78a" class="img-fluid z-depth-1 rounded" width="100%" height="auto" alt="prof_pic.jpg" loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
   </source></picture>
@@ -804,10 +820,20 @@
         
         
           <tr>
+            <th scope="row" style="width: 20%; color: var(--news-date-color);">Jul 15, 2025</th>
+            <td style="color: var(--news-text-color);">
+              
+                🇸🇬 Started work as a Research Intern (<em>Remote</em>) at A*STAR Institute of High Performance Computing (IHPC)
+
+              
+            </td>
+          </tr>
+        
+          <tr>
             <th scope="row" style="width: 20%; color: var(--news-date-color);">Dec 16, 2024</th>
             <td style="color: var(--news-text-color);">
               
-                🇸🇬 Started work as a Visiting Research Student at Singapore Management University
+                🇸🇬 Started work as a Research Intern at Singapore Management University &amp; M3S, SMART Lab
 
               
             </td>
@@ -850,7 +876,7 @@
 
             
                 <h2>
-                    <a href="/blog/" style="color: inherit">Latest Articles</a>
+                    <a href="/blog/" style="color: inherit">Blog Posts</a>
                 </h2>
                 <div class="news">
   
@@ -895,7 +921,46 @@
             <th scope="row" style="width: 2%">•</th>
             <td>
               
-                <a class="news-title" href="/blog/2025/flower-image-classifier/">Class Image Classifier</a>
+                <a class="news-title" href="https://sasikaamarasinghe.medium.com/a-guide-for-the-unkown-scholarx-e8163178a88c?source=rss-3641a2e702dd------2" target="_blank" rel="external nofollow noopener">A guide for the unkown: #ScholarX</a>
+                <svg width="2rem" height="2rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              
+            </td>
+          </tr>
+        
+          <tr>
+            
+            <th scope="row" style="width: 2%">•</th>
+            <td>
+              
+                <a class="news-title" href="https://sasikaamarasinghe.medium.com/enhancing-low-light-images-a-deep-dive-into-autoencoders-23360cd8e730?source=rss-3641a2e702dd------2" target="_blank" rel="external nofollow noopener">Enhancing Low Light Images: A Deep Dive into Autoencoders</a>
+                <svg width="2rem" height="2rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              
+            </td>
+          </tr>
+        
+          <tr>
+            
+            <th scope="row" style="width: 2%">•</th>
+            <td>
+              
+                <a class="news-title" href="https://sasikaamarasinghe.medium.com/hybrid-images-through-frequency-wizardry-5420f612302d?source=rss-3641a2e702dd------2" target="_blank" rel="external nofollow noopener">Hybrid Images through Frequency Wizardry</a>
+                <svg width="2rem" height="2rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              
+            </td>
+          </tr>
+        
+          <tr>
+            
+            <th scope="row" style="width: 2%">•</th>
+            <td>
+              
+                <a class="news-title" href="/blog/2022/flower-image-classifier/">Flower Image Classifier</a>
               
             </td>
           </tr>

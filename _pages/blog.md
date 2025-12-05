@@ -204,9 +204,17 @@ pagination:
 
   <div class="header-bar">
     <h1>{{ site.blog_name }}</h1>
-    <h2>{{ site.blog_description }}</h2>
+    <h3>{{ site.blog_description }}</h3>
+      <p><small>
+     This blog documents the mistakes, screw-ups, and little (some huge)  discoveries I make while coding and building things.
+<br>
+If any post includes my personal thoughts, it reflects my current perspective. These views and perceptions are subjected to change over time. I learn. I evolve. Isn’t that the fundamental nature of everything?
+      </small></p>
   </div>
   {% endif %}
+
+
+
 
 {% if site.display_tags or site.display_categories %}
 

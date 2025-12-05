@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-🇸🇬 Started work as a Visiting Research Student at Singapore Management University 
+🇸🇬 Started work as a Research Intern at Singapore Management University & M3S, SMART Lab

@@ -25,8 +25,7 @@ This dataset contains information on the performance of students in the GCE Adva
 ---
 >I have removed some columns of the original dataset due to ethical reasons. But here's a sample of the data when a search query is given.
 
-When a name of a school candidate is given, all the details including the birthday (which is not originally published on the exam result sheet) are given. **(About pretty much anyone from 2020 AL batch 😄)**
----
+
 ## Dataset Characteristics
 - The dataset consists of over 300,000 records of student performance in the GCE AL exam in Sri Lanka.
 - The data includes information on student identification, school, district, medium of instruction, stream, and their scores in different subjects.
