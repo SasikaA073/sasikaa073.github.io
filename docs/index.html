@@ -806,7 +806,7 @@
     <div class="post container mt-5">
         <article>
             
-                <h2 class="text-center">
+                <h2 class="section-heading">
                     <a href="/news/" style="color: inherit">News</a>
                 </h2>
                 <div class="news" style="background-color: var(--news-bg-color); padding: 15px; border-radius: 5px;">
@@ -878,8 +878,8 @@
             
             <div class="visualizations-section-full" style="width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; background: var(--global-bg-color); padding: 2rem 0;">
                 <div class="container">
-                    <h2 class="text-center mb-4">
-                        <a href="/visualizations/" style="color: inherit">Some tools I have built</a>
+                    <h2 class="section-heading mb-4">
+                        Some tools I have built
                     </h2>
                 </div>
                 
@@ -942,7 +942,7 @@
                             <div class="tool-description">
                                 <div class="description-content">
                                     
-<p>I scraped the profile of <a href="https://www.instagram.com/withluke/?hl=en" rel="external nofollow noopener" target="_blank">@withluke</a> and created this visualization, optimized to load around <br><em><strong>2250</strong></em>   images. The methods used were inspired by:</p>
+<p>I scraped the profile of <a href="https://www.instagram.com/withluke/?hl=en" rel="external nofollow noopener" target="_blank">@withluke</a> and created these visualizations (check the web viewer), optimized to load around <br><em><strong>2250</strong></em>   images. The methods used were inspired by:</p>
 <ul>
   <li>3D View — <a href="https://artsexperiments.withgoogle.com/tsnemap/" rel="external nofollow noopener" target="_blank">Google Arts Experiments TSNE Viewer</a>
 </li>
@@ -981,7 +981,7 @@
             
 
             
-                <h2 class="text-center">
+                <h2 class="section-heading">
                     <a href="/blog/" style="color: inherit">Blog Posts</a>
                 </h2>
                 <div class="news">
@@ -1155,6 +1155,20 @@
                 
                 .mb-4 {
                     margin-bottom: 1.5rem;
+                }
+
+                .section-heading {
+                    display: flex;
+                    align-items: center;
+                    width: 100%;
+                }
+
+                .section-heading::after {
+                    content: "";
+                    flex-grow: 1;
+                    height: 1px;
+                    background-color: var(--global-divider-color);
+                    margin-left: 1rem;
                 }
 
                 @media (max-width: 768px) {

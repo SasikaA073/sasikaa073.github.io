@@ -3,7 +3,7 @@ layout: page
 title: Mapping Photography Portfolios by Visual Similarity With Machine Learning
 description: |
 
-    I scraped the profile of [@withluke](https://www.instagram.com/withluke/?hl=en) and created this visualization, optimized to load around <br>_**2250**_   images. The methods used were inspired by:
+    I scraped the profile of [@withluke](https://www.instagram.com/withluke/?hl=en) and created these visualizations (check the web viewer), optimized to load around <br>_**2250**_   images. The methods used were inspired by:
     - 3D View — [Google Arts Experiments TSNE Viewer](https://artsexperiments.withgoogle.com/tsnemap/)
     - Spherical View — [IsoMatch: Creating Informative Grid Layouts](https://gfx.cs.princeton.edu/pubs/Fried_2015_ICI/index.php)
     - Grid View — [IsoMatch: Creating Informative Grid Layouts](https://gfx.cs.princeton.edu/pubs/Fried_2015_ICI/index.php)
