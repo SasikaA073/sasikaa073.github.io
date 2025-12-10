@@ -598,8 +598,6 @@
             
           
             
-          
-            
               
                 <li class="nav-item ">
                   
@@ -808,7 +806,7 @@
     <div class="post container mt-5">
         <article>
             
-                <h2>
+                <h2 class="text-center">
                     <a href="/news/" style="color: inherit">News</a>
                 </h2>
                 <div class="news" style="background-color: var(--news-bg-color); padding: 15px; border-radius: 5px;">
@@ -875,7 +873,115 @@
             
 
             
-                <h2>
+            </article>
+            </div>
+            
+            <div class="visualizations-section-full" style="width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; background: var(--global-bg-color); padding: 2rem 0;">
+                <div class="container">
+                    <h2 class="text-center mb-4">
+                        <a href="/visualizations/" style="color: inherit">Some tools I have built</a>
+                    </h2>
+                </div>
+                
+                <div class="visualization-tools-container-full">
+                    
+                    
+                    <div class="tools-grid">
+                    
+                    <div class="tool-card-vertical" onclick="window.open('https://huggingface.co/spaces/SasikaA073/transformer-explainability', '_blank')">
+                        <div class="tool-preview-vertical">
+                            
+                            <img src="/assets/img/Tools-Banner-Images/transformer-explain-eval-tool.png" alt="Evaluation Tool for Vision Encoder Explainability Methods Preview" class="preview-image-vertical">
+                            
+                        </div>
+                        <div class="tool-content-vertical">
+                            <div class="tool-header">
+                                <h3 class="tool-title">Evaluation Tool for Vision Encoder Explainability Methods</h3>
+                            </div>
+                            <div class="tool-description">
+                                <div class="description-content">
+                                    
+<p>We created this tool to evaluate different explainability methods for different Vision Transformer Architectures:</p>
+<ul>
+  <li>LeGrad (ICCV 2025 – to be implemented)</li>
+  <li>CheferCAM (CVPR 2021)</li>
+  <li>Attention Rollout (ACL 2020) and</li>
+  <li>Grad-CAM (IJCV 2019).</li>
+</ul>
+
+<p>You can perturb the image (+ ve/ - ve) and see how it affects the final prediction.</p>
+
+<p>Supported model families include ViT, DeiT, <strong>DinoV2</strong>, and ViTs with <strong>Registers (ICLR 2024)</strong>.</p>
+
+<p>We deployed our application on 🤗 Hugging Face Spaces.</p>
+
+<p>You can check the live demo here.</p>
+
+                                </div>
+                                <div class="tool-tech">
+                                    
+                                </div>
+                                <div class="tool-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    <span>View Project</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-card-vertical" onclick="window.open('https://sasikaa073.github.io/web-tsne-viewer-m/', '_blank')">
+                        <div class="tool-preview-vertical">
+                            
+                            <img src="/assets/img/web_tsne_viewer_icon.png" alt="Mapping Photography Portfolios by Visual Similarity With Machine Learning Preview" class="preview-image-vertical">
+                            
+                        </div>
+                        <div class="tool-content-vertical">
+                            <div class="tool-header">
+                                <h3 class="tool-title">Mapping Photography Portfolios by Visual Similarity With Machine Learning</h3>
+                            </div>
+                            <div class="tool-description">
+                                <div class="description-content">
+                                    
+<p>I scraped the profile of <a href="https://www.instagram.com/withluke/?hl=en" rel="external nofollow noopener" target="_blank">@withluke</a> and created this visualization, optimized to load around <br><em><strong>2250</strong></em>   images. The methods used were inspired by:</p>
+<ul>
+  <li>3D View — <a href="https://artsexperiments.withgoogle.com/tsnemap/" rel="external nofollow noopener" target="_blank">Google Arts Experiments TSNE Viewer</a>
+</li>
+  <li>Spherical View — <a href="https://gfx.cs.princeton.edu/pubs/Fried_2015_ICI/index.php" rel="external nofollow noopener" target="_blank">IsoMatch: Creating Informative Grid Layouts</a>
+</li>
+  <li>Grid View — <a href="https://gfx.cs.princeton.edu/pubs/Fried_2015_ICI/index.php" rel="external nofollow noopener" target="_blank">IsoMatch: Creating Informative Grid Layouts</a>
+</li>
+</ul>
+
+<p>Prior to this, I built a Python implementation, which you can find here: <a href="https://sasikaa073.github.io/projects/5-t_SNE/">Grid-Layout-Image-Artwork</a>. This pipeline can be replicated for any image dataset (including any Instagram profile) to create a grid layout using PCA or non-linear dimensionality reduction methods such as t-SNE or UMAP.</p>
+
+                                </div>
+                                <div class="tool-tech">
+                                    
+                                    <span class="tech-tag">Three.js</span>
+                                    
+                                    <span class="tech-tag">JavaScript</span>
+                                    
+                                    <span class="tech-tag">WebGL</span>
+                                    
+                                </div>
+                                <div class="tool-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    <span>View Project</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    </div>
+                </div>
+            </div>
+            
+            <div class="post container mt-5">
+            <article>
+            
+
+            
+                <h2 class="text-center">
                     <a href="/blog/" style="color: inherit">Blog Posts</a>
                 </h2>
                 <div class="news">
@@ -891,27 +997,7 @@
             <th scope="row" style="width: 2%">•</th>
             <td>
               
-                <a class="news-title" href="/blog/2025/point-cloud-class-imbalance/">Class Imbalance Problem in PointCloud</a>
-              
-            </td>
-          </tr>
-        
-          <tr>
-            
-            <th scope="row" style="width: 2%">•</th>
-            <td>
-              
-                <a class="news-title" href="/blog/2025/Explainability/">Class Image Classifier</a>
-              
-            </td>
-          </tr>
-        
-          <tr>
-            
-            <th scope="row" style="width: 2%">•</th>
-            <td>
-              
-                <a class="news-title" href="/blog/2025/activation-attention-maps-hooks/">Capture Activations and Attention Maps using PyTorch Hooks</a>
+                <a class="news-title" href="/blog/2025/activation-attention-maps-hooks-new/">Capture Activations and Attention Maps using PyTorch Hooks</a>
               
             </td>
           </tr>
@@ -955,16 +1041,6 @@
             </td>
           </tr>
         
-          <tr>
-            
-            <th scope="row" style="width: 2%">•</th>
-            <td>
-              
-                <a class="news-title" href="/blog/2022/flower-image-classifier/">Flower Image Classifier</a>
-              
-            </td>
-          </tr>
-        
       </table>
     </div>
   
@@ -974,204 +1050,124 @@
 
             
 
-            
-                <h2>
-                    <a href="/visualizations/" style="color: inherit">Visualization Tools</a>
-                </h2>
-
-                                <div class="visualization-tools-container">
-                    <div class="tool-card" onclick="window.open('https://sasikaa073.github.io/web-tsne-viewer-m/', '_blank')">
-                        <div class="tool-preview">
-                            <img src="/assets/img/web_tsne_viewer_icon.png" alt="t-SNE Visualizer Preview" class="preview-image">
-                        </div>
-                        <div class="tool-content">
-                            <div class="tool-header">
-                                <h3 class="tool-title">t-SNE Visualizer for Image Data</h3>
-                            </div>
-                            <div class="tool-description">
-                                <p>A web-based tool for visualizing high-dimensional data using t-SNE for any image dataset. I wanted to explore the patterns and colors that photographers and artists use in their images.</p>
-                                <div class="tool-tech">
-                                    <span class="tech-tag">Three.js</span>
-                                    <span class="tech-tag">JavaScript</span>
-                                    <span class="tech-tag">WebGL</span>
-                                </div>
-                                <div class="tool-link">
-                                    <i class="fas fa-external-link-alt"></i>
-                                    <span>View Project</span>
-                                </div>
-                            </div>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <style>
-                /* 
-                🎯 QUICK REFERENCE - PROJECT TILE & IMAGE SIZING:
-                
-                📦 Project Tile Size:
-                   - .tool-card max-width: 400px        (Desktop tile width)
-                   - .tool-card max-width: none          (Mobile - full width)
-                
-                🖼️ Image Container Size:
-                   - .tool-preview width: 400px          (Desktop image area width)
-                   - .tool-preview height: auto          (Desktop - adapts to content)
-                   - .tool-preview height: 160px         (Mobile image area height)
-                   - .tool-preview padding: 0.45rem      (Space around image)
-                
-                🎨 Image Display:
-                   - .preview-image object-fit: contain  (Shows full image, no cropping)
-                   - .preview-image max-width: 100%      (Fits within container)
-                   - .preview-image max-height: 100%     (Fits within container)
-                */
-
-                .visualization-tools-container {
+            <style>
+                .tools-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                    gap: 2rem;
+                    padding: 0 2rem;
                     width: 100%;
-                    display: flex;
+                    margin: 0 auto;
                     justify-content: center;
-                    margin: 2rem 0;
                 }
 
-                                .tool-card {
+                .tool-card-vertical {
                     background: var(--global-card-bg-color);
                     border: 1px solid var(--global-divider-color);
                     border-radius: 8px;
-                    padding: 0;
-                    /* 🎯 PROJECT TILE WIDTH - Change this to make the entire card wider/narrower */
-                    max-width: 800px;
-                        width: 100%;
+                    overflow: hidden;
                     cursor: pointer;
                     transition: all 0.3s ease;
-                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-                    overflow: hidden;
                     display: flex;
-                    align-items: stretch;
-                      }
-                      
-                .tool-preview {
-                    /* 🖼️ IMAGE CONTAINER WIDTH - Change these values to make the image area wider/narrower */
-                    width: 400px;
-                    min-width: 300px;
-                    overflow: hidden;
-                    background: var(--global-card-bg-color);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                    /* 📏 IMAGE PADDING - Change this to add/reduce space around the image */
-                    padding: 0.45rem;
-                      }
-                      
-                .preview-image {
-                    width: auto;
-                    height: auto;
-                    /* 🎨 IMAGE CONSTRAINTS - These ensure the image fits within the container */
-                    max-width: 100%;    /* Image won't exceed container width */
-                    max-height: 100%;   /* Image won't exceed container height */
-                    object-fit: contain; /* Shows entire image without cropping */
-                    transition: transform 0.3s ease;
-                    border-radius: 4px;
-                      }
-                      
-                .tool-card:hover .preview-image {
-                    transform: scale(1.05);
+                    flex-direction: column;
+                    height: 100%;
+                    max-width: 1000px; /* Sensible max width for individual cards */
+                    margin: 0 auto; /* Center individual cards if they are alone */
                 }
 
-                .tool-content {
-                    flex: 1;
-                        display: flex;
-                        flex-direction: column;
-                }
-
-                .tool-card:hover {
-                    transform: translateY(-4px);
-                    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+                .tool-card-vertical:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
                     border-color: var(--global-theme-color);
                 }
 
-                .tool-header {
-                    padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+                .tool-preview-vertical {
+                    width: 100%;
+                    height: 500px; /* Increased height */
+                    background: var(--global-bg-color);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 1rem;
+                    border-bottom: 1px solid var(--global-divider-color);
+                }
+
+                .preview-image-vertical {
+                    max-width: 100%;
+                    max-height: 100%;
+                    object-fit: contain;
+                    transition: transform 0.3s ease;
+                }
+
+                .tool-card-vertical:hover .preview-image-vertical {
+                    transform: scale(1.05);
+                }
+
+                .tool-content-vertical {
+                    padding: 1.5rem;
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
                 }
 
                 .tool-title {
+                    margin-top: 0;
+                    margin-bottom: 0.5rem;
+                    font-size: 1.25rem;
                     color: var(--global-text-color);
-                    font-size: 1.1rem;
-                    font-weight: 600;
-                    margin: 0;
-                    line-height: 1.3;
                 }
 
-                .tool-description {
-                    color: var(--global-text-color-light);
-                    line-height: 1.6;
-                    padding: 0 1.5rem 1.5rem 1.5rem;
-                    flex: 1;
-                      }
-                      
-                .tool-description p {
-                    margin-bottom: 1rem;
+                .description-content {
                     font-size: 0.95rem;
+                    color: var(--global-text-color-light);
+                    margin-bottom: 1rem;
+                    flex-grow: 1;
+                }
+                
+                .description-content p {
+                    margin-bottom: 0.5rem;
+                }
+                
+                .description-content ul {
+                    padding-left: 1.2rem;
+                    margin-bottom: 0.5rem;
                 }
 
                 .tool-tech {
                     display: flex;
+                    flex-wrap: wrap;
                     gap: 0.5rem;
                     margin-bottom: 1rem;
-                    flex-wrap: wrap;
                 }
 
-                .tech-tag {
-                    background: var(--global-theme-color);
-                    color: white;
-                    font-size: 0.8rem;
-                    padding: 0.25rem 0.5rem;
-                    border-radius: 12px;
-                    font-weight: 500;
-                      }
-                      
                 .tool-link {
-                        display: flex;
-                        align-items: center;
-                    gap: 0.5rem;
                     color: var(--global-theme-color);
                     font-weight: 500;
                     font-size: 0.9rem;
-                      }
-                      
-                .tool-link i {
-                    font-size: 0.8rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                }
+                
+                .text-center {
+                    text-align: center;
+                }
+                
+                .mb-4 {
+                    margin-bottom: 1.5rem;
                 }
 
-                                /* 📱 MOBILE RESPONSIVE SIZES */
                 @media (max-width: 768px) {
-                    .tool-card {
-                        margin: 0 1rem;
-                        flex-direction: column;
-                        /* 📱 MOBILE TILE WIDTH - Remove width limit on mobile */
-                        max-width: none;
+                    .tools-grid {
+                        grid-template-columns: 1fr;
+                        padding: 0 1rem;
                     }
                     
-                    .tool-preview {
-                        width: 100%;
-                        min-width: auto;
-                        /* 📱 MOBILE IMAGE HEIGHT - Change this to make image area taller/shorter on mobile */
-                        height: 160px;
-                        padding: 0.75rem;
+                    .tool-preview-vertical {
+                        height: 300px; /* Smaller height on mobile */
                     }
-                    
-                    .tool-header {
-                        padding: 1rem 1.5rem 0.5rem 1.5rem;
-                    }
-                    
-                    .tool-description {
-                        padding: 0 1.5rem 1.5rem 1.5rem;
-                    }
-                    
-                    .tool-title {
-                        font-size: 1rem;
-                    }
-                      }
-                    </style>
-
-
+                }
+            </style>
 
 
 
