@@ -226,6 +226,9 @@ exclude:
   - purgecss.config.js
 
   - vendor
+  - my_projects
+  - CV
+
 keep_files:
   - CNAME
   - .nojekyll

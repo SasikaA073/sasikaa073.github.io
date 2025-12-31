@@ -5,7 +5,7 @@ permalink: /projects/
 description: 
 nav: true
 nav_order: 3
-display_categories: ["Research", "Data + Machine Learning", "Hardware", "Web Development", "Telecommunication"] # "Ongoing", 
+display_categories: ["Research", "Data + Machine Learning", "Computer Vision", "Robotics & AR", "Robotics & Autonomous Systems", "Hardware", "Web Development", "Telecommunication"] # "Ongoing", 
 horizontal: false
 ---
 
