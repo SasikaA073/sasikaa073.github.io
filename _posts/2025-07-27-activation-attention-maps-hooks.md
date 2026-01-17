@@ -2,7 +2,7 @@
 title: Capture Activations and Attention Maps using PyTorch Hooks
 date: 2025-07-27
 description: Hooks is a feature in PyTorch that allows you to change the behavior of the model over the co
-layout: post
+layout: swiss-post
 giscus_comments: true
 published: false
 

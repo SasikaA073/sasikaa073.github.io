@@ -19,6 +19,7 @@
                 <a href="{{ '/' | relative_url }}#experience">Experience</a>
                 <a href="{{ '/blog/' | relative_url }}" class="active">Blog</a>
                 <a href="{{ '/' | relative_url }}#projects">Projects</a>
+                <a href="{{ '/' | relative_url }}#skills">Skills</a>
                 <a href="{{ '/photography/' | relative_url }}">Photos</a>
             </nav>
             <button class="swiss-theme-toggle" aria-label="Toggle Dark Mode" onclick="const html = document.documentElement; const currentTheme = html.getAttribute('data-theme'); html.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark'); localStorage.setItem('theme', currentTheme === 'dark' ? 'light' : 'dark');">
@@ -104,10 +105,10 @@
                     {% for post in postlist %}
                     {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
                     <article class="swiss-post-item">
-                        {% if post.external_source == blank %}
-                          {% assign readings_url = post.url | relative_url %}
+                        {% if post.redirect %}
+                          {% assign readings_url = post.redirect %}
                         {% else %}
-                          {% assign readings_url = post.external_source %}
+                          {% assign readings_url = post.url | relative_url %}
                         {% endif %}
                         <a href="{{ readings_url }}" {% if post.external_source %}target="_blank"{% endif %} class="swiss-post-link">
                             <div class="swiss-post-main">
@@ -181,7 +182,7 @@
                     {% endif %}
                 </div>
                 <div class="swiss-footer-copy">
-                    © {{ 'now' | date: "%Y" }} {{ site.first_name }} {{ site.last_name }}. Inspired by Swiss Style.
+                    Designed & Developed with <i class="fas fa-heart" style="color: var(--swiss-primary);"></i> by Sasika
                 </div>
             </div>
         </div>

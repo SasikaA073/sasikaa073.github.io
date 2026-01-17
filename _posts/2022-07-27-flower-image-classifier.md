@@ -2,7 +2,7 @@
 title: Flower Image Classifier    
 date: 2022-07-27
 description: Flower Image Classification using Transfer Learning
-layout: post
+layout: swiss-post
 giscus_comments: true
 published: true 
 ---

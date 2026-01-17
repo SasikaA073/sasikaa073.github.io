@@ -1,9 +1,17 @@
 ---
-layout: post
-title: "🥇 Our team <b><i>EcoNova</i></b> won the Spark Challenge 2024 organised by Electronic and Telecommunication Engineering Department , UoM"
+layout: swiss-news
 date: 2024-09-28 01:26:00+0530
-inline: false
 related_posts: false
+duration: "Sep 2024"
+position: "Winner - Team EcoNova"
+location: "Spark Challenge 2024, UoM"
+
+work:
+  - "🥇 First Place Winner in the Electronic and Telecommunication Engineering Department challenge."
+  - "Designed sustainable IoT monitoring systems for agricultural use cases."
+  - "Optimized power consumption for long-term remote deployment."
+
+dedicated: true
 ---
 
 
