@@ -1,5 +1,5 @@
 <!-- --- -->
-layout: page
+layout: swiss-project
 
 title: "⏱️ Pomodoro Alarm"
 description: An alarm based on the Pomodoro Technique, dividing work into intervals signaled by melodies such as  Sweet Child of Mine and theme songs of Pirates of the Carribean , Game of Thrones.x
