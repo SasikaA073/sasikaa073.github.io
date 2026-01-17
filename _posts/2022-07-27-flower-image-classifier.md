@@ -11,15 +11,10 @@ This is a writeup about my final project in the AI programming with Python Nanod
 
 ## 🌐 [Github Link](https://github.com/SasikaA073/flower-classifier-m)
 
-This project consists of two parts.
-1. Jupyter Notebook part
-2. Command line application to predict the class of a flower once the image is given.
-
-* In this article I have changed the content from the original Jupyter Notebook file.
 
 In this project, I have trained an image classifier to recognize different species of flowers.  I used [this dataset](http://www.robots.ox.ac.uk/~vgg/data/flowers/102/index.html) of 102 flower categories. These are some examples. 
 
-![flower_intro](/assets/Flowers.png)
+![flower_intro](/assets/img/flower-classifier-m/Flowers.png)
 
 The project is broken down into multiple steps:
 
@@ -110,9 +105,6 @@ output_layer_size = len(cat_to_name)
 ```python
 # Build and train your network
 model = models.densenet201(pretrained=True)
-
-# To view the model architecture
-model 
 ```
 
 ```cmd
@@ -440,7 +432,7 @@ plt.title('Epochs vs Losses');
 ```
 
 
-![png](/assets/output_17_0.png)
+![png](/assets/img/flower-classifier-m/output_17_0.png)
 
 
 
@@ -454,7 +446,7 @@ plt.ylim(0, 100);
 ```
 
 
-![png](/assets/output_18_0.png)
+![png](/assets/img/flower-classifier-m/output_18_0.png)
 
 
 ## Testing the network
@@ -620,7 +612,7 @@ def predict(image_path, model, topk=5):
 
 Even if the testing accuracy is high, it's always good to check that there aren't obvious bugs. Use `matplotlib` to plot the probabilities for the top 5 classes as a bar graph, along with the input image. It should look like this:
 
-![inference_example](/assets/inference_example.png)
+![inference_example](/assets/img/flower-classifier-m/inference_example.png)
 
 The class integer encoding can be converted to actual flower names with the `cat_to_name.json` file (should have been loaded earlier in the notebook). To show a PyTorch tensor as an image, use the `imshow` function defined above.
 
@@ -634,7 +626,7 @@ with Image.open(sample_img_dir) as im:
 ```
 
 
-![inference_flower](/assets/output_33_0.png)
+![inference_flower](/assets/img/flower-classifier-m/output_33_0.png)
 
 
 
@@ -654,5 +646,5 @@ probs = probs.numpy()[0]
 plt.barh(names, probs);
 ```
 
-![flower_predictions](/assets/output_37_0.png)
+![flower_predictions](/assets/img/flower-classifier-m/output_37_0.png)
 
