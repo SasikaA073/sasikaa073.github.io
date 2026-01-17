@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 
 title: "💡 iCliQ"
 description: a wearable clicker for public speakers and other professionals 

@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 title: "🎥 Real-Time 4K Video Exposure Correction Pipeline"
 description: "Extended WACV 2024 implementation for real-time 4K video exposure correction."
 img: assets/img/publication_preview/video_exposure.png

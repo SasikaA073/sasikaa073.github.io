@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 
 title: 🔆 D2BGAN  
 description: "PyTorch Implementation of paper titled D2BGAN: A Dark to Bright Image Conversion Model for Quality Enhancement and Analysis Tasks Without Paired Supervision"

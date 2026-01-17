@@ -4,7 +4,7 @@ date: 2023-02-16T21:21:32+05:30
 draft: false
 tags : ['Python','PyTorch']
 
-layout: page
+layout: swiss-project
 description: Finetuned model with backbone of VGG16 & Resnet to classify 102 classes of flower images
 # img: assets/img/flower-classifier-bg.png
 importance: 3

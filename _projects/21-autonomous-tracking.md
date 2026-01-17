@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 title: "🚶 Infrastructure-Free 3D Human Tracking with Kalman Filters"
 description: "Implementation of Kalman Filter for tracking humans in 3D point cloud data."
 img: assets/img/autonomous_tracking/kf_tracking.png

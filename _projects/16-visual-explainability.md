@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 title: "👁️ Evaluation Tool for Vision Encoder Explainability Methods"
 description: "A tool to evaluate different explainability methods for Vision Transformer Architectures."
 img: assets/img/visual_explainability/vit_base_all_global_comparison.png

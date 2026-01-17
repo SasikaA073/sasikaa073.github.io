@@ -172,6 +172,11 @@ horizontal: false
 .projects .row {
     justify-content: center;
 }
+
+.projects .grid-item a:hover,
+.projects .card-item a:hover {
+    text-decoration: none !important;
+}
 </style>
 
 <!-- pages/projects.md -->

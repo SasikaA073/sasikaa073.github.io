@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 
 title: "🔮 t-SNE visualizer for image data"  
 description: "Converts any image dataset into 2D t-SNE visualization"

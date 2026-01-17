@@ -6,23 +6,23 @@
 // Dimensions
 $max-content-width: {{ site.max_width }};
 
-@import
-  "variables",
-  "themes",
-  "layout",
-  "base",
-  "distill",
-  "cv",
-  "font-awesome/fontawesome",
-  "font-awesome/brands",
-  "font-awesome/solid",
-  "font-awesome/regular"
+@import "variables",
+"themes",
+"layout",
+"base",
+"distill",
+"cv",
+"swiss",
+"font-awesome/fontawesome",
+"font-awesome/brands",
+"font-awesome/solid",
+"font-awesome/regular"
 ;
 
 
 // Sasika's code for magic gradient
 
-:root{
+:root {
   --purple: rgb(123, 31, 162);
   --violet: rgb(103, 58, 183);
   --pink: rgb(244, 143, 177);
@@ -41,17 +41,14 @@ $max-content-width: {{ site.max_width }};
 .magic {
   animation: background-pan 3s linear infinite;
 
-  background: linear-gradient(
-      to right,
+  background: linear-gradient(to right,
       var(--purple),
-      var(--violet), 
+      var(--violet),
       var(--pink),
       var(--purple),
       var(--violet),
       var(--pink),
-      var(--purple)
-      
-  );
+      var(--purple));
   background-size: 200%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -74,11 +71,10 @@ $max-content-width: {{ site.max_width }};
 /* When dark theme is preferred */
 @media (prefers-color-scheme: dark) {
   #light-theme-image {
-      display: none;
+    display: none;
   }
 
   #dark-theme-image {
-      display: block;
+    display: block;
   }
 }
-

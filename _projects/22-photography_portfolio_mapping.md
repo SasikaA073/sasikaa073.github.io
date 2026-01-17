@@ -1,0 +1,18 @@
+---
+layout: swiss-project
+title: Mapping Photography Portfolios by Visual Similarity With Machine Learning
+description: I scraped the profile of @withluke and created these visualizations (check the web viewerh), optimized to load around 2250 images.
+img: assets/img/projects/tsne_web_viewer/t_sne.gif
+importance: 1
+category: Data + Machine Learning
+related_publications: false
+tags: [Machine Learning, Visualization, Python]
+---
+
+The methods used were inspired by:
+
+- **3D View** — [Google Arts Experiments TSNE Viewer](https://artsexperiments.withgoogle.com/tsne-viewer/)
+- **Spherical View** — [IsoMatch: Creating Informative Grid Layouts](https://arxiv.org/abs/1505.02863)
+- **Grid View** — [IsoMatch: Creating Informative Grid Layouts](https://arxiv.org/abs/1505.02863)
+
+Prior to this, I built a Python implementation, which you can find here: [Grid-Layout-Image-Artwork](https://github.com/SasikaA073/Grid-Layout-Image-Artwork). This pipeline can be replicated for any image dataset (including any Instagram profile) to create a grid layout using PCA or non-linear dimensionality reduction methods such as t-SNE or UMAP.

@@ -1,0 +1,152 @@
+---
+---
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+    {% include head.liquid %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    {% if page._styles %}
+    <style type="text/css">
+        {{ page._styles }}
+    </style>
+    {% endif %}
+</head>
+<body class="swiss-page swiss-project-page">
+    
+    <!-- Swiss Header -->
+    <header class="swiss-header">
+        <div class="swiss-header-inner">
+            <a href="{{ site.baseurl }}/" class="swiss-logo">SA.</a>
+            <nav class="swiss-nav">
+                <a href="{{ '/' | relative_url }}">About</a>
+                <a href="{{ '/' | relative_url }}#experience">Experience</a>
+                <a href="{{ '/blog/' | relative_url }}">Blog</a>
+                <a href="{{ '/' | relative_url }}#projects" class="active">Projects</a>
+                <a href="{{ '/photography/' | relative_url }}">Photos</a>
+            </nav>
+            <button class="swiss-theme-toggle" aria-label="Toggle Dark Mode" onclick="const html = document.documentElement; const currentTheme = html.getAttribute('data-theme'); html.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark'); localStorage.setItem('theme', currentTheme === 'dark' ? 'light' : 'dark');">
+                <i class="fas fa-moon swiss-icon-light"></i>
+                <i class="fas fa-sun swiss-icon-dark"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="swiss-main swiss-article-main">
+        
+        <!-- Back to Projects -->
+        <a href="{{ '/' | relative_url }}#projects" class="swiss-back-link">
+            <i class="fas fa-arrow-left"></i> Back to Projects
+        </a>
+
+        <!-- Project Header -->
+        <article class="swiss-article">
+            <header class="swiss-article-header">
+                <h1 class="swiss-article-title">{{ page.title }}</h1>
+                
+                <div class="swiss-article-meta">
+                    {% if page.date %}
+                    <span class="swiss-article-date">
+                        <i class="fas fa-calendar"></i>
+                        {{ page.date | date: "%B %Y" }}
+                    </span>
+                    {% endif %}
+                    
+                    {% if page.importance %}
+                    <span class="swiss-article-read">
+                        <i class="fas fa-star"></i>
+                        Priority: {{ page.importance }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                <!-- Project Links -->
+                {% if page.github or page.website %}
+                <div class="swiss-hero-buttons" style="margin-top: 1.5rem; margin-bottom: 2rem;">
+                    {% if page.github %}
+                    <a href="{{ page.github }}" class="swiss-btn" target="_blank">
+                        <i class="fab fa-github"></i>
+                        <span>View Source</span>
+                    </a>
+                    {% endif %}
+                    {% if page.website %}
+                    <a href="{{ page.website }}" class="swiss-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>Live Demo</span>
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                {% if page.tags.size > 0 %}
+                <div class="swiss-article-tags">
+                    {% for tag in page.tags %}
+                    <span class="swiss-tag">
+                        #{{ tag }}
+                    </span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if page.description %}
+                <p class="swiss-article-description">{{ page.description }}</p>
+                {% endif %}
+            </header>
+
+            <hr class="swiss-divider">
+
+            <!-- Project Content -->
+            <div class="swiss-article-content">
+                {{ content }}
+            </div>
+
+            <!-- References -->
+            {% if page.related_publications %}
+            <hr class="swiss-divider">
+            <section class="swiss-references">
+                <h2>References</h2>
+                <div class="publications">
+                    {% bibliography --cited_in_order %}
+                </div>
+            </section>
+            {% endif %}
+        </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="swiss-footer">
+        <div class="swiss-footer-inner">
+            <div class="swiss-footer-cta">
+                <h4>Let's build something useful.</h4>
+                <p>Open for research collaborations and engineering opportunities.</p>
+            </div>
+            <div class="swiss-footer-social">
+                <div class="swiss-footer-icons">
+                    {% if site.github_username %}
+                    <a href="https://github.com/{{ site.github_username }}" target="_blank"><i class="fab fa-github"></i></a>
+                    {% endif %}
+                    {% if site.linkedin_username %}
+                    <a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    {% endif %}
+                    {% if site.x_username %}
+                    <a href="https://twitter.com/{{ site.x_username }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                    {% endif %}
+                    <a href="https://huggingface.co/SasikaA073" target="_blank"><i class="fas fa-robot"></i></a>
+                </div>
+                <div class="swiss-footer-copy">
+                    © {{ 'now' | date: "%Y" }} {{ site.first_name }} {{ site.last_name }}. Inspired by Swiss Style.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    {% include scripts/jquery.liquid %}
+    {% include scripts/bootstrap.liquid %}
+    {% include scripts/misc.liquid %}
+    {% include scripts/mathjax.liquid %}
+    {% include scripts/analytics.liquid %}
+</body>
+</html>

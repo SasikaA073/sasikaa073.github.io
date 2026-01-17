@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 
 title: "🤖 Bots"
 description: Automated bots for Instagram and Twitter using Selenium (Python)

@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 
 title: 💊 Smart Medibox 
 description: "A smart medibox developed for module EN2853 : Embedded Systems and Applications"

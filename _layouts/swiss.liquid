@@ -1,0 +1,367 @@
+---
+---
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+    {% include head.liquid %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="swiss-page">
+    
+    <!-- Swiss Header -->
+    <header class="swiss-header">
+        <div class="swiss-header-inner">
+            <a href="{{ site.baseurl }}/" class="swiss-logo">SA.</a>
+            <nav class="swiss-nav">
+                <a href="{{ '/' | relative_url }}" class="active">About</a>
+                <a href="#experience">Experience</a>
+                <a href="{{ '/blog/' | relative_url }}">Blog</a>
+                <a href="#projects">Projects</a>
+                <a href="{{ '/photography/' | relative_url }}">Photos</a>
+            </nav>
+            <button class="swiss-theme-toggle" aria-label="Toggle Dark Mode" onclick="const html = document.documentElement; const currentTheme = html.getAttribute('data-theme'); html.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark'); localStorage.setItem('theme', currentTheme === 'dark' ? 'light' : 'dark');">
+                <i class="fas fa-moon swiss-icon-light"></i>
+                <i class="fas fa-sun swiss-icon-dark"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="swiss-main">
+        
+        <!-- Hero Section -->
+        <section class="swiss-hero" id="about">
+            <div class="swiss-hero-grid">
+                <div class="swiss-hero-content">
+                    <h1 class="swiss-hero-name">
+                        {{ site.first_name | upcase }} <br>
+                        <span class="swiss-accent">{{ site.last_name | upcase }}</span>
+                    </h1>
+                    <div class="swiss-hero-bio">
+                        {{ content }}
+                    </div>
+                    <div class="swiss-hero-buttons">
+                        {% if site.github_username %}
+                        <a href="https://github.com/{{ site.github_username }}" class="swiss-btn" target="_blank">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        {% endif %}
+                        {% if site.linkedin_username %}
+                        <a href="https://linkedin.com/in/{{ site.linkedin_username }}" class="swiss-btn" target="_blank">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        {% endif %}
+                        {% if site.x_username %}
+                        <a href="https://twitter.com/{{ site.x_username }}" class="swiss-btn" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                            <span>Twitter</span>
+                        </a>
+                        {% endif %}
+
+                        <a href="https://huggingface.co/SasikaA073" class="swiss-btn" target="_blank">
+                            <i class="fas fa-robot"></i>
+                            <span>Hugging Face</span>
+                        </a>
+                        <a href="{{ '/assets/pdf/Sasika_CV.pdf' | relative_url }}" class="swiss-btn" target="_blank">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>CV</span>
+                        </a>
+                        <a href="mailto:{{ site.email }}" class="swiss-btn swiss-btn-primary">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email Me</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="swiss-hero-profile">
+                    {% if page.profile.image %}
+                    <div class="swiss-profile-image">
+                        <img src="{{ '/assets/img/' | append: page.profile.image | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }} Portrait">
+                    </div>
+                    {% endif %}
+                    <div class="swiss-profile-label">Researcher / Engineer / Developer</div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="swiss-divider">
+
+        <!-- Affiliations -->
+        <section class="swiss-affiliations">
+            <div class="swiss-affiliations-grid">
+                <div class="swiss-affiliations-label">I have studied / worked at</div>
+                <div class="swiss-logos">
+                    <a href="https://m3s.mit.edu/" target="_blank" rel="noopener">
+                        <img src="{{ '/assets/img/logos/m3s-light.svg' | relative_url }}" alt="M3S Lab" class="swiss-logo-light" style="height: 4rem;">
+                        <img src="{{ '/assets/img/logos/m3s-dark.svg' | relative_url }}" alt="M3S Lab" class="swiss-logo-dark" style="height: 4rem;">
+                    </a>
+                    <a href="https://computing.smu.edu.sg/" target="_blank" rel="noopener">
+                        <img src="{{ '/assets/img/logos/smu-light.png' | relative_url }}" alt="SMU" class="swiss-logo-light" style="height: 4rem;">
+                        <img src="{{ '/assets/img/logos/smu-dark.png' | relative_url }}" alt="SMU" class="swiss-logo-dark" style="height: 4rem;">
+                    </a>
+                    <a href="https://uom.lk/" target="_blank" rel="noopener">
+                        <img src="{{ '/assets/img/logos/uom-light.png' | relative_url }}" alt="University of Moratuwa" class="swiss-logo-light" style="height: 6rem;">
+                        <img src="{{ '/assets/img/logos/uom-dark.png' | relative_url }}" alt="University of Moratuwa" class="swiss-logo-dark" style="height: 6rem;">
+                    </a>
+                    <a href="https://ent.uom.lk/" target="_blank" rel="noopener">
+                        <img src="{{ '/assets/img/logos/entc-light.svg' | relative_url }}" alt="ENTC" class="swiss-logo-light" style="height: 2.5rem;">
+                        <img src="{{ '/assets/img/logos/entc-dark.svg' | relative_url }}" alt="ENTC" class="swiss-logo-dark" style="height: 2.5rem;">
+                    </a>
+                    <a href="https://edu.ieee.org/lk-uomsps/" target="_blank" rel="noopener">
+                        <img src="{{ '/assets/img/logos/sps-light.png' | relative_url }}" alt="IEEE SPS" class="swiss-logo-light" style="height: 4rem;">
+                        <img src="{{ '/assets/img/logos/sps-dark.png' | relative_url }}" alt="IEEE SPS" class="swiss-logo-dark" style="height: 4rem;">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <hr class="swiss-divider">
+
+        <!-- Experience Section -->
+        <section class="swiss-section" id="experience">
+            <div class="swiss-section-grid">
+                <h2 class="swiss-section-title">Experience</h2>
+                <div class="swiss-timeline">
+                    
+                    <!-- A*STAR -->
+                    <div class="swiss-timeline-item swiss-current">
+                        <div class="swiss-timeline-header">
+                            <h3 class="swiss-timeline-title">Research Intern (Remote)</h3>
+                            <span class="swiss-timeline-date">Jul 2025 - Present</span>
+                        </div>
+                        <h4 class="swiss-timeline-org">A*STAR Institute of High Performance Computing (IHPC), 🇸🇬 Singapore</h4>
+                        <ul class="swiss-timeline-list">
+                            <li>Conducting research on <span class="swiss-highlight">Vision-Language Models</span> for low-resource environments.</li>
+                            <li>Developing cross-architecture knowledge transfer pipelines using PyTorch.</li>
+                            <li>Collaborating with international research teams on cutting-edge AI solutions.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- SMU & M3S -->
+                    <div class="swiss-timeline-item">
+                        <div class="swiss-timeline-header">
+                            <h3 class="swiss-timeline-title">Research Intern</h3>
+                            <span class="swiss-timeline-date">Dec 2024 - Jun 2025</span>
+                        </div>
+                        <h4 class="swiss-timeline-org">Singapore Management University & M3S, SMART Lab, 🇸🇬 Singapore</h4>
+                        <ul class="swiss-timeline-list">
+                            <li>Developed 3D visual grounding frameworks for dynamic environments.</li>
+                            <li>Implemented real-time inference models on edge devices like <span class="swiss-highlight">Jetson Orin Nano</span>.</li>
+                            <li>Authored technical reports and contributed to lab publications on multimodal learning.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- QSentinel -->
+                    <div class="swiss-timeline-item">
+                        <div class="swiss-timeline-header">
+                            <h3 class="swiss-timeline-title">Team Lead - QSentinel</h3>
+                            <span class="swiss-timeline-date">Nov 2024</span>
+                        </div>
+                        <h4 class="swiss-timeline-org">IEEE ComSoc Student Competition 2024</h4>
+                        <ul class="swiss-timeline-list">
+                            <li>Received <span class="swiss-highlight">Honorary Mention</span> for innovative communications solution.</li>
+                            <li>Led a team of 4 engineers in designing a robust signal processing prototype.</li>
+                            <li>Presented technical findings to a panel of industry experts and academics.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- EcoNova -->
+                    <div class="swiss-timeline-item">
+                        <div class="swiss-timeline-header">
+                            <h3 class="swiss-timeline-title">Team Lead - EcoNova</h3>
+                            <span class="swiss-timeline-date">Sep 2024</span>
+                        </div>
+                        <h4 class="swiss-timeline-org">Spark Challenge 2024, UoM</h4>
+                        <ul class="swiss-timeline-list">
+                            <li><span class="swiss-highlight">First Place Winner</span> in the Electronic and Telecommunication Engineering Department challenge.</li>
+                            <li>Designed sustainable IoT monitoring systems for agricultural use cases.</li>
+                            <li>Optimized power consumption for long-term remote deployment.</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <hr class="swiss-divider">
+
+        <!-- Writing / Blog Section -->
+        <section class="swiss-section" id="blog">
+            <div class="swiss-section-grid">
+                <h2 class="swiss-section-title">Writing</h2>
+                <ul class="swiss-writing-list">
+                    {% assign sorted_posts = site.posts | sort: 'date' | reverse %}
+                    {% for post in sorted_posts limit: 4 %}
+                    <li class="swiss-writing-item">
+                        <a href="{{ post.url | relative_url }}">
+                            <h3 class="swiss-writing-title">
+                                {{ post.title }}
+                                <i class="fas fa-arrow-up-right-from-square swiss-arrow"></i>
+                            </h3>
+                            <p class="swiss-writing-meta">{{ post.date | date: "%B %d, %Y" }}</p>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+
+        <hr class="swiss-divider">
+
+        <!-- Projects Section -->
+        <section class="swiss-section" id="projects">
+            <div class="swiss-section-header">
+                <h2>Selected<br>Tools & Work</h2>
+            </div>
+            <div class="swiss-projects-grid">
+                {% assign sorted_projects = site.projects | sort: 'importance' %}
+                {% for project in sorted_projects limit: 12 %}
+                <a href="{{ project.url | relative_url }}" class="swiss-project-card">
+                    <div class="swiss-project-image">
+                        {% if project.img %}
+                        <img src="{{ project.img | relative_url }}" alt="{{ project.title }}">
+                        {% else %}
+                        <i class="fas fa-brain"></i>
+                        {% endif %}
+                    </div>
+                    <div class="swiss-project-content">
+                        <h3 class="swiss-project-title">{{ project.title }}</h3>
+                        <p class="swiss-project-desc">{{ project.description }}</p>
+                        {% if project.tags %}
+                        <div class="swiss-project-tags">
+                            {% for tag in project.tags limit: 3 %}
+                            <span class="swiss-tag">{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+
+        <hr class="swiss-divider">
+
+        <!-- Skills Section -->
+        <section class="swiss-section" id="skills">
+            <div class="swiss-section-header">
+                <h2>Skills &<br>Technologies</h2>
+            </div>
+            
+            <!-- Core Stack -->
+            <div class="swiss-skills-section">
+                <div class="swiss-section-grid">
+                    <h3 class="swiss-skills-category">Core Stack</h3>
+                    <div class="swiss-skills-grid">
+                        <div class="swiss-skill-item">
+                            <i class="fab fa-python"></i>
+                            <span>Python</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fas fa-code"></i>
+                            <span>C++</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fas fa-fire"></i>
+                            <span>PyTorch</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fab fa-docker"></i>
+                            <span>Docker</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fas fa-robot"></i>
+                            <span>ROS</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fab fa-linux"></i>
+                            <span>Linux</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fab fa-git-alt"></i>
+                            <span>Git</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fas fa-cube"></i>
+                            <span>OpenCV</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fas fa-microchip"></i>
+                            <span>Arduino</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fas fa-database"></i>
+                            <span>SQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Development -->
+            <div class="swiss-skills-section">
+                <div class="swiss-section-grid">
+                    <h3 class="swiss-skills-category">Development</h3>
+                    <div class="swiss-skills-grid">
+                        <div class="swiss-skill-item">
+                            <i class="fab fa-react"></i>
+                            <span>React</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fab fa-js"></i>
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fab fa-html5"></i>
+                            <span>HTML5</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fab fa-css3-alt"></i>
+                            <span>CSS3</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fab fa-java"></i>
+                            <span>Java</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="swiss-footer">
+        <div class="swiss-footer-inner">
+            <div class="swiss-footer-cta">
+                <h4>Let's build something useful.</h4>
+                <p>Open for research collaborations and engineering opportunities.</p>
+            </div>
+            <div class="swiss-footer-social">
+                <div class="swiss-footer-icons">
+                    {% if site.github_username %}
+                    <a href="https://github.com/{{ site.github_username }}" target="_blank"><i class="fab fa-github"></i></a>
+                    {% endif %}
+                    {% if site.linkedin_username %}
+                    <a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    {% endif %}
+                    {% if site.x_username %}
+                    <a href="https://twitter.com/{{ site.x_username }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                    {% endif %}
+                    <a href="https://huggingface.co/SasikaA073" target="_blank"><i class="fas fa-robot"></i></a>
+                </div>
+                <div class="swiss-footer-copy">
+                    © {{ 'now' | date: "%Y" }} {{ site.first_name }} {{ site.last_name }}. Inspired by Swiss Style.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    {% include scripts/jquery.liquid %}
+    {% include scripts/bootstrap.liquid %}
+    {% include scripts/misc.liquid %}
+    {% include scripts/analytics.liquid %}
+</body>
+</html>

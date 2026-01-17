@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 
 title: 📡 Communication Design Project   
 description: Point-to-point wireless network developed using GNU Radio with Blade-RF and interfaced with Streamlit

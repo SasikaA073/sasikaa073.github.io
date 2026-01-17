@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 
 title: "🫂 Unilink Project - Social media platform"
 description: A full stack webapp for community building developed using Django. This can be used for boilerplate for building any community

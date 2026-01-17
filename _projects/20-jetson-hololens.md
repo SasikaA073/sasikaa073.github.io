@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 title: "🌐 Jetson-Hololens Distributed Server Integration"
 description: "A distributed system integrating NVIDIA Jetson for edge computing with Microsoft Hololens for AR visualization."
 img: assets/img/jetson_hololens/hololens_sample_img.jpg

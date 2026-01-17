@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 
 title: 🧠 Low-Resource Cross-Architecture Knowledge Transfer for Vision-Language Models
 description: This is the work that I did during my internship at SMU & M3S

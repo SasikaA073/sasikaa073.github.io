@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: swiss-project
 
 title: "📃 Student Performance Dataset"
 date: 2022-10-05T14:08:51+05:30

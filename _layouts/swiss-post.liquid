@@ -1,0 +1,182 @@
+---
+---
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+    {% include head.liquid %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    {% if page._styles %}
+    <style type="text/css">
+        {{ page._styles }}
+    </style>
+    {% endif %}
+</head>
+<body class="swiss-page swiss-post-page">
+    
+    <!-- Swiss Header -->
+    <header class="swiss-header">
+        <div class="swiss-header-inner">
+            <a href="{{ site.baseurl }}/" class="swiss-logo">SA.</a>
+            <nav class="swiss-nav">
+                <a href="{{ '/' | relative_url }}">About</a>
+                <a href="{{ '/' | relative_url }}#experience">Experience</a>
+                <a href="{{ '/blog/' | relative_url }}" class="active">Blog</a>
+                <a href="{{ '/' | relative_url }}#projects">Projects</a>
+                <a href="{{ '/photography/' | relative_url }}">Photos</a>
+            </nav>
+            <button class="swiss-theme-toggle" aria-label="Toggle Dark Mode" onclick="const html = document.documentElement; const currentTheme = html.getAttribute('data-theme'); html.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark'); localStorage.setItem('theme', currentTheme === 'dark' ? 'light' : 'dark');">
+                <i class="fas fa-moon swiss-icon-light"></i>
+                <i class="fas fa-sun swiss-icon-dark"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="swiss-main swiss-article-main">
+        
+        <!-- Back to Blog -->
+        <a href="{{ '/blog/' | relative_url }}" class="swiss-back-link">
+            <i class="fas fa-arrow-left"></i> Back to Blog
+        </a>
+
+        <!-- Article Header -->
+        <article class="swiss-article">
+            <header class="swiss-article-header">
+                <h1 class="swiss-article-title">{{ page.title }}</h1>
+                
+                <div class="swiss-article-meta">
+                    <span class="swiss-article-date">
+                        <i class="fas fa-calendar"></i>
+                        {{ page.date | date: "%B %d, %Y" }}
+                    </span>
+                    {% assign read_time = page.content | number_of_words | divided_by: 180 | plus: 1 %}
+                    <span class="swiss-article-read">
+                        <i class="fas fa-clock"></i>
+                        {{ read_time }} min read
+                    </span>
+                    {% if page.author %}
+                    <span class="swiss-article-author">
+                        <i class="fas fa-user"></i>
+                        {{ page.author }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                {% if page.tags.size > 0 or page.categories.size > 0 %}
+                <div class="swiss-article-tags">
+                    {% for tag in page.tags %}
+                    <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}" class="swiss-tag">
+                        #{{ tag }}
+                    </a>
+                    {% endfor %}
+                    {% for category in page.categories %}
+                    <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}" class="swiss-tag swiss-tag-category">
+                        {{ category }}
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if page.description %}
+                <p class="swiss-article-description">{{ page.description }}</p>
+                {% endif %}
+            </header>
+
+            <hr class="swiss-divider">
+
+            <!-- Table of Contents -->
+            {% if page.toc and page.toc.beginning %}
+            <nav class="swiss-toc">
+                <h4 class="swiss-toc-title">Table of Contents</h4>
+                {% toc %}
+            </nav>
+            <hr class="swiss-divider">
+            {% endif %}
+
+            <!-- Article Content -->
+            <div class="swiss-article-content">
+                {{ content }}
+            </div>
+
+            <!-- References -->
+            {% if page.related_publications %}
+            <hr class="swiss-divider">
+            <section class="swiss-references">
+                <h2>References</h2>
+                <div class="publications">
+                    {% bibliography --cited_in_order %}
+                </div>
+            </section>
+            {% endif %}
+        </article>
+
+        <hr class="swiss-divider">
+
+        <!-- Related Posts -->
+        {% if site.related_blog_posts.enabled %}
+            {% if page.related_posts == null or page.related_posts %}
+            <section class="swiss-related-posts">
+                <h3 class="swiss-related-title">Related Posts</h3>
+                <div class="swiss-related-grid">
+                    {% assign related = site.related_posts | slice: 0, 3 %}
+                    {% for post in related %}
+                    <a href="{{ post.url | relative_url }}" class="swiss-related-card">
+                        <h4>{{ post.title }}</h4>
+                        <p>{{ post.description | truncate: 80 }}</p>
+                        <span class="swiss-related-date">{{ post.date | date: "%b %d, %Y" }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+        {% endif %}
+
+        <!-- Comments -->
+        {% if site.disqus_shortname and page.disqus_comments %}
+        <section class="swiss-comments">
+            {% include disqus.liquid %}
+        </section>
+        {% endif %}
+        {% if site.giscus and page.giscus_comments %}
+        <section class="swiss-comments">
+            {% include giscus.liquid %}
+        </section>
+        {% endif %}
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="swiss-footer">
+        <div class="swiss-footer-inner">
+            <div class="swiss-footer-cta">
+                <h4>Let's build something useful.</h4>
+                <p>Open for research collaborations and engineering opportunities.</p>
+            </div>
+            <div class="swiss-footer-social">
+                <div class="swiss-footer-icons">
+                    {% if site.github_username %}
+                    <a href="https://github.com/{{ site.github_username }}" target="_blank"><i class="fab fa-github"></i></a>
+                    {% endif %}
+                    {% if site.linkedin_username %}
+                    <a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    {% endif %}
+                    {% if site.x_username %}
+                    <a href="https://twitter.com/{{ site.x_username }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                    {% endif %}
+                </div>
+                <div class="swiss-footer-copy">
+                    © {{ 'now' | date: "%Y" }} {{ site.first_name }} {{ site.last_name }}. Inspired by Swiss Style.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    {% include scripts/jquery.liquid %}
+    {% include scripts/bootstrap.liquid %}
+    {% include scripts/misc.liquid %}
+    {% include scripts/mathjax.liquid %}
+    {% include scripts/analytics.liquid %}
+</body>
+</html>
