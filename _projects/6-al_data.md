@@ -4,8 +4,8 @@ layout: swiss-project
 title: "📃 GCE AL 2020 Student Performance Dataset"
 date: 2022-10-05T14:08:51+05:30
 draft: false
-tags : ['Data Engineering','AWS EC2']
-description : "Dataset of results of candidates who sat for GCE AL (University Entrance Examination) containing  more than 300,000 records "
+tags : ['Data Engineering','AWS EC2', 'Pandas']
+description : "Created a dataset of results of candidates who sat for GCE AL (University Entrance Examination) containing  more than 330,000 records"
 img: assets/img/projects/kaggle_2020_dataset.jpeg
 
 # img: assets/img/12.jpg

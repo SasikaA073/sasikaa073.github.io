@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+  <!-- Website verification -->
+  
+    <meta name="google-site-verification" content="1lC8Y8nSYaZ55hcRaaoismFKHlitt3F6c6dnANkKlBY">
+  
+  
+  <!--
+    Avoid warning on Google Chrome Error with Permissions-Policy header:
+    Origin trial controlled feature not enabled: 'interest-cohort'.
+    see https://stackoverflow.com/a/75119417
+  -->
+  <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      Photos | Sasika Amarasinghe
+    
+  
+</title>
+<meta name="author" content="Sasika Amarasinghe">
+<meta name="description" content="Sasika Amarasinghe's website
+">
+
+  <meta name="keywords" content="sasika-amarasinghe, deep-learning, computational-photography, explainableAI, interpretableAI">
+
+
+
+
+
+
+
+
+
+
+<!-- Bootstrap & MDB -->
+<link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04">
+<!-- <link rel="stylesheet" href="/assets/css/mdb.min.css?62a43d1430ddb46fc4886f9d0e3b49b8"> -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+
+<!-- Bootstrap Table -->
+
+
+<!-- Fonts & Icons -->
+<link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5">
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+
+
+<!-- Styles -->
+
+  <link rel="shortcut icon" href="/assets/img/favicon.jpg?878661e19777baf80676c1331df4a4c3">
+
+<link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e">
+<link rel="canonical" href="https://sasikaa073.github.io/photography/">
+
+<!-- Dark Mode -->
+
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+  <script src="/assets/js/theme.js?b4d278615fd7d8d7929c5ffa91676b9c"></script>
+ 
+
+<!-- GeoJSON support via Leaflet -->
+
+
+<!-- diff2html -->
+
+
+
+
+
+
+<!-- Font Awesome -->
+<script defer src="https://kit.fontawesome.com/6d2e407f2b.js" crossorigin="anonymous"></script>   
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <script src="https://rawcdn.githack.com/nextapps-de/spotlight/0.7.8/dist/spotlight.bundle.js" defer></script>
+    
+    <style>
+        /* Adapt Gallery Styles to Swiss Theme */
+        .swiss-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem; /* More breathing room for Swiss style */
+            margin-top: 2rem;
+        }
+
+        .spotlight {
+            width: 100%;
+            aspect-ratio: 3/4; /* Consistent portrait aspect ratio */
+            position: relative;
+            overflow: hidden;
+            background-color: var(--swiss-surface);
+            border: 1px solid var(--swiss-border);
+            display: block; /* Ensure anchor acts as block */
+        }
+
+        .spotlight img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .spotlight:hover img {
+            transform: scale(1.05); /* Subtle zoom on hover */
+        }
+
+        /* Blur-up Animation */
+        .blur-load {
+            opacity: 0;
+            filter: blur(10px);
+            transition: opacity 0.5s ease-out, filter 0.5s ease-out, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .blur-load.loaded {
+            opacity: 1;
+            filter: blur(0);
+        }
+
+        /* Overlay styling */
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 1rem 1rem 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+
+        .spotlight:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .swiss-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+             .swiss-gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Intro text styling */
+        .swiss-gallery-intro {
+            max-width: 48rem;
+            margin: 0 auto 4rem auto;
+            text-align: center;
+            font-size: 1.125rem;
+            color: var(--swiss-muted);
+            line-height: 1.7;
+        }
+        
+        .swiss-gallery-intro p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .swiss-gallery-intro a {
+            color: var(--swiss-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .swiss-gallery-intro a:hover {
+             text-decoration: underline;
+        }
+        
+        .instagram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600 !important;
+        }
+    </style>
+</head>
+<body class="swiss-page">
+    
+    <!-- Swiss Header -->
+    <header class="swiss-header">
+        <div class="swiss-header-inner">
+            <a href="/" class="swiss-logo">SA.</a>
+            <nav class="swiss-nav">
+                <a href="/">About</a>
+                <a href="/#experience">Experience</a>
+                <a href="/blog/">Blog</a>
+                <a href="/#projects">Projects</a>
+                <a href="/#skills">Skills</a>
+                <a href="/photography/" class="active">Photos</a>
+            </nav>
+           <button class="swiss-theme-toggle" aria-label="Toggle Dark Mode" onclick="const html = document.documentElement; const currentTheme = html.getAttribute('data-theme'); html.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark'); localStorage.setItem('theme', currentTheme === 'dark' ? 'light' : 'dark');">
+                <i class="fas fa-moon swiss-icon-light"></i>
+                <i class="fas fa-sun swiss-icon-dark"></i>
+            </button>
+            <button class="swiss-mobile-toggle" aria-label="Toggle Menu" onclick="document.querySelector('.swiss-nav').classList.toggle('active'); document.querySelector('.swiss-mobile-overlay').classList.toggle('active');">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="swiss-mobile-overlay" onclick="document.querySelector('.swiss-nav').classList.remove('active'); document.querySelector('.swiss-mobile-overlay').classList.remove('active');"></div>
+        <script>
+            // Close mobile menu when a link is clicked
+            document.querySelectorAll('.swiss-nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.querySelector('.swiss-nav').classList.remove('active');
+                    document.querySelector('.swiss-mobile-overlay').classList.remove('active');
+                });
+            });
+        </script>
+        
+    </header>
+
+    <main class="swiss-main">
+        
+
+
+        <!-- Content (Intro Text) -->
+        <div class="swiss-gallery-intro">
+            <p>One of my favorite hobbies is photography. Most of the photos here were taken with an iPhone 12 ( That’s how I fell in love with computational photography!!! ), and a few were taken with a Canon camera. I walk to clear my mind, and I take photos along the way. The following is my photography page on Instagram.</p>
+
+<center>
+<a href="https://www.instagram.com/sasika.visuals/" target="_blank" rel="noopener noreferrer" class="instagram-link">
+  <i class="fa-brands fa-instagram"></i> sasika.visuals
+</a>
+</center>
+
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="swiss-gallery-grid spotlight-group">
+            
+             
+             
+             
+             
+             
+             
+             
+              
+              
+              
+              
+              
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/35.jpg" data-title="Jewel Changi 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/35.jpg" alt="35.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Jewel Changi 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/4.jpg" data-title="The Fullerton Hotel 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/4.jpg" alt="4.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">The Fullerton Hotel 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/20.jpg" data-title="Singapore 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/20.jpg" alt="20.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Singapore 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/8.jpg" data-title="Penang Hill 🇲🇾 • 2025">
+                  <img src="/assets/img/Photography/photos/8.jpg" alt="8.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Penang Hill 🇲🇾 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/18.jpg" data-title="Kek Lok Si Temple 🇲🇾 • 2025">
+                  <img src="/assets/img/Photography/photos/18.jpg" alt="18.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Kek Lok Si Temple 🇲🇾 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/22.jpg" data-title="Mandaram Nuwara 🇱🇰 • 2025">
+                  <img src="/assets/img/Photography/photos/22.jpg" alt="22.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Mandaram Nuwara 🇱🇰 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/19.jpg" data-title="Chinatown 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/19.jpg" alt="19.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Chinatown 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/14.jpg" data-title="Tan Jetty, Penang 🇲🇾 • 2025">
+                  <img src="/assets/img/Photography/photos/14.jpg" alt="14.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Tan Jetty, Penang 🇲🇾 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/33.jpg" data-title="Chinatown 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/33.jpg" alt="33.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Chinatown 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/32.jpg" data-title="Haji Lane 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/32.jpg" alt="32.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Haji Lane 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/5.jpg" data-title="Haji Lane 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/5.jpg" alt="5.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Haji Lane 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/15.jpg" data-title="Haji Lane 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/15.jpg" alt="15.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Haji Lane 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/11.jpg" data-title="Changi Airport 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/11.jpg" alt="11.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Changi Airport 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/13.jpg" data-title="Chinese Garden 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/13.jpg" alt="13.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Chinese Garden 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/7.jpg" data-title="Jewel Changi 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/7.jpg" alt="7.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Jewel Changi 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/24.jpg" data-title="Sentosa 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/24.jpg" alt="24.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Sentosa 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/26.jpg" data-title="Marina Bay Sands 🇸🇬 • 2025">
+                  <img src="/assets/img/Photography/photos/26.jpg" alt="26.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Marina Bay Sands 🇸🇬 • 2025</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/1.jpg" data-title="Sinharaja Rainforest 🇱🇰 • 2024">
+                  <img src="/assets/img/Photography/photos/1.jpg" alt="1.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Sinharaja Rainforest 🇱🇰 • 2024</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/6.jpg" data-title="Pelwatta 🇱🇰 • 2024">
+                  <img src="/assets/img/Photography/photos/6.jpg" alt="6.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Pelwatta 🇱🇰 • 2024</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/12.jpg" data-title="Upper Bomburu Falls 🇱🇰 • 2024">
+                  <img src="/assets/img/Photography/photos/12.jpg" alt="12.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Upper Bomburu Falls 🇱🇰 • 2024</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/27.jpg" data-title="The Central Point, Colombo 🇱🇰 • 2024">
+                  <img src="/assets/img/Photography/photos/27.jpg" alt="27.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">The Central Point, Colombo 🇱🇰 • 2024</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/31.jpg" data-title="Pelwatta 🇱🇰 • 2024">
+                  <img src="/assets/img/Photography/photos/31.jpg" alt="31.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Pelwatta 🇱🇰 • 2024</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/10.jpg" data-title="Thanankilappu 🇱🇰 • 2023">
+                  <img src="/assets/img/Photography/photos/10.jpg" alt="10.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Thanankilappu 🇱🇰 • 2023</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/25.jpg" data-title="Pannai, Jaffna 🇱🇰 • 2023">
+                  <img src="/assets/img/Photography/photos/25.jpg" alt="25.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Pannai, Jaffna 🇱🇰 • 2023</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/28.jpg" data-title="Nuwara Eliya 🇱🇰 • 2023">
+                  <img src="/assets/img/Photography/photos/28.jpg" alt="28.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Nuwara Eliya 🇱🇰 • 2023</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/30.jpg" data-title="Jaffna Fort 🇱🇰 • 2023">
+                  <img src="/assets/img/Photography/photos/30.jpg" alt="30.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Jaffna Fort 🇱🇰 • 2023</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/3.jpg" data-title="Little Adam's Peak 🇱🇰 • 2022">
+                  <img src="/assets/img/Photography/photos/3.jpg" alt="3.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Little Adam's Peak 🇱🇰 • 2022</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/9.jpg" data-title="Nuwara Eliya 🇱🇰 • 2022">
+                  <img src="/assets/img/Photography/photos/9.jpg" alt="9.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Nuwara Eliya 🇱🇰 • 2022</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/16.jpg" data-title="Haputale 🇱🇰 • 2022">
+                  <img src="/assets/img/Photography/photos/16.jpg" alt="16.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Haputale 🇱🇰 • 2022</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/21.jpg" data-title="Haputale 🇱🇰 • 2022">
+                  <img src="/assets/img/Photography/photos/21.jpg" alt="21.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Haputale 🇱🇰 • 2022</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/34.jpg" data-title="Ampara 🇱🇰 • 2021">
+                  <img src="/assets/img/Photography/photos/34.jpg" alt="34.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Ampara 🇱🇰 • 2021</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/2.jpg" data-title="Adisham Hall 🇱🇰 • 2018">
+                  <img src="/assets/img/Photography/photos/2.jpg" alt="2.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Adisham Hall 🇱🇰 • 2018</div>
+                </a>
+              
+                
+                
+                
+                
+                
+                
+                
+                
+                <a class="spotlight" href="/assets/img/Photography/photos/17.jpg" data-title="Adisham Hall 🇱🇰 • 2018">
+                  <img src="/assets/img/Photography/photos/17.jpg" alt="17.jpg" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
+                  <div class="gallery-overlay">Adisham Hall 🇱🇰 • 2018</div>
+                </a>
+              
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="swiss-footer">
+        <div class="swiss-footer-inner">
+            <div class="swiss-footer-cta">
+                <h4>Let's build something useful.</h4>
+                <p>Open for research collaborations and engineering opportunities.</p>
+            </div>
+            <div class="swiss-footer-social">
+                <div class="swiss-footer-icons">
+                    
+                    <a href="https://github.com/SasikaA073" target="_blank" rel="external nofollow noopener"><i class="fab fa-github"></i></a>
+                    
+                    
+                    <a href="https://linkedin.com/in/sasika-amarasinghe" target="_blank" rel="external nofollow noopener"><i class="fab fa-linkedin"></i></a>
+                    
+                    
+                    <a href="https://twitter.com/SasikaA073" target="_blank" rel="external nofollow noopener"><i class="fab fa-twitter"></i></a>
+                    
+                    <a href="https://huggingface.co/SasikaA073" target="_blank" rel="external nofollow noopener"><i class="fas fa-robot"></i></a>
+                </div>
+                <div class="swiss-footer-copy">
+                    Designed &amp; Developed with <i class="fas fa-heart" style="color: var(--swiss-primary);"></i> by Sasika
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+    <!-- Bootsrap & MDB scripts -->
+<script src="/assets/js/bootstrap.bundle.min.js" defer></script>
+<!-- <script src="/assets/js/mdb.min.js"></script> -->
+<script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous" defer></script>
+
+    
+  <!-- Enable Tooltips -->
+  <script type="text/javascript">
+    $(function () {
+      $('[data-toggle="tooltip"]').tooltip();
+    });
+  </script>
+
+
+  <!-- Medium Zoom JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
+
+
+
+<!-- Bootstrap Table -->
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?2930004b8d7fcd0a8e00fdcfc8fc9f24"></script>
+<script defer src="/assets/js/common.js?da39b660470d1ba6e6b8bf5f37070b6e"></script>
+<script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script>
+
+    
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GXX32S7ZX1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-GXX32S7ZX1');
+  </script>
+
+
+
+</body>
+</html>

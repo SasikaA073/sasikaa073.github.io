@@ -137,7 +137,12 @@
                 <div class="swiss-related-grid">
                     {% assign related = site.related_posts | slice: 0, 3 %}
                     {% for post in related %}
-                    <a href="{{ post.url | relative_url }}" class="swiss-related-card">
+                    {% if post.redirect %}
+                        {% assign related_url = post.redirect %}
+                    {% else %}
+                        {% assign related_url = post.url | relative_url %}
+                    {% endif %}
+                    <a href="{{ related_url }}" {% if post.external_source %}target="_blank"{% endif %} class="swiss-related-card">
                         <h4>{{ post.title }}</h4>
                         <p>{{ post.description | truncate: 80 }}</p>
                         <span class="swiss-related-date">{{ post.date | date: "%b %d, %Y" }}</span>

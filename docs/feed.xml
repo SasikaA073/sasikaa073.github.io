@@ -1,1841 +1,363 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://sasikaa073.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://sasikaa073.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-01-18T16:16:41+05:30</updated><id>https://sasikaa073.github.io/feed.xml</id><title type="html">blank</title><subtitle>Sasika Amarasinghe&apos;s website
-</subtitle><entry><title type="html">Capture Activations and Attention Maps using PyTorch Hooks</title><link href="https://sasikaa073.github.io/blog/2025/activation-attention-maps-hooks-new/" rel="alternate" type="text/html" title="Capture Activations and Attention Maps using PyTorch Hooks" /><published>2025-07-28T00:00:00+05:30</published><updated>2025-07-28T00:00:00+05:30</updated><id>https://sasikaa073.github.io/blog/2025/activation-attention-maps-hooks-new</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2025/activation-attention-maps-hooks-new/"><![CDATA[<h2 id="import-libraries">Import Libraries</h2>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://sasikaa073.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://sasikaa073.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-01-19T03:05:44+05:30</updated><id>https://sasikaa073.github.io/feed.xml</id><title type="html">blank</title><subtitle>Sasika Amarasinghe&apos;s website | Engineer | Researcher | Developer | Multimodal Learning | 3D Computer Vision | Embodied AI | Explainable AI 
+</subtitle><entry><title type="html">How I Stumbled Upon a major Vision Transformer Flaw (and Found the Fix)</title><link href="https://sasikaa073.github.io/blog/2025/vit-flaw/" rel="alternate" type="text/html" title="How I Stumbled Upon a major Vision Transformer Flaw (and Found the Fix)" /><published>2025-12-04T00:00:00+05:30</published><updated>2025-12-04T00:00:00+05:30</updated><id>https://sasikaa073.github.io/blog/2025/vit-flaw</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2025/vit-flaw/"><![CDATA[<p>For my Deep Learning for Vision project, I chose to work on extending explainability methods for new vision transformers. As for the explainability methods, I selected CheferCAM, Raw Attention maps, and Attention Rollout.</p>
 
-<details>
-<summary>Click to expand</summary>
+<p>We know that in</p>
 
-```python
-import os
-import torch
-import datasets
-import timm
-from PIL import Image
-import numpy as np
-import matplotlib.pyplot as plt
-from collections import OrderedDict
-import torch.nn.functional as F
-import math
-import inspect
-```
+<p>I recently started working with DINOv2, currently one of the most powerful backbones for computer vision. My goal was simple: visualize what the model was “looking at” when it classified an image.</p>
 
-</details>
+<p>I fired up my standard interpretability toolkit—Raw Attention, Attention Rollout, and the “gold standard” CheferCAM (Transformer Attribution). I expected to see a heatmap highlighting the object of interest (like a dog or a car).</p>
 
-<h3 id="mount-google-drive">Mount Google Drive</h3>
+<p>Instead, I got garbage.</p>
 
-<details>
-<summary>Click to expand</summary>
+<p>The “Bug” That Wasn’t a Bug
+I ran the visualization code on a standard image of a dog and a cat.</p>
 
-```python
-from google.colab import drive
-drive.mount('/content/drive')
-```
+<p>My Expectation: A nice, warm heatmap covering the dog.</p>
 
-</details>
+<p>The Reality: A mess. The model seemed to be staring intensely at… the empty sky? The corners of the image? The floor?</p>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Drive already mounted at /content/drive; to attempt to forcibly remount, call drive.mount("/content/drive", force_remount=True).
+<p>I thought my code was broken. I spent hours debugging, checking my normalization, my layer indices, and my gradients. To prove “it’s not me, it’s you,” I ran the exact same code on a different model, DeiT-3.</p>
+
+<p>The difference was night and day.</p>
+
+<p>Exhibit A: The DeiT-3 Baseline When I ran CheferCAM on deit3_base_patch16_224, it worked perfectly. You can see the model clearly attending to the “Bull Mastiff” (Class 243) and the “Tiger Cat” (Class 282). The heatmaps are smooth, localized, and make sense.</p>
+
+<p>Exhibit B: The DINOv2 Disaster Then I switched back to the standard DINOv2 model. Look at the raw attention maps on Page 8 of my experiments. Instead of focusing on the dog, the attention creates these massive, bright “hotspots” in random, boring parts of the image—like the white wall or the empty floor. The actual object is barely visible.</p>
+
+<p>I realized: My code works. The model is broken.</p>
+
+<p>The Discovery: “Attention Sinks”
+It turns out, I wasn’t the only one seeing ghosts. I stumbled upon a paper titled “Vision Transformers Need Registers,” which explained exactly what I was seeing.</p>
+
+<p>Here is what happens:</p>
+
+<p>The Problem: Vision Transformers need to store “global information” (e.g., “this whole scene is a living room”).</p>
+
+<p>The Hack: Since the standard DINOv2 architecture doesn’t have a dedicated “scratchpad” for this info, it hijacks low-information background patches (like the sky or a wall) to store it.</p>
+
+<p>The Artifact: Because these patches are being used as storage bins, the model attends to them aggressively.</p>
+
+<p>This creates “High-Norm Artifacts.” To an interpretability algorithm like CheferCAM, these storage bins look like the most important features in the image, completely drowning out the actual object.</p>
+
+<p>Why CheferCAM Failed: The authors of CheferCAM likely developed their method on supervised models (like DeiT or the original ViT), which don’t exhibit this behavior as strongly. You can see in my PDF that DeiT-3 Small and Base produce beautiful, artifact-free maps. The “Attention Sink” phenomenon is specific to large, self-supervised models like DINOv2, effectively breaking standard explainability tools.</p>
+
+<p>The Fix: Registers
+The solution proposed by the paper (and now implemented in the reg4 versions of DINOv2) is brilliantly simple: Give the model a scratchpad.</p>
+
+<p>They added 4 extra tokens called Registers (reg4) to the model. These tokens are separate from the image patches.</p>
+
+<p>Result: The model now stores that global info in the Registers.</p>
+
+<p>Impact: It stops hijacking the background patches.</p>
+
+<p>Exhibit C: DINOv2 With Registers I switched my backbone to vit_base_patch14_reg4_dinov2. The difference was instant. Look at Page 7. The artifacts are gone. The attention map snaps back onto the Bull Mastiff, just like the DeiT model.</p>
+
+<p>Summary: What I Learned
+If you are working with DINOv2 for dense prediction (segmentation, depth) or explainability, you must use the register-enabled models.</p>
+
+<p>Standard DINOv2: Full of “ghost” artifacts that ruin visualization.</p>
+
+<p>DINOv2 (reg4): Clean, interpretable attention maps.</p>
+
+<p>It’s a rare case where a “bug” in visualization reveals a deep, fundamental mechanical behavior of how the neural network “thinks.” The ghosts were real—they just weren’t ghosts; they were the model’s notes.</p>]]></content><author><name></name></author><category term="deep-learning" /><category term="computer-vision" /><summary type="html"><![CDATA[ViTs need registers to function properly?]]></summary></entry><entry><title type="html">Capture Activations and Attention Maps using PyTorch Hooks</title><link href="https://sasikaa073.github.io/blog/2025/activation-attention-maps-hooks/" rel="alternate" type="text/html" title="Capture Activations and Attention Maps using PyTorch Hooks" /><published>2025-09-28T00:00:00+05:30</published><updated>2025-09-28T00:00:00+05:30</updated><id>https://sasikaa073.github.io/blog/2025/activation-attention-maps-hooks</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2025/activation-attention-maps-hooks/"><![CDATA[<p>I first stumbled upon hooks when I was trying to implement CheferCAM during my internship for the explainability of ViTs. This is how a code snippet from <a href="https://github.com/hila-chefer/Transformer-Explainability/blob/main/modules/layers_ours.py">that codebase</a> look like. It was kind of very strange to me, at that time.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">forward_hook</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nf">type</span><span class="p">(</span><span class="nb">input</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="ow">in</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">X</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">input</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">i</span><span class="p">.</span><span class="nf">detach</span><span class="p">()</span>
+            <span class="n">x</span><span class="p">.</span><span class="n">requires_grad</span> <span class="o">=</span> <span class="bp">True</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">X</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">X</span> <span class="o">=</span> <span class="nb">input</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nf">detach</span><span class="p">()</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">X</span><span class="p">.</span><span class="n">requires_grad</span> <span class="o">=</span> <span class="bp">True</span>
+
+    <span class="n">self</span><span class="p">.</span><span class="n">Y</span> <span class="o">=</span> <span class="n">output</span>
+
+
+<span class="k">def</span> <span class="nf">backward_hook</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">grad_input</span><span class="p">,</span> <span class="n">grad_output</span><span class="p">):</span>
+    <span class="n">self</span><span class="p">.</span><span class="n">grad_input</span> <span class="o">=</span> <span class="n">grad_input</span>
+    <span class="n">self</span><span class="p">.</span><span class="n">grad_output</span> <span class="o">=</span> <span class="n">grad_output</span>
 </code></pre></div></div>
 
-<details>
-<summary>Click to expand</summary>
+<p>I got to know that <strong>Hooks</strong> is one of the most powerful yet under-documented features in PyTorch. When working with complex deep learning models—especially “black box” architectures like Vision Transformers (ViTs)—we often need to peek inside to understand how information flows.</p>
 
+<p>Before we dive into Hooks, there’s one prerequisite. Hooks allow us to dynamically interrupt the computational graph in the forward or backward pass. If “static” and “dynamic” computational graphs are alien to you, I strongly suggest you to read this <a href="https://www.digitalocean.com/community/tutorials/pytorch-101-understanding-graphs-and-automatic-differentiation">amazing post</a> about computational graphs.</p>
 
-os.chdir('drive/MyDrive/Deep Learning Sample')
+<p>Whether you are debugging a model, working on interpretability, or trying to visualize what a specific layer is focusing on, you need access to intermediate outputs. Modifying the source code of a library (like <code class="language-plaintext highlighter-rouge">timm</code> or <code class="language-plaintext highlighter-rouge">torchvision</code>) to return these values is messy and unsustainable.</p>
 
+<p>This is where PyTorch Hooks come in. They allow you to dynamically inspect internal module inputs and outputs during the forward or backward pass without altering the model definition.</p>
 
-</details>
+<p>In this post, I will demonstrate how to use forward hooks to extract <strong>activations</strong> and <strong>attention maps</strong> from a Vision Transformer (<code class="language-plaintext highlighter-rouge">vit_tiny_patch16_224</code>) available in the <code class="language-plaintext highlighter-rouge">timm</code> library.</p>
 
-<details>
-<summary>Click to expand</summary>
+<h2 id="1-setting-up-the-environment">1. Setting Up the Environment</h2>
 
-```python
-os.getcwd()
-```
+<p>First, let’s load the necessary libraries and a sample image. We will use a pre-trained ViT model.</p>
 
-</details>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">torch</span>
+<span class="kn">import</span> <span class="n">timm</span>
+<span class="kn">from</span> <span class="n">PIL</span> <span class="kn">import</span> <span class="n">Image</span>
+<span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
+<span class="kn">import</span> <span class="n">matplotlib.pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<span class="kn">from</span> <span class="n">collections</span> <span class="kn">import</span> <span class="n">OrderedDict</span>
+<span class="kn">import</span> <span class="n">torch.nn.functional</span> <span class="k">as</span> <span class="n">F</span>
+<span class="kn">import</span> <span class="n">math</span>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>'/content/drive/MyDrive/Deep Learning Sample'
+<span class="c1"># Load a sample image (ensure you have an image path ready)
+</span><span class="n">dog_img_path</span> <span class="o">=</span> <span class="sh">"</span><span class="s">Sample Images/dog_image.png</span><span class="sh">"</span>
+<span class="n">dog_img_np</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">(</span><span class="n">Image</span><span class="p">.</span><span class="nf">open</span><span class="p">(</span><span class="n">dog_image</span><span class="p">.</span><span class="n">png</span><span class="p">))</span>
+
+<span class="c1"># Preprocessing function
+</span><span class="k">def</span> <span class="nf">preprocess_img</span><span class="p">(</span><span class="n">img_np</span><span class="p">):</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">torch</span><span class="p">.</span><span class="nf">from_numpy</span><span class="p">(</span><span class="n">img_np</span><span class="p">).</span><span class="nf">permute</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">).</span><span class="nf">float</span><span class="p">()</span> <span class="o">/</span> <span class="mf">255.0</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">F</span><span class="p">.</span><span class="nf">interpolate</span><span class="p">(</span><span class="n">img</span><span class="p">.</span><span class="nf">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">224</span><span class="p">,</span><span class="mi">224</span><span class="p">),</span> 
+                        <span class="n">mode</span><span class="o">=</span><span class="sh">'</span><span class="s">bilinear</span><span class="sh">'</span><span class="p">,</span> <span class="n">align_corners</span><span class="o">=</span><span class="bp">False</span><span class="p">).</span><span class="nf">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    
+    <span class="n">mean</span> <span class="o">=</span> <span class="n">torch</span><span class="p">.</span><span class="nf">tensor</span><span class="p">([</span><span class="mf">0.485</span><span class="p">,</span> <span class="mf">0.456</span><span class="p">,</span> <span class="mf">0.406</span><span class="p">]).</span><span class="nf">view</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">std</span>  <span class="o">=</span> <span class="n">torch</span><span class="p">.</span><span class="nf">tensor</span><span class="p">([</span><span class="mf">0.229</span><span class="p">,</span> <span class="mf">0.224</span><span class="p">,</span> <span class="mf">0.225</span><span class="p">]).</span><span class="nf">view</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+    
+    <span class="n">img</span> <span class="o">=</span> <span class="p">(</span><span class="n">img</span> <span class="o">-</span> <span class="n">mean</span><span class="p">)</span> <span class="o">/</span> <span class="n">std</span>
+    <span class="k">return</span> <span class="n">img</span>
+
+<span class="n">dog_img_tensor</span> <span class="o">=</span> <span class="nf">preprocess_img</span><span class="p">(</span><span class="n">dog_img_np</span><span class="p">)</span>
+
+</code></pre></div></div>
+<h4 id="original-image">Original Image</h4>
+<p><img src="/assets/img/blog_posts/PyTorchHooksActivationsandAndAttentionMaps_files/original_image.png" alt="Original Image" /></p>
+
+<h2 id="2-loading-the-model">2. Loading the Model</h2>
+
+<p>We will use the <code class="language-plaintext highlighter-rouge">vit_tiny_patch16_224</code> model. It is small enough to run quickly but complex enough to demonstrate the utility of hooks.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">model</span> <span class="o">=</span> <span class="n">timm</span><span class="p">.</span><span class="nf">create_model</span><span class="p">(</span><span class="sh">"</span><span class="s">vit_tiny_patch16_224.augreg_in21k_ft_in1k</span><span class="sh">"</span><span class="p">,</span> <span class="n">pretrained</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+<span class="n">model</span><span class="p">.</span><span class="nf">eval</span><span class="p">()</span>
+
 </code></pre></div></div>
 
-<h2 id="download-imagenet-class-labels">Download Imagenet Class Labels</h2>
+<h2 id="3-capturing-activations-using-hooks">3. Capturing Activations using Hooks</h2>
 
-<h2 id="load-all-the-images">Load All the images</h2>
+<p>To capture the output of each Transformer block, we need to register a “forward hook.” A forward hook is a function that is executed every time the specific layer performs a forward pass.</p>
 
-<details>
-<summary>Click to expand</summary>
+<p>We will store the outputs in an <code class="language-plaintext highlighter-rouge">OrderedDict</code> and keep track of the hook handles so we can remove them later.</p>
 
-```python
-os.listdir()
-```
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">activations_od</span> <span class="o">=</span> <span class="nc">OrderedDict</span><span class="p">()</span>
+<span class="n">hook_handles</span> <span class="o">=</span> <span class="p">[]</span>
 
-</details>
+<span class="k">def</span> <span class="nf">get_activations</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="nb">str</span><span class="p">):</span>
+  <span class="k">def</span> <span class="nf">activation_hook</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">):</span>
+    <span class="n">activations_od</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">output</span><span class="p">.</span><span class="nf">detach</span><span class="p">()</span>
+  <span class="k">return</span> <span class="n">activation_hook</span>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>['ViT_Base_Activation_Attention_Maps_Capture.ipynb',
- 'Sample Images',
- 'ViT_Base_Train.ipynb',
- 'imagenet_classes.txt']
+<span class="c1"># Add hooks to all the blocks to capture layer-wise activations
+</span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="nf">enumerate</span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">_modules</span><span class="p">[</span><span class="sh">'</span><span class="s">blocks</span><span class="sh">'</span><span class="p">]):</span>
+  <span class="n">h</span> <span class="o">=</span> <span class="n">block</span><span class="p">.</span><span class="nf">register_forward_hook</span><span class="p">(</span><span class="nf">get_activations</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">block_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="sh">"</span><span class="p">))</span>
+  <span class="n">hook_handles</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+
 </code></pre></div></div>
 
-<details>
-<summary>Click to expand</summary>
+<h2 id="4-capturing-attention-maps">4. Capturing Attention Maps</h2>
 
-```python
-os.listdir("Sample Images")
-```
+<p>Capturing attention maps in optimized libraries like <code class="language-plaintext highlighter-rouge">timm</code> can be tricky. Modern implementations often use <code class="language-plaintext highlighter-rouge">F.scaled_dot_product_attention</code> (Flash Attention) or fuse operations for speed, meaning the raw Attention Map () is never explicitly materialized as a tensor we can grab.</p>
 
-</details>
+<p>To solve this, we can capture the <strong>Query (Q)</strong> and <strong>Key (K)</strong> embeddings separately and manually reconstruct the attention map.</p>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>['Lena_image.png', 'cat_dog_image.png', 'car_image.jpg']
+<p>First, we must ensure fused attention is disabled if possible, or hook into the normalization layers preceding the attention calculation.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Create storage for Q and K
+</span><span class="n">attention_maps_od</span> <span class="o">=</span> <span class="nc">OrderedDict</span><span class="p">()</span>
+<span class="n">q_embeddings_od</span> <span class="o">=</span> <span class="nc">OrderedDict</span><span class="p">()</span>
+<span class="n">k_embeddings_od</span> <span class="o">=</span> <span class="nc">OrderedDict</span><span class="p">()</span>
+
+<span class="c1"># Hook functions
+</span><span class="k">def</span> <span class="nf">get_query_activations</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="nb">str</span><span class="p">,</span> <span class="n">q_scale</span><span class="p">:</span><span class="nb">float</span><span class="p">):</span>
+  <span class="k">def</span> <span class="nf">query_activation_hook</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">):</span>
+    <span class="c1"># We apply the scale here to match the implementation logic
+</span>    <span class="n">q_embeddings_od</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">output</span><span class="p">.</span><span class="nf">detach</span><span class="p">()</span> <span class="o">*</span> <span class="n">q_scale</span> 
+  <span class="k">return</span> <span class="n">query_activation_hook</span>
+
+<span class="k">def</span> <span class="nf">get_key_activations</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="nb">str</span><span class="p">):</span>
+  <span class="k">def</span> <span class="nf">key_activation_hook</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">):</span>
+    <span class="n">k_embeddings_od</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">output</span><span class="p">.</span><span class="nf">detach</span><span class="p">()</span>
+  <span class="k">return</span> <span class="n">key_activation_hook</span>
+
+<span class="c1"># Register hooks on the Q_norm and K_norm layers inside the Attention block
+</span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="nf">enumerate</span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">_modules</span><span class="p">[</span><span class="sh">'</span><span class="s">blocks</span><span class="sh">'</span><span class="p">]):</span>
+  <span class="n">attn_block</span> <span class="o">=</span> <span class="n">block</span><span class="p">.</span><span class="n">_modules</span><span class="p">[</span><span class="sh">'</span><span class="s">attn</span><span class="sh">'</span><span class="p">]</span>
+  
+  <span class="c1"># Hooks for Q and K
+</span>  <span class="n">h1</span> <span class="o">=</span> <span class="n">attn_block</span><span class="p">.</span><span class="n">q_norm</span><span class="p">.</span><span class="nf">register_forward_hook</span><span class="p">(</span><span class="nf">get_query_activations</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">block_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="sh">"</span><span class="p">,</span> <span class="n">attn_block</span><span class="p">.</span><span class="n">scale</span><span class="p">))</span>
+  <span class="n">h2</span> <span class="o">=</span> <span class="n">attn_block</span><span class="p">.</span><span class="n">k_norm</span><span class="p">.</span><span class="nf">register_forward_hook</span><span class="p">(</span><span class="nf">get_key_activations</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">block_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="sh">"</span><span class="p">))</span>
+  <span class="n">hook_handles</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">h1</span><span class="p">)</span>
+  <span class="n">hook_handles</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">h2</span><span class="p">)</span>
+
 </code></pre></div></div>
 
-<details>
-<summary>Click to expand</summary>
+<p>Now, we need a trigger to actually compute . Since the MLP block always runs <em>after</em> the Attention block, we can register a hook on the MLP block to compute the attention map using the Q and K we just captured.</p>
 
-```python
-lena_img_path = "Sample Images/Lena_image.png"
-cat_dog_img_path = "Sample Images/cat_dog_image.png"
-car_img_path = "Sample Images/car_image.jpg"
-```
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">get_attention_maps</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="nb">str</span><span class="p">):</span>
+  <span class="k">def</span> <span class="nf">compute_attn_map_hook</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">):</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">q_embeddings_od</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">k_embeddings_od</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+    
+    <span class="c1"># Calculate Attention Map
+</span>    <span class="n">attn</span> <span class="o">=</span> <span class="n">q</span> <span class="o">@</span> <span class="n">k</span><span class="p">.</span><span class="nf">transpose</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">attention_maps_od</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">attn</span><span class="p">.</span><span class="nf">softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
 
-</details>
+  <span class="k">return</span> <span class="n">compute_attn_map_hook</span>
 
-<details>
-<summary>Click to expand</summary>
+<span class="c1"># Register the trigger hook on the MLP block
+</span><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="nf">enumerate</span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">_modules</span><span class="p">[</span><span class="sh">'</span><span class="s">blocks</span><span class="sh">'</span><span class="p">]):</span>
+  <span class="n">mlp_block</span> <span class="o">=</span> <span class="n">block</span><span class="p">.</span><span class="n">_modules</span><span class="p">[</span><span class="sh">'</span><span class="s">mlp</span><span class="sh">'</span><span class="p">]</span>
+  <span class="n">h</span> <span class="o">=</span> <span class="n">mlp_block</span><span class="p">.</span><span class="nf">register_forward_hook</span><span class="p">(</span><span class="nf">get_attention_maps</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">block_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="sh">"</span><span class="p">))</span>
+  <span class="n">hook_handles</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
 
-```python
-lena_img_np = np.array(Image.open(lena_img_path))
-cat_dog_img_np = np.array(Image.open(cat_dog_img_path))
-car_img_np = np.array(Image.open(car_img_path))
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-import matplotlib.pyplot as plt
-
-fig, axes = plt.subplots(1, 3, figsize=(15, 5))
-
-axes[0].imshow(lena_img_np)
-axes[0].set_title('Lena Image')
-axes[0].axis('on')
-
-axes[1].imshow(cat_dog_img_np)
-axes[1].set_title('Cat Dog Image')
-axes[1].axis('on')
-
-axes[2].imshow(car_img_np)
-axes[2].set_title('Car Image')
-axes[2].axis('on')
-
-plt.tight_layout()
-plt.show()
-```
-
-</details>
-
-<p><img src="/assets/img/blog_posts/PyTorchHooksActivationsandAndAttentionMaps_files/PyTorchHooksActivationsandAndAttentionMaps_12_0.png" alt="png" width="100%" /></p>
-
-<h2 id="preprocess-images">Preprocess images</h2>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-def preprocess_img(img_np):
-    img = torch.from_numpy(img_np).permute(2,0,1).float() / 255.0
-    img = F.interpolate(img.unsqueeze(0), size=(224,224),
-                        mode='bilinear', align_corners=False).squeeze(0)
-
-    mean = torch.tensor([0.485, 0.456, 0.406]).view(3,1,1)
-    std  = torch.tensor([0.229, 0.224, 0.225]).view(3,1,1)
-
-    img = (img - mean) / std
-    return img
-
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-print(f"{lena_img_np.shape=}")
-print(f"{cat_dog_img_np.shape=}")
-print(f"{car_img_np.shape=}")
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>lena_img_np.shape=(512, 512, 3)
-cat_dog_img_np.shape=(408, 612, 3)
-car_img_np.shape=(890, 1588, 3)
 </code></pre></div></div>
 
-<details>
-<summary>Click to expand</summary>
+<h2 id="5-running-inference">5. Running Inference</h2>
 
-```python
-import torch.nn.functional as F
+<p>Now that our hooks are set, we simply pass the image through the model. The hooks will automatically populate our dictionaries.</p>
 
-IMG_SIZE = 224
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">x</span> <span class="o">=</span> <span class="n">dog_img_tensor</span><span class="p">.</span><span class="nf">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">torch</span><span class="p">.</span><span class="nf">inference_mode</span><span class="p">():</span>
+  <span class="n">output</span> <span class="o">=</span> <span class="nf">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
-lena_img_tensor = preprocess_img(lena_img_np)
-print(f"{lena_img_tensor.shape=}")
-
-cat_dog_img_tensor = preprocess_img(cat_dog_img_np)
-print(f"{cat_dog_img_tensor.shape=}")
-
-car_img_tensor = preprocess_img(car_img_np)
-print(f"{car_img_tensor.shape=}")
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>lena_img_tensor.shape=torch.Size([3, 224, 224])
-cat_dog_img_tensor.shape=torch.Size([3, 224, 224])
-car_img_tensor.shape=torch.Size([3, 224, 224])
 </code></pre></div></div>
 
-<h2 id="select-a-model">Select a Model</h2>
+<h2 id="6-visualizing-activations">6. Visualizing Activations</h2>
 
-<details>
-<summary>Click to expand</summary>
+<p>Let’s visualize the raw activations. The output of a ViT block is a sequence of tokens. To visualize this as an image, we remove the <code class="language-plaintext highlighter-rouge">[CLS]</code> token, take the mean across the feature dimension, and reshape the remaining patch tokens back into a 2D grid (14x14).</p>
 
-```python
-timm.list_models("*vit_tiny*", pretrained=True)
-```
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Visualize activations across all layers
+</span><span class="k">def</span> <span class="nf">visualize_all_layers</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">activations_od</span><span class="p">,</span> <span class="n">normalized</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="sh">'</span><span class="s">jet</span><span class="sh">'</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="sh">'</span><span class="s">bilinear</span><span class="sh">'</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">x</span><span class="p">.</span><span class="nf">dim</span><span class="p">()</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span> <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    
+    <span class="c1"># Denormalize image for display
+</span>    <span class="k">if</span> <span class="n">normalized</span><span class="p">:</span>
+        <span class="n">mean</span> <span class="o">=</span> <span class="n">torch</span><span class="p">.</span><span class="nf">tensor</span><span class="p">([</span><span class="mf">0.485</span><span class="p">,</span> <span class="mf">0.456</span><span class="p">,</span> <span class="mf">0.406</span><span class="p">]).</span><span class="nf">view</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">std</span>  <span class="o">=</span> <span class="n">torch</span><span class="p">.</span><span class="nf">tensor</span><span class="p">([</span><span class="mf">0.229</span><span class="p">,</span> <span class="mf">0.224</span><span class="p">,</span> <span class="mf">0.225</span><span class="p">]).</span><span class="nf">view</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">std</span> <span class="o">+</span> <span class="n">mean</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">x</span><span class="p">.</span><span class="nf">permute</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">).</span><span class="nf">clamp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">).</span><span class="nf">cpu</span><span class="p">().</span><span class="nf">numpy</span><span class="p">()</span>
 
-</details>
+    <span class="n">num_layers</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">activations_od</span><span class="p">)</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="p">.</span><span class="nf">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">num_layers</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">num_layers</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>['convit_tiny.fb_in1k',
- 'crossvit_tiny_240.in1k',
- 'davit_tiny.msft_in1k',
- 'gcvit_tiny.in1k',
- 'maxvit_tiny_rw_224.sw_in1k',
- 'maxvit_tiny_tf_224.in1k',
- 'maxvit_tiny_tf_384.in1k',
- 'maxvit_tiny_tf_512.in1k',
- 'vit_tiny_patch16_224.augreg_in21k',
- 'vit_tiny_patch16_224.augreg_in21k_ft_in1k',
- 'vit_tiny_patch16_384.augreg_in21k_ft_in1k',
- 'vit_tiny_r_s16_p8_224.augreg_in21k',
- 'vit_tiny_r_s16_p8_224.augreg_in21k_ft_in1k',
- 'vit_tiny_r_s16_p8_384.augreg_in21k_ft_in1k']
+    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="p">(</span><span class="n">layer_name</span><span class="p">,</span> <span class="n">activation_tensor</span><span class="p">)</span> <span class="ow">in</span> <span class="nf">enumerate</span><span class="p">(</span><span class="n">activations_od</span><span class="p">.</span><span class="nf">items</span><span class="p">()):</span>
+        <span class="c1"># Remove [CLS] and take mean
+</span>        <span class="n">activation_patches</span> <span class="o">=</span> <span class="n">activation_tensor</span><span class="p">.</span><span class="nf">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)[</span><span class="mi">1</span><span class="p">:,</span> <span class="p">:].</span><span class="nf">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        
+        <span class="c1"># Reshape to grid
+</span>        <span class="n">NUM_PATCHES</span> <span class="o">=</span> <span class="nf">int</span><span class="p">(</span><span class="n">math</span><span class="p">.</span><span class="nf">sqrt</span><span class="p">(</span><span class="n">activation_patches</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+        <span class="n">activation_grid</span> <span class="o">=</span> <span class="n">activation_patches</span><span class="p">.</span><span class="nf">view</span><span class="p">(</span><span class="n">NUM_PATCHES</span><span class="p">,</span> <span class="n">NUM_PATCHES</span><span class="p">)</span>
+        
+        <span class="c1"># Upsample
+</span>        <span class="n">activation_map</span> <span class="o">=</span> <span class="n">activation_grid</span><span class="p">.</span><span class="nf">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="nf">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">mode</span> <span class="o">=</span> <span class="sh">'</span><span class="s">nearest</span><span class="sh">'</span> <span class="k">if</span> <span class="n">interpolation</span> <span class="o">==</span> <span class="sh">'</span><span class="s">nearest</span><span class="sh">'</span> <span class="k">else</span> <span class="sh">'</span><span class="s">bilinear</span><span class="sh">'</span>
+        <span class="n">activation_resized</span> <span class="o">=</span> <span class="n">F</span><span class="p">.</span><span class="nf">interpolate</span><span class="p">(</span><span class="n">activation_map</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">224</span><span class="p">,</span> <span class="mi">224</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">).</span><span class="nf">squeeze</span><span class="p">()</span>
+
+        <span class="c1"># Normalize to [0, 1] for visualization
+</span>        <span class="n">act</span> <span class="o">=</span> <span class="n">activation_resized</span><span class="p">.</span><span class="nf">cpu</span><span class="p">().</span><span class="nf">numpy</span><span class="p">()</span>
+        <span class="n">act</span> <span class="o">=</span> <span class="p">(</span><span class="n">act</span> <span class="o">-</span> <span class="n">act</span><span class="p">.</span><span class="nf">min</span><span class="p">())</span> <span class="o">/</span> <span class="p">(</span><span class="n">act</span><span class="p">.</span><span class="nf">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">act</span><span class="p">.</span><span class="nf">min</span><span class="p">()</span> <span class="o">+</span> <span class="mf">1e-8</span><span class="p">)</span>
+
+        <span class="c1"># Plot Heatmap
+</span>        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">idx</span><span class="p">].</span><span class="nf">imshow</span><span class="p">(</span><span class="n">act</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">idx</span><span class="p">].</span><span class="nf">axis</span><span class="p">(</span><span class="sh">'</span><span class="s">off</span><span class="sh">'</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">idx</span><span class="p">].</span><span class="nf">set_title</span><span class="p">(</span><span class="sa">f</span><span class="sh">'</span><span class="si">{</span><span class="n">layer_name</span><span class="si">}</span><span class="sh">'</span><span class="p">)</span>
+
+        <span class="c1"># Plot Overlay
+</span>        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">idx</span><span class="p">].</span><span class="nf">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">idx</span><span class="p">].</span><span class="nf">imshow</span><span class="p">(</span><span class="n">act</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">idx</span><span class="p">].</span><span class="nf">axis</span><span class="p">(</span><span class="sh">'</span><span class="s">off</span><span class="sh">'</span><span class="p">)</span>
+
+    <span class="n">plt</span><span class="p">.</span><span class="nf">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="p">.</span><span class="nf">show</span><span class="p">()</span>
+
+<span class="nf">visualize_all_layers</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">activations_od</span><span class="p">,</span> <span class="n">normalized</span><span class="o">=</span><span class="bp">False</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="sh">'</span><span class="s">nearest</span><span class="sh">'</span><span class="p">)</span>
+
 </code></pre></div></div>
 
-<h2 id="load-the-model">Load the model</h2>
+<!-- Add the Activation Maps Visualization here -->
+<h4 id="activation-maps-propogation-over-the-layers">Activation Maps Propogation over the layers</h4>
+<p><img src="/assets/img/blog_posts/PyTorchHooksActivationsandAndAttentionMaps_files/pytorch_hooks_activation_maps.png" alt="Activation Maps Propogation over the layers" /></p>
 
-<details>
-<summary>Click to expand</summary>
+<h2 id="7-visualizing-attention-maps">7. Visualizing Attention Maps</h2>
 
-```python
-model = timm.create_model("vit_tiny_patch16_224.augreg_in21k_ft_in1k", pretrained=True)
-model.eval()
-```
+<p>Finally, let’s visualize the Attention Maps. Specifically, we are looking at how the <code class="language-plaintext highlighter-rouge">[CLS]</code> token attends to the image patches. This gives us an idea of what the model considers “important” for classification at each layer.</p>
 
-</details>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">visualize_attention_grid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">attention_maps_od</span><span class="p">,</span> <span class="n">slice_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">normalized</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="sh">'</span><span class="s">jet</span><span class="sh">'</span><span class="p">):</span>
+    <span class="n">x_img</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">normalized</span><span class="p">:</span>
+        <span class="n">mean</span> <span class="o">=</span> <span class="n">torch</span><span class="p">.</span><span class="nf">tensor</span><span class="p">([</span><span class="mf">0.485</span><span class="p">,</span> <span class="mf">0.456</span><span class="p">,</span> <span class="mf">0.406</span><span class="p">]).</span><span class="nf">view</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">std</span> <span class="o">=</span> <span class="n">torch</span><span class="p">.</span><span class="nf">tensor</span><span class="p">([</span><span class="mf">0.229</span><span class="p">,</span> <span class="mf">0.224</span><span class="p">,</span> <span class="mf">0.225</span><span class="p">]).</span><span class="nf">view</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">x_img</span> <span class="o">=</span> <span class="n">x_img</span> <span class="o">*</span> <span class="n">std</span> <span class="o">+</span> <span class="n">mean</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">x_img</span><span class="p">.</span><span class="nf">permute</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">).</span><span class="nf">clamp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">).</span><span class="nf">cpu</span><span class="p">().</span><span class="nf">numpy</span><span class="p">()</span>
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_auth.py:94: UserWarning: 
-The secret `HF_TOKEN` does not exist in your Colab secrets.
-To authenticate with the Hugging Face Hub, create a token in your settings tab (https://huggingface.co/settings/tokens), set it as secret in your Google Colab and restart your session.
-You will be able to reuse this secret in all of your notebooks.
-Please note that authentication is recommended but still optional to access public models or datasets.
-  warnings.warn(
+    <span class="n">num_layers</span> <span class="o">=</span> <span class="nf">len</span><span class="p">(</span><span class="n">attention_maps_od</span><span class="p">)</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="p">.</span><span class="nf">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">num_layers</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="n">num_layers</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
 
-VisionTransformer(
-  (patch_embed): PatchEmbed(
-    (proj): Conv2d(3, 192, kernel_size=(16, 16), stride=(16, 16))
-    (norm): Identity()
-  )
-  (pos_drop): Dropout(p=0.0, inplace=False)
-  (patch_drop): Identity()
-  (norm_pre): Identity()
-  (blocks): Sequential(
-    (0): Block(
-      (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (attn): Attention(
-        (qkv): Linear(in_features=192, out_features=576, bias=True)
-        (q_norm): Identity()
-        (k_norm): Identity()
-        (attn_drop): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (proj): Linear(in_features=192, out_features=192, bias=True)
-        (proj_drop): Dropout(p=0.0, inplace=False)
-      )
-      (ls1): Identity()
-      (drop_path1): Identity()
-      (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (mlp): Mlp(
-        (fc1): Linear(in_features=192, out_features=768, bias=True)
-        (act): GELU(approximate='none')
-        (drop1): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (fc2): Linear(in_features=768, out_features=192, bias=True)
-        (drop2): Dropout(p=0.0, inplace=False)
-      )
-      (ls2): Identity()
-      (drop_path2): Identity()
-    )
-    (1): Block(
-      (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (attn): Attention(
-        (qkv): Linear(in_features=192, out_features=576, bias=True)
-        (q_norm): Identity()
-        (k_norm): Identity()
-        (attn_drop): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (proj): Linear(in_features=192, out_features=192, bias=True)
-        (proj_drop): Dropout(p=0.0, inplace=False)
-      )
-      (ls1): Identity()
-      (drop_path1): Identity()
-      (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (mlp): Mlp(
-        (fc1): Linear(in_features=192, out_features=768, bias=True)
-        (act): GELU(approximate='none')
-        (drop1): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (fc2): Linear(in_features=768, out_features=192, bias=True)
-        (drop2): Dropout(p=0.0, inplace=False)
-      )
-      (ls2): Identity()
-      (drop_path2): Identity()
-    )
-    (2): Block(
-      (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (attn): Attention(
-        (qkv): Linear(in_features=192, out_features=576, bias=True)
-        (q_norm): Identity()
-        (k_norm): Identity()
-        (attn_drop): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (proj): Linear(in_features=192, out_features=192, bias=True)
-        (proj_drop): Dropout(p=0.0, inplace=False)
-      )
-      (ls1): Identity()
-      (drop_path1): Identity()
-      (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (mlp): Mlp(
-        (fc1): Linear(in_features=192, out_features=768, bias=True)
-        (act): GELU(approximate='none')
-        (drop1): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (fc2): Linear(in_features=768, out_features=192, bias=True)
-        (drop2): Dropout(p=0.0, inplace=False)
-      )
-      (ls2): Identity()
-      (drop_path2): Identity()
-    )
-    (3): Block(
-      (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (attn): Attention(
-        (qkv): Linear(in_features=192, out_features=576, bias=True)
-        (q_norm): Identity()
-        (k_norm): Identity()
-        (attn_drop): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (proj): Linear(in_features=192, out_features=192, bias=True)
-        (proj_drop): Dropout(p=0.0, inplace=False)
-      )
-      (ls1): Identity()
-      (drop_path1): Identity()
-      (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (mlp): Mlp(
-        (fc1): Linear(in_features=192, out_features=768, bias=True)
-        (act): GELU(approximate='none')
-        (drop1): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (fc2): Linear(in_features=768, out_features=192, bias=True)
-        (drop2): Dropout(p=0.0, inplace=False)
-      )
-      (ls2): Identity()
-      (drop_path2): Identity()
-    )
-    (4): Block(
-      (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (attn): Attention(
-        (qkv): Linear(in_features=192, out_features=576, bias=True)
-        (q_norm): Identity()
-        (k_norm): Identity()
-        (attn_drop): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (proj): Linear(in_features=192, out_features=192, bias=True)
-        (proj_drop): Dropout(p=0.0, inplace=False)
-      )
-      (ls1): Identity()
-      (drop_path1): Identity()
-      (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (mlp): Mlp(
-        (fc1): Linear(in_features=192, out_features=768, bias=True)
-        (act): GELU(approximate='none')
-        (drop1): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (fc2): Linear(in_features=768, out_features=192, bias=True)
-        (drop2): Dropout(p=0.0, inplace=False)
-      )
-      (ls2): Identity()
-      (drop_path2): Identity()
-    )
-    (5): Block(
-      (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (attn): Attention(
-        (qkv): Linear(in_features=192, out_features=576, bias=True)
-        (q_norm): Identity()
-        (k_norm): Identity()
-        (attn_drop): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (proj): Linear(in_features=192, out_features=192, bias=True)
-        (proj_drop): Dropout(p=0.0, inplace=False)
-      )
-      (ls1): Identity()
-      (drop_path1): Identity()
-      (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (mlp): Mlp(
-        (fc1): Linear(in_features=192, out_features=768, bias=True)
-        (act): GELU(approximate='none')
-        (drop1): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (fc2): Linear(in_features=768, out_features=192, bias=True)
-        (drop2): Dropout(p=0.0, inplace=False)
-      )
-      (ls2): Identity()
-      (drop_path2): Identity()
-    )
-    (6): Block(
-      (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (attn): Attention(
-        (qkv): Linear(in_features=192, out_features=576, bias=True)
-        (q_norm): Identity()
-        (k_norm): Identity()
-        (attn_drop): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (proj): Linear(in_features=192, out_features=192, bias=True)
-        (proj_drop): Dropout(p=0.0, inplace=False)
-      )
-      (ls1): Identity()
-      (drop_path1): Identity()
-      (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (mlp): Mlp(
-        (fc1): Linear(in_features=192, out_features=768, bias=True)
-        (act): GELU(approximate='none')
-        (drop1): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (fc2): Linear(in_features=768, out_features=192, bias=True)
-        (drop2): Dropout(p=0.0, inplace=False)
-      )
-      (ls2): Identity()
-      (drop_path2): Identity()
-    )
-    (7): Block(
-      (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (attn): Attention(
-        (qkv): Linear(in_features=192, out_features=576, bias=True)
-        (q_norm): Identity()
-        (k_norm): Identity()
-        (attn_drop): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (proj): Linear(in_features=192, out_features=192, bias=True)
-        (proj_drop): Dropout(p=0.0, inplace=False)
-      )
-      (ls1): Identity()
-      (drop_path1): Identity()
-      (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (mlp): Mlp(
-        (fc1): Linear(in_features=192, out_features=768, bias=True)
-        (act): GELU(approximate='none')
-        (drop1): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (fc2): Linear(in_features=768, out_features=192, bias=True)
-        (drop2): Dropout(p=0.0, inplace=False)
-      )
-      (ls2): Identity()
-      (drop_path2): Identity()
-    )
-    (8): Block(
-      (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (attn): Attention(
-        (qkv): Linear(in_features=192, out_features=576, bias=True)
-        (q_norm): Identity()
-        (k_norm): Identity()
-        (attn_drop): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (proj): Linear(in_features=192, out_features=192, bias=True)
-        (proj_drop): Dropout(p=0.0, inplace=False)
-      )
-      (ls1): Identity()
-      (drop_path1): Identity()
-      (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (mlp): Mlp(
-        (fc1): Linear(in_features=192, out_features=768, bias=True)
-        (act): GELU(approximate='none')
-        (drop1): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (fc2): Linear(in_features=768, out_features=192, bias=True)
-        (drop2): Dropout(p=0.0, inplace=False)
-      )
-      (ls2): Identity()
-      (drop_path2): Identity()
-    )
-    (9): Block(
-      (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (attn): Attention(
-        (qkv): Linear(in_features=192, out_features=576, bias=True)
-        (q_norm): Identity()
-        (k_norm): Identity()
-        (attn_drop): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (proj): Linear(in_features=192, out_features=192, bias=True)
-        (proj_drop): Dropout(p=0.0, inplace=False)
-      )
-      (ls1): Identity()
-      (drop_path1): Identity()
-      (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (mlp): Mlp(
-        (fc1): Linear(in_features=192, out_features=768, bias=True)
-        (act): GELU(approximate='none')
-        (drop1): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (fc2): Linear(in_features=768, out_features=192, bias=True)
-        (drop2): Dropout(p=0.0, inplace=False)
-      )
-      (ls2): Identity()
-      (drop_path2): Identity()
-    )
-    (10): Block(
-      (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (attn): Attention(
-        (qkv): Linear(in_features=192, out_features=576, bias=True)
-        (q_norm): Identity()
-        (k_norm): Identity()
-        (attn_drop): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (proj): Linear(in_features=192, out_features=192, bias=True)
-        (proj_drop): Dropout(p=0.0, inplace=False)
-      )
-      (ls1): Identity()
-      (drop_path1): Identity()
-      (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (mlp): Mlp(
-        (fc1): Linear(in_features=192, out_features=768, bias=True)
-        (act): GELU(approximate='none')
-        (drop1): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (fc2): Linear(in_features=768, out_features=192, bias=True)
-        (drop2): Dropout(p=0.0, inplace=False)
-      )
-      (ls2): Identity()
-      (drop_path2): Identity()
-    )
-    (11): Block(
-      (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (attn): Attention(
-        (qkv): Linear(in_features=192, out_features=576, bias=True)
-        (q_norm): Identity()
-        (k_norm): Identity()
-        (attn_drop): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (proj): Linear(in_features=192, out_features=192, bias=True)
-        (proj_drop): Dropout(p=0.0, inplace=False)
-      )
-      (ls1): Identity()
-      (drop_path1): Identity()
-      (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-      (mlp): Mlp(
-        (fc1): Linear(in_features=192, out_features=768, bias=True)
-        (act): GELU(approximate='none')
-        (drop1): Dropout(p=0.0, inplace=False)
-        (norm): Identity()
-        (fc2): Linear(in_features=768, out_features=192, bias=True)
-        (drop2): Dropout(p=0.0, inplace=False)
-      )
-      (ls2): Identity()
-      (drop_path2): Identity()
-    )
-  )
-  (norm): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-  (fc_norm): Identity()
-  (head_drop): Dropout(p=0.0, inplace=False)
-  (head): Linear(in_features=192, out_features=1000, bias=True)
-)
+    <span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="p">(</span><span class="n">layer_name</span><span class="p">,</span> <span class="n">attn_tensor</span><span class="p">)</span> <span class="ow">in</span> <span class="nf">enumerate</span><span class="p">(</span><span class="n">attention_maps_od</span><span class="p">.</span><span class="nf">items</span><span class="p">()):</span>
+        <span class="c1"># Average over heads, take CLS token's attention to patches
+</span>        <span class="n">attn_slice</span> <span class="o">=</span> <span class="n">attn_tensor</span><span class="p">.</span><span class="nf">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="nf">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)[</span><span class="n">slice_idx</span><span class="p">,</span> <span class="mi">1</span><span class="p">:]</span> 
+
+        <span class="c1"># Reshape and Upsample
+</span>        <span class="n">N</span> <span class="o">=</span> <span class="nf">int</span><span class="p">((</span><span class="n">attn_slice</span><span class="p">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">**</span><span class="mf">0.5</span><span class="p">)</span>
+        <span class="n">attn_map</span> <span class="o">=</span> <span class="n">attn_slice</span><span class="p">.</span><span class="nf">view</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+        <span class="n">attn_resized</span> <span class="o">=</span> <span class="n">F</span><span class="p">.</span><span class="nf">interpolate</span><span class="p">(</span><span class="n">attn_map</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">224</span><span class="p">,</span> <span class="mi">224</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="sh">'</span><span class="s">nearest</span><span class="sh">'</span><span class="p">).</span><span class="nf">squeeze</span><span class="p">().</span><span class="nf">cpu</span><span class="p">().</span><span class="nf">numpy</span><span class="p">()</span>
+
+        <span class="c1"># Plot
+</span>        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">col</span><span class="p">].</span><span class="nf">imshow</span><span class="p">(</span><span class="n">attn_resized</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">col</span><span class="p">].</span><span class="nf">axis</span><span class="p">(</span><span class="sh">'</span><span class="s">off</span><span class="sh">'</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">col</span><span class="p">].</span><span class="nf">set_title</span><span class="p">(</span><span class="sa">f</span><span class="sh">'</span><span class="si">{</span><span class="n">layer_name</span><span class="si">}</span><span class="sh">'</span><span class="p">)</span>
+
+        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="p">].</span><span class="nf">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="p">].</span><span class="nf">imshow</span><span class="p">(</span><span class="n">attn_resized</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">)</span>
+        <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="p">].</span><span class="nf">axis</span><span class="p">(</span><span class="sh">'</span><span class="s">off</span><span class="sh">'</span><span class="p">)</span>
+
+    <span class="n">plt</span><span class="p">.</span><span class="nf">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="p">.</span><span class="nf">show</span><span class="p">()</span>
+
+<span class="nf">visualize_attention_grid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">attention_maps_od</span><span class="p">,</span> <span class="n">slice_idx</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
 </code></pre></div></div>
 
-<h2 id="hooks-to-capture-activations">Hooks to capture activations</h2>
+<h4 id="attention-maps-propogation-over-the-layers">Attention Maps Propogation over the layers</h4>
+<p><img src="/assets/img/blog_posts/PyTorchHooksActivationsandAndAttentionMaps_files/pytorch_hooks_attention_maps.png" alt="Attention Maps Propogation over the layers" /></p>
 
-<details>
-<summary>Click to expand</summary>
+<p>EDIT: Now, you might be wondering what has happened after the 8th layer, why there’s a drastic difference in the attention maps? I wrote about this phenomenon in my blog post <a href="https://sasikaa073.github.io/blog/vit-flaw/">“How I Stumbled Upon a major Vision Transformer Flaw (and Found the Fix)”</a>.</p>
 
-```python
-activations_od = OrderedDict()
-```
+<h2 id="conclusion">Conclusion</h2>
 
-</details>
+<p>Using PyTorch Hooks, we successfully extracted internal states from a ViT model without altering its source code. We saw how the model’s focus changes layer by layer—activations generally show feature responses, while attention maps reveal how the model aggregates information to the <code class="language-plaintext highlighter-rouge">[CLS]</code> token. This technique is essential for model interpretability and research.</p>
 
-<details>
-<summary>Click to expand</summary>
+<p>Don’t forget to clean up your hooks when you are done!</p>
 
-```python
-len(model._modules['blocks'])
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>12
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">hook_handles</span><span class="p">:</span>
+    <span class="n">h</span><span class="p">.</span><span class="nf">remove</span><span class="p">()</span>
 </code></pre></div></div>
 
-<details>
-<summary>Click to expand</summary>
-
-```python
-model._modules['blocks'][11]
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Block(
-  (norm1): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-  (attn): Attention(
-    (qkv): Linear(in_features=192, out_features=576, bias=True)
-    (q_norm): Identity()
-    (k_norm): Identity()
-    (attn_drop): Dropout(p=0.0, inplace=False)
-    (norm): Identity()
-    (proj): Linear(in_features=192, out_features=192, bias=True)
-    (proj_drop): Dropout(p=0.0, inplace=False)
-  )
-  (ls1): Identity()
-  (drop_path1): Identity()
-  (norm2): LayerNorm((192,), eps=1e-06, elementwise_affine=True)
-  (mlp): Mlp(
-    (fc1): Linear(in_features=192, out_features=768, bias=True)
-    (act): GELU(approximate='none')
-    (drop1): Dropout(p=0.0, inplace=False)
-    (norm): Identity()
-    (fc2): Linear(in_features=768, out_features=192, bias=True)
-    (drop2): Dropout(p=0.0, inplace=False)
-  )
-  (ls2): Identity()
-  (drop_path2): Identity()
-)
-</code></pre></div></div>
-
-<p>Here I am trying to capture activation, for a forward hook there are three inputs, the module the hook is applied to, input tensor to that module, and the output of that module, since we are need activation we need the output tensor of each layer.</p>
-
-<p>Before writing the hook, you need to examine the model architecture</p>
-
-<p>I am using hook_handles to keep track of the hooks that I register. At the end of the entire pipeline, I can remove the hooks easily.</p>
-
-<p>If I don’t remove hooks, each time I run this below code cell, new hook will be registerd resulting in duplicate outputs.</p>
-
-<p>Since each hook adds computation, depending on the processing you do inside the hook, hooks can slow down inference/training</p>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-hook_handles = []
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-def get_activations(name:str):
-  def activation_hook(module, input, output):
-    activations_od[name] = output.detach()
-  return activation_hook
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-
-# Add hooks to all the blocks to layerwise activations
-for i, block in enumerate(model._modules['blocks']):
-  h = block.register_forward_hook(get_activations(f"block_{i}"))
-  hook_handles.append(h)
-```
-
-</details>
-
-<h2 id="hooks-to-capture-attention-maps">Hooks to capture Attention Maps</h2>
-
-<p>Attention Map is the most important place when it comes to information flow. Because information mixing (information from one token to another token flows throught attention maps) happens.</p>
-
-<p>\text{Softmax}(Q K^\top)</p>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-model._modules['blocks'][11].attn
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Attention(
-  (qkv): Linear(in_features=192, out_features=576, bias=True)
-  (q_norm): Identity()
-  (k_norm): Identity()
-  (attn_drop): Dropout(p=0.0, inplace=False)
-  (norm): Identity()
-  (proj): Linear(in_features=192, out_features=192, bias=True)
-  (proj_drop): Dropout(p=0.0, inplace=False)
-)
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-print(inspect.getsource(model._modules['blocks'][11].attn.forward))
-
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    def forward(
-            self,
-            x: torch.Tensor,
-            attn_mask: Optional[torch.Tensor] = None,
-    ) -&gt; torch.Tensor:
-        B, N, C = x.shape
-        qkv = self.qkv(x).reshape(B, N, 3, self.num_heads, self.head_dim).permute(2, 0, 3, 1, 4)
-        q, k, v = qkv.unbind(0)
-        q, k = self.q_norm(q), self.k_norm(k)
-
-        if self.fused_attn:
-            x = F.scaled_dot_product_attention(
-                q, k, v,
-                attn_mask=attn_mask,
-                dropout_p=self.attn_drop.p if self.training else 0.,
-            )
-        else:
-            q = q * self.scale
-            attn = q @ k.transpose(-2, -1)
-            attn = maybe_add_mask(attn, attn_mask)
-            attn = attn.softmax(dim=-1)
-            attn = self.attn_drop(attn)
-            x = attn @ v
-
-        x = x.transpose(1, 2).reshape(B, N, C)
-        x = self.norm(x)
-        x = self.proj(x)
-        x = self.proj_drop(x)
-        return x
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-model._modules['blocks'][11].attn.fused_attn
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>True
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-model._modules['blocks'][11].attn.fused_attn = False
-```
-
-</details>
-
-<p>Since <code class="language-plaintext highlighter-rouge">self.fused_attn</code> is <code class="language-plaintext highlighter-rouge">True</code>, we can’t capture attention map directly. (We can do it by manually setting for all the layer_idx, <code class="language-plaintext highlighter-rouge">model._modules['blocks'][layer_idx].attn.fused_attn = False</code> and then directly capture <code class="language-plaintext highlighter-rouge">attn</code>, but for this example let’s consider the worst case, when you can’t capture attention map directly.)</p>
-
-<p>This <code class="language-plaintext highlighter-rouge">F.scaled_dot_product_attention</code> does not inherit from <code class="language-plaintext highlighter-rouge">nn.Module()</code>, therefore we cannot define hooks for this</p>
-
-<p>This is the line responsible for calculating q, k embeddings before calculating attention.</p>
-
-<p><code class="language-plaintext highlighter-rouge">q, k = self.q_norm(q), self.k_norm(k)</code></p>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-model._modules['blocks'][11].attn.q_norm
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Identity()
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-model._modules['blocks'][11].attn.k_norm
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Identity()
-</code></pre></div></div>
-
-<p>If we register hooks for these layers, we can capture q, k embeddings separately. Then after some processing using</p>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-q = q * self.scale
-attn = q @ k.transpose(-2, -1)
-```
-
-</details>
-
-<p>We can get the attention map.</p>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-attention_maps_od = OrderedDict()
-q_embeddings_od = OrderedDict()
-k_embeddings_od = OrderedDict()
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-type(model._modules['blocks'][11].attn.scale), model._modules['blocks'][11].attn.scale
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>(float, 0.125)
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-def get_query_activations(name:str, q_scale:float):
-  def query_activation_hook(module, input, output):
-    q_embeddings_od[name] = output.detach() * q_scale # Here we need to pass q_scale as well, just like in the source code
-  return query_activation_hook
-
-def get_key_activations(name:str):
-  def key_activation_hook(module, input, output):
-    k_embeddings_od[name] = output.detach()
-  return key_activation_hook
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-
-# Add hooks to all the blocks to layerwise activations
-for i, block in enumerate(model._modules['blocks']):
-  attn_block = block._modules['attn']
-  # print(attn_block)
-  # print(attn_block.scale)
-
-  h1 = attn_block.q_norm.register_forward_hook(get_query_activations(f"block_{i}", attn_block.scale))
-  h2 = attn_block.k_norm.register_forward_hook(get_key_activations(f"block_{i}"))
-  hook_handles.append(h1)
-  hook_handles.append(h2)
-
-```
-
-</details>
-
-<p>I am going to add another hooks to compute the attention map, right after the attention map. It is certain that the MLP layer is called right after the attention map. This might not be the best way to compute attn_map, But I need to compute along the forward pass</p>
-
-<p>Note that I have ignored the attention mask, because in our case we are using an image, no need to mask tokens.</p>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-def get_attention_maps(name:str):
-  def compute_attn_map_hook(module, input, output):
-    print(name)
-    q = q_embeddings_od[name]
-    k = k_embeddings_od[name]
-    print("\tq shape", q.shape)
-    print("\tk shape", k.shape)
-    attn = q @ k.transpose(-2, -1)
-    print("\tAttention Map shape before softmax", attn.shape)
-    attention_maps_od[name] = attn.softmax(dim=-1)
-    print("\tAttention Map shape after softmax", attention_maps_od[name].shape)
-
-  return compute_attn_map_hook
-
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-# Add hooks to trigger computing the attenion maps
-for i, block in enumerate(model._modules['blocks']):
-
-  mlp_block = block._modules['mlp']
-  # Forward function of 'MLP' block is guranteed to call after Attention block, There are some implementations
-  # layer(x) = MLP(x) + Attn(x) but in our case layer(x) = MLP(Attn(x)) ( I found this implementation in Moondream VLM model,
-  # so please inspect carefully before using this way)
-
-  h = mlp_block.register_forward_hook(get_attention_maps(f"block_{i}"))
-  hook_handles.append(h)
-```
-
-</details>
-
-<h2 id="inference">Inference</h2>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-x = cat_dog_img_tensor.unsqueeze(0)
-with torch.inference_mode():
-  output = model(x)
-
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>block_0
-  q shape torch.Size([1, 3, 197, 64])
-  k shape torch.Size([1, 3, 197, 64])
-  Attention Map shape before softmax torch.Size([1, 3, 197, 197])
-  Attention Map shape after softmax torch.Size([1, 3, 197, 197])
-block_1
-  q shape torch.Size([1, 3, 197, 64])
-  k shape torch.Size([1, 3, 197, 64])
-  Attention Map shape before softmax torch.Size([1, 3, 197, 197])
-  Attention Map shape after softmax torch.Size([1, 3, 197, 197])
-block_2
-  q shape torch.Size([1, 3, 197, 64])
-  k shape torch.Size([1, 3, 197, 64])
-  Attention Map shape before softmax torch.Size([1, 3, 197, 197])
-  Attention Map shape after softmax torch.Size([1, 3, 197, 197])
-block_3
-  q shape torch.Size([1, 3, 197, 64])
-  k shape torch.Size([1, 3, 197, 64])
-  Attention Map shape before softmax torch.Size([1, 3, 197, 197])
-  Attention Map shape after softmax torch.Size([1, 3, 197, 197])
-block_4
-  q shape torch.Size([1, 3, 197, 64])
-  k shape torch.Size([1, 3, 197, 64])
-  Attention Map shape before softmax torch.Size([1, 3, 197, 197])
-  Attention Map shape after softmax torch.Size([1, 3, 197, 197])
-block_5
-  q shape torch.Size([1, 3, 197, 64])
-  k shape torch.Size([1, 3, 197, 64])
-  Attention Map shape before softmax torch.Size([1, 3, 197, 197])
-  Attention Map shape after softmax torch.Size([1, 3, 197, 197])
-block_6
-  q shape torch.Size([1, 3, 197, 64])
-  k shape torch.Size([1, 3, 197, 64])
-  Attention Map shape before softmax torch.Size([1, 3, 197, 197])
-  Attention Map shape after softmax torch.Size([1, 3, 197, 197])
-block_7
-  q shape torch.Size([1, 3, 197, 64])
-  k shape torch.Size([1, 3, 197, 64])
-  Attention Map shape before softmax torch.Size([1, 3, 197, 197])
-  Attention Map shape after softmax torch.Size([1, 3, 197, 197])
-block_8
-  q shape torch.Size([1, 3, 197, 64])
-  k shape torch.Size([1, 3, 197, 64])
-  Attention Map shape before softmax torch.Size([1, 3, 197, 197])
-  Attention Map shape after softmax torch.Size([1, 3, 197, 197])
-block_9
-  q shape torch.Size([1, 3, 197, 64])
-  k shape torch.Size([1, 3, 197, 64])
-  Attention Map shape before softmax torch.Size([1, 3, 197, 197])
-  Attention Map shape after softmax torch.Size([1, 3, 197, 197])
-block_10
-  q shape torch.Size([1, 3, 197, 64])
-  k shape torch.Size([1, 3, 197, 64])
-  Attention Map shape before softmax torch.Size([1, 3, 197, 197])
-  Attention Map shape after softmax torch.Size([1, 3, 197, 197])
-block_11
-  q shape torch.Size([1, 3, 197, 64])
-  k shape torch.Size([1, 3, 197, 64])
-  Attention Map shape before softmax torch.Size([1, 3, 197, 197])
-  Attention Map shape after softmax torch.Size([1, 3, 197, 197])
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-# output shape (1, 1000)
-probabilities = torch.nn.functional.softmax(output, dim=-1)
-top5_prob, top5_indices = torch.topk(probabilities, 5)
-
-# Read the ImageNet class labels
-with open("imagenet_classes.txt", "r") as f:
-    categories = [s.strip() for s in f.readlines()]
-
-top_prob, top_idx = torch.topk(probabilities, 1)
-print("Top 5 predictions:")
-for i in range(5):
-    cls_label = categories[top5_indices[0, i]]
-    prob = top5_prob[0, i].item()
-    print(f"{cls_label:&lt;20} {prob:.4f}")
-
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Top 5 predictions:
-bloodhound           0.1940
-Cardigan             0.0847
-EntleBucher          0.0785
-German shepherd      0.0714
-Irish setter         0.0594
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-
-```
-
-</details>
-
-<h2 id="sanity-check">Sanity Check</h2>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-import torch
-import matplotlib.pyplot as plt
-
-IMAGENET_MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1,3,1,1)
-IMAGENET_STD  = torch.tensor([0.229, 0.224, 0.225]).view(1,3,1,1)
-
-def visualize_tensor(x, normalized=True):
-    print("Input shape:", x.shape)
-
-    # Remove batch dimension if present
-    if x.dim() == 4 and x.shape[0] == 1:
-        x = x[0]
-
-    # Remove extra dim if shaped like (1, 3, 224, 224)
-    while x.dim() &gt; 3:
-        x = x.squeeze(0)
-
-    # Now x must be (3, H, W)
-    if x.dim() != 3:
-        raise ValueError(f"Expected 3D image tensor, got {x.dim()}D")
-
-    # Denorm
-    if normalized:
-        mean = torch.tensor([0.485, 0.456, 0.406]).view(3,1,1)
-        std  = torch.tensor([0.229, 0.224, 0.225]).view(3,1,1)
-        x = x * std + mean
-
-    img = x.permute(1, 2, 0).clamp(0,1).cpu().numpy()
-
-    plt.imshow(img)
-    plt.axis("off")
-    plt.show()
-
-def sanity_check(x, output, categories=None, normalized=True):
-    print("=== INPUT CHECK ===")
-    print("shape:", x.shape)                          # (1, 3, 224, 224)
-    print("dtype:", x.dtype)
-    print("min / max / mean:", x.min().item(), x.max().item(), x.mean().item())
-    print("contains NaNs:", torch.isnan(x).any().item())
-
-    print("\n=== MODEL OUTPUT CHECK ===")
-    print("output shape:", output.shape)              # (1, 1000)
-    print("output contains NaNs:", torch.isnan(output).any().item())
-
-    probs = output.softmax(dim=-1)
-    print("softmax sum:", probs.sum().item())         # should be ~1
-
-    top_prob, top_idx = probs.topk(5)
-    print("\n=== TOP-5 PREDICTIONS ===")
-    for i in range(5):
-        # Use top_idx for class label, and handle cases where categories might still be None
-        cls_label = categories[top_idx[0, i]] if categories else f"Index: {top_idx[0, i].item()}"
-        print(f"{cls_label:&lt;20} {top_prob[0, i].item():.4f}")
-
-    print("\n=== VISUALIZATION ===")
-    visualize_tensor(x, normalized=normalized)
-
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-sanity_check(x, output, categories=categories)
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>=== INPUT CHECK ===
-shape: torch.Size([1, 3, 224, 224])
-dtype: torch.float32
-min / max / mean: -2.117535352706909 2.51375150680542 -0.41202208399772644
-contains NaNs: False
-
-=== MODEL OUTPUT CHECK ===
-output shape: torch.Size([1, 1000])
-output contains NaNs: False
-softmax sum: 0.9999998807907104
-
-=== TOP-5 PREDICTIONS ===
-bloodhound           0.1940
-Cardigan             0.0847
-EntleBucher          0.0785
-German shepherd      0.0714
-Irish setter         0.0594
-
-=== VISUALIZATION ===
-Input shape: torch.Size([1, 3, 224, 224])
-</code></pre></div></div>
-
-<p><img src="/assets/img/blog_posts/PyTorchHooksActivationsandAndAttentionMaps_files/PyTorchHooksActivationsandAndAttentionMaps_58_1.png" alt="png" width="100%" /></p>
-
-<h2 id="delete-hooks">Delete Hooks</h2>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-for h in hook_handles:
-    h.remove()
-
-```
-
-</details>
-
-<h2 id="process-hooks-outputs">Process Hooks Outputs</h2>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-for k, v in activations_od.items():
-    print(k, v.shape)
-
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>block_0 torch.Size([1, 197, 192])
-block_1 torch.Size([1, 197, 192])
-block_2 torch.Size([1, 197, 192])
-block_3 torch.Size([1, 197, 192])
-block_4 torch.Size([1, 197, 192])
-block_5 torch.Size([1, 197, 192])
-block_6 torch.Size([1, 197, 192])
-block_7 torch.Size([1, 197, 192])
-block_8 torch.Size([1, 197, 192])
-block_9 torch.Size([1, 197, 192])
-block_10 torch.Size([1, 197, 192])
-block_11 torch.Size([1, 197, 192])
-</code></pre></div></div>
-
-<h2 id="visualize-activations">Visualize Activations</h2>
-
-<h3 id="activation-visualization-for-one-layer">Activation Visualization for one layer</h3>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-# Remove batch dimension &amp; Removd [CLS] token &amp; take mean so that I can get one 1 vector
-activation_patches = activations_od['block_0'].squeeze(0)[1:,:].mean(dim=-1)
-activation_patches.shape # [196]
-
-NUM_PATCHES = int(math.sqrt(activation_patches.shape[0]))
-NUM_PATCHES # 14
-
-IMG_SIZE # 224
-
-PATCH_SIZE = int(activation_patches.shape[0] / NUM_PATCHES) # 16
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-# Reshape to 2D grid
-activation_grid = activation_patches.view(NUM_PATCHES, NUM_PATCHES)  # [14, 14]
-
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-INTERPOLATION_METHOD = 'nearest'  # ['nearest' , 'bilinear' ]
-
-activation_map = activation_grid.unsqueeze(0).unsqueeze(0)  # [1, 1, 14, 14]
-
-if INTERPOLATION_METHOD == 'nearest':
-  # Upsample to image size using nearest neighbor (each value becomes 16x16 block)
-  activation_resized = F.interpolate(
-      activation_map,
-      size=(IMG_SIZE, IMG_SIZE),  # [224, 224]
-      mode='nearest'
-  ) # [1, 1, 224, 224]
-
-elif INTERPOLATION_METHOD == 'bilinear':
-  activation_resized = F.interpolate(
-    activation_map,
-    size=(IMG_SIZE, IMG_SIZE),  # [224, 224]
-    mode='bilinear',
-    align_corners=False
-)
-
-activation_resized = activation_resized.squeeze()  # [224, 224]
-
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-activation_resized.shape
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>torch.Size([224, 224])
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-def visualize_activation_overlay(x, activation_map, normalized=True, alpha=0.5, cmap='jet'):
-    """
-    Overlay activation heatmap on original image
-
-    Args:
-        x: Image tensor (1, 3, 224, 224) or (3, 224, 224)
-        activation_map: Activation heatmap (224, 224)
-        normalized: Whether x is ImageNet normalized
-        alpha: Transparency of heatmap (0=invisible, 1=opaque)
-        cmap: Colormap for heatmap ('jet', 'viridis', 'hot', etc.)
-    """
-    # Process image
-    if x.dim() == 4 and x.shape[0] == 1:
-        x = x[0]
-
-    # Denormalize if needed
-    if normalized:
-        mean = torch.tensor([0.485, 0.456, 0.406]).view(3,1,1)
-        std  = torch.tensor([0.229, 0.224, 0.225]).view(3,1,1)
-        x = x * std + mean
-
-    # Convert to numpy (H, W, 3)
-    img = x.permute(1, 2, 0).clamp(0, 1).cpu().numpy()
-
-    # Normalize activation map to [0, 1]
-    act = activation_map.cpu().numpy()
-    act = (act - act.min()) / (act.max() - act.min() + 1e-8)
-
-    # Create figure with subplots
-    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
-
-    # Original image
-    axes[0].imshow(img)
-    axes[0].set_title('Original Image')
-    axes[0].axis('off')
-
-    # Heatmap only
-    heatmap = axes[1].imshow(act, cmap=cmap)
-    axes[1].set_title('Activation Heatmap')
-    axes[1].axis('off')
-    plt.colorbar(heatmap, ax=axes[1], fraction=0.046)
-
-    # Overlay
-    axes[2].imshow(img)
-    axes[2].imshow(act, cmap=cmap, alpha=alpha)
-    axes[2].set_title(f'Overlay (alpha={alpha})')
-    axes[2].axis('off')
-
-    plt.tight_layout()
-    plt.show()
-
-visualize_activation_overlay(x, activation_resized, normalized=True, alpha=0.5)
-```
-
-</details>
-
-<p><img src="/assets/img/blog_posts/PyTorchHooksActivationsandAndAttentionMaps_files/PyTorchHooksActivationsandAndAttentionMaps_69_0.png" alt="png" width="100%" /></p>
-
-<h3 id="activation-visualization-over-layers">Activation Visualization over layers</h3>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-import matplotlib.pyplot as plt
-import torch
-import torch.nn.functional as F
-import math
-
-def visualize_all_layers(x, activations_od, normalized=True, alpha=0.5, cmap='jet', interpolation='bilinear'):
-    """
-    Visualize activation heatmaps for all layers
-
-    Args:
-        x: Image tensor (1, 3, 224, 224)
-        activations_od: OrderedDict with activations from all layers
-        normalized: Whether x is ImageNet normalized
-        alpha: Transparency of overlay
-        cmap: Colormap for heatmap
-        interpolation: 'nearest' or 'bilinear'
-    """
-    # Process original image once
-    if x.dim() == 4 and x.shape[0] == 1:
-        x_img = x[0]
-
-    if normalized:
-        mean = torch.tensor([0.485, 0.456, 0.406]).view(3,1,1)
-        std  = torch.tensor([0.229, 0.224, 0.225]).view(3,1,1)
-        x_img = x_img * std + mean
-
-    img = x_img.permute(1, 2, 0).clamp(0, 1).cpu().numpy()
-
-    # Get number of layers
-    num_layers = len(activations_od)
-
-    # Create figure: 2 rows (heatmap, overlay) x num_layers columns
-    fig, axes = plt.subplots(2, num_layers, figsize=(4 * num_layers, 8))
-
-    # Handle single layer case
-    if num_layers == 1:
-        axes = axes.reshape(2, 1)
-
-    for idx, (layer_name, activation_tensor) in enumerate(activations_od.items()):
-        # Process activation
-        # Remove batch dimension &amp; Remove [CLS] token &amp; take mean
-        activation_patches = activation_tensor.squeeze(0)[1:, :].mean(dim=-1)  # [196] or [N]
-
-        NUM_PATCHES = int(math.sqrt(activation_patches.shape[0]))
-        IMG_SIZE = x.shape[-1]  # 224
-
-        # Reshape to 2D grid
-        activation_grid = activation_patches.view(NUM_PATCHES, NUM_PATCHES)
-
-        # Upsample to image size
-        activation_map = activation_grid.unsqueeze(0).unsqueeze(0)
-
-        if interpolation == 'nearest':
-            activation_resized = F.interpolate(
-                activation_map,
-                size=(IMG_SIZE, IMG_SIZE),
-                mode='nearest'
-            )
-        else:  # bilinear
-            activation_resized = F.interpolate(
-                activation_map,
-                size=(IMG_SIZE, IMG_SIZE),
-                mode='bilinear',
-                align_corners=False
-            )
-
-        activation_resized = activation_resized.squeeze()  # [224, 224]
-
-        # Normalize activation to [0, 1]
-        act = activation_resized.cpu().numpy()
-        act = (act - act.min()) / (act.max() - act.min() + 1e-8)
-
-        # Row 0: Heatmap only
-        im = axes[0, idx].imshow(act, cmap=cmap)
-        axes[0, idx].set_title(f'{layer_name}\nHeatmap')
-        axes[0, idx].axis('off')
-        plt.colorbar(im, ax=axes[0, idx], fraction=0.046)
-
-        # Row 1: Overlay
-        axes[1, idx].imshow(img)
-        axes[1, idx].imshow(act, cmap=cmap, alpha=alpha)
-        axes[1, idx].set_title(f'{layer_name}\nOverlay')
-        axes[1, idx].axis('off')
-
-    plt.tight_layout()
-    plt.show()
-
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-visualize_all_layers(x, activations_od, normalized=False, alpha=0.6, interpolation='nearest') # Here there is a bug in mean error
-```
-
-</details>
-
-<p><img src="/assets/img/blog_posts/PyTorchHooksActivationsandAndAttentionMaps_files/PyTorchHooksActivationsandAndAttentionMaps_72_0.png" alt="png" width="100%" /></p>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-# Check activation statistics for each layer
-for layer_name, activation_tensor in activations_od.items():
-    activation_patches = activation_tensor.squeeze(0)[1:, :].mean(dim=-1)
-
-    print(f"\n{layer_name}:")
-    print(f"  Mean: {activation_patches.mean():.4f}")
-    print(f"  Std:  {activation_patches.std():.4f}")
-    print(f"  Min:  {activation_patches.min():.4f}")
-    print(f"  Max:  {activation_patches.max():.4f}")
-    print(f"  Range: {(activation_patches.max() - activation_patches.min()):.4f}")
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>block_0:
-  Mean: -0.0706
-  Std:  0.0665
-  Min:  -0.2075
-  Max:  0.1447
-  Range: 0.3522
-
-block_1:
-  Mean: -0.0545
-  Std:  0.0619
-  Min:  -0.1846
-  Max:  0.1514
-  Range: 0.3360
-
-block_2:
-  Mean: -0.0568
-  Std:  0.0610
-  Min:  -0.1851
-  Max:  0.1482
-  Range: 0.3332
-
-block_3:
-  Mean: -0.0530
-  Std:  0.0605
-  Min:  -0.1815
-  Max:  0.1484
-  Range: 0.3298
-
-block_4:
-  Mean: -0.0511
-  Std:  0.0593
-  Min:  -0.1766
-  Max:  0.1461
-  Range: 0.3227
-
-block_5:
-  Mean: -0.0455
-  Std:  0.0584
-  Min:  -0.1641
-  Max:  0.1456
-  Range: 0.3097
-
-block_6:
-  Mean: -0.0473
-  Std:  0.0588
-  Min:  -0.1632
-  Max:  0.1392
-  Range: 0.3024
-
-block_7:
-  Mean: -0.0755
-  Std:  0.2112
-  Min:  -1.6499
-  Max:  0.1304
-  Range: 1.7802
-
-block_8:
-  Mean: -0.0818
-  Std:  0.2110
-  Min:  -1.6529
-  Max:  0.1241
-  Range: 1.7770
-
-block_9:
-  Mean: -0.0815
-  Std:  0.2111
-  Min:  -1.6535
-  Max:  0.1283
-  Range: 1.7818
-
-block_10:
-  Mean: -0.0854
-  Std:  0.2111
-  Min:  -1.6547
-  Max:  0.1287
-  Range: 1.7834
-
-block_11:
-  Mean: -0.0719
-  Std:  0.2140
-  Min:  -1.6685
-  Max:  0.1442
-  Range: 1.8127
-</code></pre></div></div>
-
-<h2 id="visualize-attention-maps">Visualize Attention Maps</h2>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-len(attention_maps_od)
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>12
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-attention_maps_od['block_0'].shape
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>torch.Size([1, 3, 197, 197])
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-model.patch_embed
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>PatchEmbed(
-  (proj): Conv2d(3, 192, kernel_size=(16, 16), stride=(16, 16))
-  (norm): Identity()
-)
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-model.blocks[0].attn.num_heads
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>3
-</code></pre></div></div>
-
-<p>When image is processed in ViT-Tiny to get patch embeddings, <code class="language-plaintext highlighter-rouge">Conv2d</code> layer is used with 192 filters with 3 kernels per each filter (16x16) with stride 16.</p>
-
-<p>So in the later layers, we have 192 features to process. In each layer, there are <code class="language-plaintext highlighter-rouge">3</code> heads. Therefore each head is responsible for processing 192/3 = 64 features. This results in one attention map per each attention head.</p>
-
-<p>Notice in <code class="language-plaintext highlighter-rouge">attention_maps_od['block_0'].shape</code> = (1, 3, 197, 197) <code class="language-plaintext highlighter-rouge">3</code> is the number of attention maps (number of attention heads) per layer, and <code class="language-plaintext highlighter-rouge">197</code> refers to the number of tokens.</p>
-
-<p>197 = [CLS] token + 196 image Patch tokens (In ViT)</p>
-
-<p>If we considered DeiT model, there should be another token responsible for distillation.</p>
-
-<h3 id="visualize-attention-map-of-a-single-layer">Visualize Attention Map of a Single Layer</h3>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-# Sanity check to see whether the sum is 1 along the row axis (Considering only one attention head)
-attention_maps_od['block_0'].squeeze(0)[0, 0, :].sum()
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>tensor(1.0000)
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-# Get the mean about heads
-attention_maps_od['block_0'].squeeze(0)[:, :, :].mean(dim=0).shape
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>torch.Size([197, 197])
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-# Only consider the first row because first row is "How [CLS] token attends to itself and other image patch tokens"
-attention_maps_od['block_0'].squeeze(0)[:, : , :].mean(dim=0)[0,:].shape
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>torch.Size([197])
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-# Now we can remove the first element of this row, that elements shows how [CLS] token attends to itself
-attn_slice = attention_maps_od['block_0'].squeeze(0)[:, : , :].mean(dim=0)[0,1:]
-attn_slice.shape
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>torch.Size([196])
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-# now I am going to use softmax so that we will get a new probability distribtution after removing the first element
-attn_slice = F.softmax(attn_slice, dim=0)
-attn_slice.shape
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>torch.Size([196])
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-NUM_PATCHES = int(math.sqrt(attention_maps_od['block_0'].squeeze(0)[:, : , :].mean(dim=0)[0,1:].shape[0]))
-attn_slice = attn_slice.view(NUM_PATCHES, NUM_PATCHES)
-attn_slice.shape
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>torch.Size([14, 14])
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-for k, v in attention_maps_od.items():
-    print(k, v.shape)
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>block_0 torch.Size([1, 3, 197, 197])
-block_1 torch.Size([1, 3, 197, 197])
-block_2 torch.Size([1, 3, 197, 197])
-block_3 torch.Size([1, 3, 197, 197])
-block_4 torch.Size([1, 3, 197, 197])
-block_5 torch.Size([1, 3, 197, 197])
-block_6 torch.Size([1, 3, 197, 197])
-block_7 torch.Size([1, 3, 197, 197])
-block_8 torch.Size([1, 3, 197, 197])
-block_9 torch.Size([1, 3, 197, 197])
-block_10 torch.Size([1, 3, 197, 197])
-block_11 torch.Size([1, 3, 197, 197])
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-def visualize_attention_overlay_simple(x, attn_slice, normalized=True, alpha=0.6, cmap='jet', interpolation='nearest'):
-    """Simple single-plot overlay"""
-    # Process image
-    if x.dim() == 4 and x.shape[0] == 1:
-        x_img = x[0]
-
-    if normalized:
-        mean = torch.tensor([0.485, 0.456, 0.406]).view(3, 1, 1)
-        std = torch.tensor([0.229, 0.224, 0.225]).view(3, 1, 1)
-        x_img = x_img * std + mean
-
-    img = x_img.permute(1, 2, 0).clamp(0, 1).cpu().numpy()
-
-    # Upsample attention
-    IMG_SIZE = x.shape[-1]
-    attn_map = attn_slice.unsqueeze(0).unsqueeze(0)
-
-    if interpolation == 'bilinear':
-        attn_resized = F.interpolate(attn_map, size=(IMG_SIZE, IMG_SIZE),
-                                     mode='bilinear', align_corners=False)
-    elif interpolation == 'nearest':
-        attn_resized = F.interpolate(attn_map, size=(IMG_SIZE, IMG_SIZE), mode='nearest')
-
-    attn_resized = attn_resized.squeeze().cpu().numpy()
-
-    # Plot
-    plt.figure(figsize=(8, 8))
-    plt.imshow(img)
-    plt.imshow(attn_resized, cmap=cmap, alpha=alpha)
-    plt.axis('off')
-    plt.colorbar(fraction=0.046)
-    plt.title('Attention Map Overlay')
-    plt.show()
-
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-# Usage
-visualize_attention_overlay_simple(x, attn_slice, alpha=0.6)
-```
-
-</details>
-
-<p><img src="/assets/img/blog_posts/PyTorchHooksActivationsandAndAttentionMaps_files/PyTorchHooksActivationsandAndAttentionMaps_89_0.png" alt="png" width="100%" /></p>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-attn_slice.shape
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>torch.Size([196])
-</code></pre></div></div>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-# Check if attention slice values are properly normalized
-print(f"Attention shape: {attn_slice.shape}")
-print(f"Min: {attn_slice.min():.4f}")
-print(f"Max: {attn_slice.max():.4f}")
-print(f"Mean: {attn_slice.mean():.4f}")
-print(f"Sum: {attn_slice.sum():.4f}")  # Should be ~1.0 if normalized across patches
-```
-
-</details>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Attention shape: torch.Size([14, 14])
-Min: 0.0051
-Max: 0.0051
-Mean: 0.0051
-Sum: 1.0000
-</code></pre></div></div>
-
-<h3 id="visualize-attention-maps-over-all-the-layers">Visualize Attention Maps over all the layers</h3>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-import torch
-import torch.nn.functional as F
-import matplotlib.pyplot as plt
-
-def visualize_attention_grid(x, attention_maps_od, slice_idx=0, normalized=True, alpha=0.6, cmap='jet', interpolation='nearest'):
-    """
-    Visualize attention maps across layers in a grid.
-    - Horizontal axis: layers
-    - Vertical axis: top row = attention heatmap, bottom row = overlay with original image
-    """
-    # Process image
-    x_img = x[0]
-    if normalized:
-        mean = torch.tensor([0.485, 0.456, 0.406]).view(3, 1, 1)
-        std = torch.tensor([0.229, 0.224, 0.225]).view(3, 1, 1)
-        x_img = x_img * std + mean
-    img = x_img.permute(1, 2, 0).clamp(0, 1).cpu().numpy()
-
-    num_layers = len(attention_maps_od)
-    fig, axes = plt.subplots(2, num_layers, figsize=(4*num_layers, 8))
-
-    if num_layers == 1:
-        axes = axes[:, None]  # ensure axes is 2D
-
-    for col, (layer_name, attn_tensor) in enumerate(attention_maps_od.items()):
-        # Average over heads
-        attn_slice = attn_tensor.squeeze(0).mean(dim=0)[slice_idx, 1:]  # remove CLS token
-
-        # Upsample
-        N = int((attn_slice.shape[0])**0.5)
-        attn_map = attn_slice.view(1, 1, N, N)
-        if interpolation == 'bilinear':
-            attn_resized = F.interpolate(attn_map, size=(x.shape[-1], x.shape[-1]),
-                                         mode='bilinear', align_corners=False)
-        else:
-            attn_resized = F.interpolate(attn_map, size=(x.shape[-1], x.shape[-1]), mode='nearest')
-        attn_resized = attn_resized.squeeze().cpu().numpy()
-
-        # Top row: attention heatmap
-        axes[0, col].imshow(attn_resized, cmap=cmap)
-        axes[0, col].axis('off')
-        axes[0, col].set_title(f'{layer_name} Heatmap', fontsize=10)
-
-        # Bottom row: overlay
-        axes[1, col].imshow(img)
-        axes[1, col].imshow(attn_resized, cmap=cmap, alpha=alpha)
-        axes[1, col].axis('off')
-        axes[1, col].set_title(f'{layer_name} Overlay', fontsize=10)
-
-    plt.tight_layout()
-    plt.show()
-
-```
-
-</details>
-
-<details>
-<summary>Click to expand</summary>
-
-```python
-visualize_attention_grid(x, attention_maps_od, slice_idx=0)
-```
-
-</details>
-
-<p><img src="/assets/img/blog_posts/PyTorchHooksActivationsandAndAttentionMaps_files/PyTorchHooksActivationsandAndAttentionMaps_94_0.png" alt="png" width="100%" /></p>]]></content><author><name></name></author><summary type="html"><![CDATA[Hooks is a feature in PyTorch that allows you to change the behavior of the model over the co]]></summary></entry><entry><title type="html">A guide for the unkown: #ScholarX</title><link href="https://sasikaa073.github.io/blog/2024/a-guide-for-the-unkown-scholarx/" rel="alternate" type="text/html" title="A guide for the unkown: #ScholarX" /><published>2024-07-10T17:33:53+05:30</published><updated>2024-07-10T17:33:53+05:30</updated><id>https://sasikaa073.github.io/blog/2024/a-guide-for-the-unkown-scholarx</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2024/a-guide-for-the-unkown-scholarx/"><![CDATA[]]></content><author><name></name></author></entry><entry><title type="html">Enhancing Low Light Images: A Deep Dive into Autoencoders</title><link href="https://sasikaa073.github.io/blog/2024/enhancing-low-light-images-a-deep-dive-into-autoencoders/" rel="alternate" type="text/html" title="Enhancing Low Light Images: A Deep Dive into Autoencoders" /><published>2024-04-06T20:21:03+05:30</published><updated>2024-04-06T20:21:03+05:30</updated><id>https://sasikaa073.github.io/blog/2024/enhancing-low-light-images-a-deep-dive-into-autoencoders</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2024/enhancing-low-light-images-a-deep-dive-into-autoencoders/"><![CDATA[]]></content><author><name></name></author></entry><entry><title type="html">Hybrid Images through Frequency Wizardry</title><link href="https://sasikaa073.github.io/blog/2023/hybrid-images-through-frequency-wizardry/" rel="alternate" type="text/html" title="Hybrid Images through Frequency Wizardry" /><published>2023-12-14T22:36:35+05:30</published><updated>2023-12-14T22:36:35+05:30</updated><id>https://sasikaa073.github.io/blog/2023/hybrid-images-through-frequency-wizardry</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2023/hybrid-images-through-frequency-wizardry/"><![CDATA[]]></content><author><name></name></author></entry><entry><title type="html">Flower Image Classifier</title><link href="https://sasikaa073.github.io/blog/2022/flower-image-classifier/" rel="alternate" type="text/html" title="Flower Image Classifier" /><published>2022-07-27T00:00:00+05:30</published><updated>2022-07-27T00:00:00+05:30</updated><id>https://sasikaa073.github.io/blog/2022/flower-image-classifier</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2022/flower-image-classifier/"><![CDATA[<p>This is a writeup about my final project in the AI programming with Python Nanodegree program by Udacity. You can find the complete project repository here.</p>
+<h2 id="8-references">8. References</h2>
+
+<ol>
+  <li>
+    <p>PyTorch 101, Understanding Graphs, Automatic Differentiation and Autograd
+<a href="https://www.digitalocean.com/community/tutorials/pytorch-101-understanding-graphs-and-automatic-differentiation">https://www.digitalocean.com/community/tutorials/pytorch-101-understanding-graphs-and-automatic-differentiation</a></p>
+  </li>
+  <li>
+    <p>PyTorch 101: Understanding Hooks
+<a href="https://www.digitalocean.com/community/tutorials/pytorch-hooks-gradient-clipping-debugging">https://www.digitalocean.com/community/tutorials/pytorch-hooks-gradient-clipping-debugging</a></p>
+  </li>
+  <li>
+    <p>CheferCAM Codebase
+<a href="https://github.com/hila-chefer/Transformer-Explainability">https://github.com/hila-chefer/Transformer-Explainability</a></p>
+  </li>
+  <li>
+    <p>PyTorch Hooks Explained - In-depth Tutorial
+<a href="https://www.youtube.com/watch?v=syLFCVYua6Q">https://www.youtube.com/watch?v=syLFCVYua6Q</a></p>
+  </li>
+  <li>
+    <p>Visualizing activations with forward hooks (PyTorch)
+<a href="https://www.youtube.com/watch?v=1ZbLA7ofasY">https://www.youtube.com/watch?v=1ZbLA7ofasY</a></p>
+  </li>
+</ol>]]></content><author><name>Sasika Amarasinghe</name></author><category term="deep-learning" /><category term="computer-vision" /><summary type="html"><![CDATA[Hooks allow us to interrupt the dynamic computational graph created by PyTorch in the forward or backward pass.]]></summary></entry><entry><title type="html">A guide for the unkown: #ScholarX</title><link href="https://sasikaa073.github.io/blog/2024/a-guide-for-the-unkown-scholarx/" rel="alternate" type="text/html" title="A guide for the unkown: #ScholarX" /><published>2024-07-10T17:33:53+05:30</published><updated>2024-07-10T17:33:53+05:30</updated><id>https://sasikaa073.github.io/blog/2024/a-guide-for-the-unkown-scholarx</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2024/a-guide-for-the-unkown-scholarx/"><![CDATA[]]></content><author><name></name></author></entry><entry><title type="html">Enhancing Low Light Images: A Deep Dive into Autoencoders</title><link href="https://sasikaa073.github.io/blog/2024/enhancing-low-light-images-a-deep-dive-into-autoencoders/" rel="alternate" type="text/html" title="Enhancing Low Light Images: A Deep Dive into Autoencoders" /><published>2024-04-06T20:21:03+05:30</published><updated>2024-04-06T20:21:03+05:30</updated><id>https://sasikaa073.github.io/blog/2024/enhancing-low-light-images-a-deep-dive-into-autoencoders</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2024/enhancing-low-light-images-a-deep-dive-into-autoencoders/"><![CDATA[]]></content><author><name></name></author></entry><entry><title type="html">Hybrid Images through Frequency Wizardry</title><link href="https://sasikaa073.github.io/blog/2023/hybrid-images-through-frequency-wizardry/" rel="alternate" type="text/html" title="Hybrid Images through Frequency Wizardry" /><published>2023-12-14T22:36:35+05:30</published><updated>2023-12-14T22:36:35+05:30</updated><id>https://sasikaa073.github.io/blog/2023/hybrid-images-through-frequency-wizardry</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2023/hybrid-images-through-frequency-wizardry/"><![CDATA[]]></content><author><name></name></author></entry><entry><title type="html">Flower Image Classifier</title><link href="https://sasikaa073.github.io/blog/2022/flower-image-classifier/" rel="alternate" type="text/html" title="Flower Image Classifier" /><published>2022-07-27T00:00:00+05:30</published><updated>2022-07-27T00:00:00+05:30</updated><id>https://sasikaa073.github.io/blog/2022/flower-image-classifier</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2022/flower-image-classifier/"><![CDATA[<p>This is a writeup about my final project in the AI programming with Python Nanodegree program by Udacity. You can find the complete project repository here.</p>
 
 <h2 id="-github-link">🌐 <a href="https://github.com/SasikaA073/flower-classifier-m">Github Link</a></h2>
 

@@ -84,10 +84,19 @@
                             <i class="fas fa-file-pdf"></i>
                             <span>CV</span>
                         </a>
-                        <a href="mailto:{{ site.email }}" class="swiss-btn swiss-btn-primary">
+                        <div class="swiss-btn swiss-btn-primary swiss-email-group">
                             <i class="fas fa-envelope"></i>
-                            <span>EMAIL</span>
-                        </a>
+                            <span class="swiss-email-text">{{ site.email }}</span>
+                            <div class="swiss-email-separator"></div>
+                            <div class="swiss-email-actions">
+                                <button onclick="navigator.clipboard.writeText('{{ site.email }}'); const icon = this.querySelector('i'); icon.className = 'fas fa-check'; setTimeout(() => icon.className = 'fas fa-copy', 2000);" class="swiss-action-btn" title="Copy Email">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <a href="mailto:{{ site.email }}" class="swiss-action-btn" title="Send Email">
+                                    <i class="fas fa-paper-plane"></i>
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="swiss-hero-profile">
@@ -185,7 +194,7 @@
                 <h2 class="swiss-section-title">Writing</h2>
                 <ul class="swiss-writing-list">
                     {% assign sorted_posts = site.posts | sort: 'date' | reverse %}
-                    {% for post in sorted_posts limit: 4 %}
+                    {% for post in sorted_posts limit: 5 %}
                     <li class="swiss-writing-item">
                         <a href="{{ post.url | relative_url }}">
                             <h3 class="swiss-writing-title">
@@ -353,7 +362,7 @@
                             <span>ATmega328P</span>
                         </div>
                         <div class="swiss-skill-item">
-                            <i class="fas fa-wifi"></i>
+                            <i class="fas fa-microchip"></i>
                             <span>ESP 32S</span>
                         </div>
                         <div class="swiss-skill-item">

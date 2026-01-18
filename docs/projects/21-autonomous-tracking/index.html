@@ -27,12 +27,12 @@
   
   
     
-      🚶 Infrastructure-Free 3D Human Tracking with Kalman Filters | Sasika Amarasinghe
+      🚶 3D Human Trajectory Tracking in Point Clouds using a Standard Kalman Filter | Sasika Amarasinghe
     
   
 </title>
 <meta name="author" content="Sasika Amarasinghe">
-<meta name="description" content="Implementation of Kalman Filter for tracking humans in 3D point cloud data.">
+<meta name="description" content="Implementation of Kalman Filter for tracking humans using 3D point cloud data.">
 
   <meta name="keywords" content="sasika-amarasinghe, deep-learning, computational-photography, explainableAI, interpretableAI">
 
@@ -138,7 +138,7 @@
         <!-- Project Header -->
         <article class="swiss-article">
             <header class="swiss-article-header">
-                <h1 class="swiss-article-title">🚶 Infrastructure-Free 3D Human Tracking with Kalman Filters</h1>
+                <h1 class="swiss-article-title">🚶 3D Human Trajectory Tracking in Point Clouds using a Standard Kalman Filter</h1>
                 
                 <div class="swiss-article-meta">
                     
@@ -168,10 +168,6 @@
                 <div class="swiss-article-tags">
                     
                     <span class="swiss-tag">
-                        #Python
-                    </span>
-                    
-                    <span class="swiss-tag">
                         #Kalman Filter
                     </span>
                     
@@ -187,7 +183,7 @@
                 
 
                 
-                <p class="swiss-article-description">Implementation of Kalman Filter for tracking humans in 3D point cloud data.</p>
+                <p class="swiss-article-description">Implementation of Kalman Filter for tracking humans using 3D point cloud data.</p>
                 
             </header>
 
@@ -195,21 +191,7 @@
 
             <!-- Project Content -->
             <div class="swiss-article-content">
-                <p><strong>Autonomous Systems Project</strong></p>
-
-<p>This project implements a <strong>Kalman Filter (KF)</strong> based tracking system to track human movement using 3D point cloud data in infrastructure-free environments.</p>
-
-<h3 id="key-features">Key Features</h3>
-<ul>
-  <li>
-<strong>State Estimation</strong>: Uses Kalman Filters to estimate the position and velocity of humans in a 3D space.</li>
-  <li>
-<strong>Point Cloud Processing</strong>: Processes raw point cloud data to identify and track targets.</li>
-  <li>
-<strong>Infrastructure-Free</strong>: Designed to work without pre-installed external markers or sensors in the environment, relying on onboard sensing.</li>
-  <li>
-<strong>Visualization</strong>: Includes tools to visualize the tracking results and generate reports.</li>
-</ul>
+                <p>This project focuses on implementing state estimation to track a human subject within a dynamic point cloud environment. Developed for the Autonomous Systems module and inspired by research into 4D Visual Grounding, the system employs a Standard Kalman Filter (KF) under a Constant Velocity motion model. A critical component of the measurement model is the Sonata (Point Transformer v3) neural network. In this pipeline, the Sonata model is responsible for segmenting the human subject from the larger point cloud scene, allowing the system to extract the centroid $(x, y, z)$ as the measurement vector.</p>
 
             </div>
 

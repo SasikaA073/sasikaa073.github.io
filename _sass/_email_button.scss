@@ -1,0 +1,71 @@
+// ============================================
+// EMAIL BUTTON COMPONENT
+// ============================================
+
+.swiss-email-group {
+    padding-right: 0.75rem !important;
+    padding-left: 1rem !important;
+    cursor: default;
+
+    // Ensure the text and icons are vertically centered
+    align-items: center;
+
+    // Override the hover effect of the parent .swiss-btn since this is a container
+    // We want the background to stay red (primary) even on hover, or at least consistent
+    background: var(--swiss-primary) !important;
+    border-color: var(--swiss-primary) !important;
+    color: white !important;
+
+    &:hover {
+        background: var(--swiss-primary-hover) !important;
+        // prevent text color change that .swiss-btn:hover does
+        color: white !important;
+
+        * {
+            color: white !important;
+        }
+    }
+}
+
+.swiss-email-text {
+    text-transform: none; // Email addresses should be lowercase
+    letter-spacing: 0;
+    font-weight: 500;
+    margin-right: 0.25rem;
+    font-family: $font-sans; // or monospace if preferred
+}
+
+.swiss-email-separator {
+    width: 1px;
+    height: 1.25em;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 0 0.5rem;
+}
+
+.swiss-email-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.swiss-action-btn {
+    background: none;
+    border: none;
+    color: white;
+    padding: 0.4rem;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    i {
+        font-size: 1.1em; // Increased from 0.9em
+        margin: 0 !important; // Override .swiss-btn i margin
+    }
+}

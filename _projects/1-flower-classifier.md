@@ -5,7 +5,7 @@ draft: false
 tags : ['Python','PyTorch']
 
 layout: swiss-project
-description: Finetuned model with backbone of VGG16 & Resnet to classify 102 classes of flower images
+description: "Finetuned model with backbone of VGG16 & Resnet to classify 102 classes of flower images. Deployed in 🤗 Hugging Face Spaces"
 img: assets/img/projects/floral_lens_banner.jpeg
 importance: 17
 category: "Data + Machine Learning"

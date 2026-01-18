@@ -664,7 +664,7 @@ html[data-theme="dark"] .swiss-theme-toggle {
 // ============================================
 
 .swiss-section {
-    margin-bottom: 8rem;
+    margin-bottom: 4rem;
 }
 
 .swiss-section-grid {
@@ -703,7 +703,7 @@ html[data-theme="dark"] .swiss-theme-toggle {
 
 .swiss-timeline-item {
     position: relative;
-    margin-bottom: 3rem;
+    margin-bottom: 4rem;
 
     &::before {
         content: '';
@@ -810,6 +810,11 @@ html[data-theme="dark"] .swiss-theme-toggle {
 // ============================================
 // WRITING / BLOG SECTION
 // ============================================
+
+
+#blog {
+    margin-bottom: 0;
+}
 
 .swiss-writing-list {
     list-style: none;
@@ -1759,22 +1764,37 @@ html[data-theme="dark"] .swiss-theme-toggle {
         padding: 0.125rem 0.375rem;
         border-radius: 3px;
         font-size: 0.875em;
+        color: inherit;
 
         html[data-theme="dark"] & {
             background: rgba(255, 255, 255, 0.1);
+            color: inherit;
         }
     }
 
     pre {
-        background: #1e1e1e;
+        background: #f6f8fa;
+        color: #24292e;
         padding: 1.5rem;
         overflow-x: auto;
         margin: 2rem 0;
+        border-radius: 8px;
+        border: 1px solid var(--swiss-border);
 
         code {
             background: none;
             padding: 0;
+            color: inherit;
+        }
+
+        html[data-theme="dark"] & {
+            background: #1e1e1e;
             color: #e0e0e0;
+            border-color: transparent;
+
+            code {
+                background: none;
+            }
         }
     }
 
@@ -1962,3 +1982,5 @@ html[data-theme="dark"] .swiss-btn:hover .swiss-hf-icon {
         }
     }
 }
+
+@import "email_button";

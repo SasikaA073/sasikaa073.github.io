@@ -7,9 +7,9 @@ position: "Winner - Team EcoNova"
 location: "Spark Challenge 2024, UoM"
 
 work:
-  - "🥇 First Place Winner of this Sustainability Challenge"
-  - "Pitched EcoNova agri-voltaic solar project"
-  - "Received a grant worth 600,000 LKR to work on our pilot project"
+  - "🥇 First Place Winner of this Sustainability Challenge out of all the teams from Electronics and Telecommunication Engineering Department."
+  - "Pitched EcoNova Agri-Voltaic Solar Project."
+  - "Received a grant worth 600,000 LKR to work on our pilot project."
 
 dedicated: true
 ---

@@ -2,7 +2,7 @@
 layout: swiss-project
 
 title: "💡 iCliQ"
-description: a wearable clicker for public speakers and other professionals 
+description: "A wearable clicker for public speakers and professionals, created by our team, 'Company of Noobs' for the Engineering Design Project in Semester 2.             I was responsible for developing the firmware. This project helped us reach the final rounds of several hackathons."
 img: assets/img/icliq/icliq_intro.jpg
 importance: 6
 category: "Hardware"
@@ -11,7 +11,7 @@ github: https://github.com/SasikaA073/EDP-iCliq-program
 
 date: 2023-10-05T14:08:51+05:30
 draft: false
-tags : ['Arduino','ESP32','Embedded Systems', "Altium", "Solidworks"]
+tags : ['ESP32','C', 'Embedded Systems']
 
 year: 2023
 ---
@@ -27,16 +27,6 @@ year: 2023
 `iCliQ` is a a wearable clicker for public speakers and other professionals, developed by our team `Comany of Noobs` for the EN1190 : Engineering Design Project module in Semester 2 at the Electronic and Telecom. Engineering - University of Moratuwa.
 
 All the design files (Altium and Solidworks files), code, documentation, user manual is available in [github repository](https://github.com/SasikaA073/EDP-iCliq-program)
-
-<div class="row">
-    <div ><center>
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/_72fhzobwvY?si=W7aJNdSeDbzSfOqW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </center>
-    </div>
-</div>
-<div style="font-size: smaller;">
-    iCliQ idemo (flickering is due to low frame rate in camera)
-</div>
 
 <br>
 
@@ -58,6 +48,17 @@ iCliQ is a novel wearable clicker powered by ESP32 WROOM SoC featuring;
 - ✅ A modern embedded user interface.
 - ✅ Rechargable battery with battery life up to 6 hours 
 - ✅ Fast charging
+
+
+<div class="row">
+    <div ><center>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/_72fhzobwvY?si=W7aJNdSeDbzSfOqW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </center>
+    </div>
+</div>
+<div style="font-size: smaller;">
+    iCliQ idemo (flickering is due to low frame rate in camera)
+</div>
 
 <div class="row">
     <div class="">

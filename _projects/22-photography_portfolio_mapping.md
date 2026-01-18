@@ -1,12 +1,12 @@
 ---
 layout: swiss-project
-title: Mapping Photography Portfolios by Visual Similarity With Machine Learning
-description: I scraped the profile of @withluke and created these visualizations (check the web viewerh), optimized to load around 2250 images.
+title: 🔮 Mapping Photography Portfolios by Visual Similarity With Machine Learning
+description: I scraped the profile of @withluke and created these visualizations optimized to load around 2250 images. Click to see the live demo. 
 img: assets/img/projects/tsne_web_viewer/t_sne.gif
 importance: 1
 category: Data + Machine Learning
 related_publications: false
-tags: [Machine Learning, Visualization, Python]
+tags: [Machine Learning, Visualization, Three.js]
 redirect_link: https://sasikaa073.github.io/web-tsne-viewer-m/
 year: 2024
 ---

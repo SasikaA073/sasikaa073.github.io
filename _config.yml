@@ -8,7 +8,7 @@ middle_name:
 last_name: Amarasinghe
 email: amarasingheywsp.21@uom.lk
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Sasika Amarasinghe's website
+  Sasika Amarasinghe's website | Engineer | Researcher | Developer | Multimodal Learning | 3D Computer Vision | Embodied AI | Explainable AI 
 footer_text: "Inspired by <a href='https://github.com/alshedivat/al-folio'>alfolio</a>"
  
 keywords: sasika-amarasinghe, deep-learning, computational-photography, explainableAI, interpretableAI # add your own keywords or leave empty
@@ -284,7 +284,7 @@ jekyll-archives:
     tag: "/blog/tag/:name/"
     category: "/blog/category/:name/"
 
-display_tags: ["machine-learning", "image-processing", "photography"] # these tags will be displayed on the front page of your blog
+display_tags: ["deep-learning", "computer-vision", "photography"] # these tags will be displayed on the front page of your blog
 display_categories: ["article"] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------

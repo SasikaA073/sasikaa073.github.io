@@ -1,30 +1,135 @@
 ---
-layout: default
+layout: null
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title"><i class="fa-solid fa-hashtag fa-sm"></i> {{ page.title }}</h1>
-    <p class="post-description">an archive of posts with this tag</p>
-  </header>
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+    {% include head.liquid %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="swiss-page">
+    
+    <!-- Swiss Header -->
+    <header class="swiss-header">
+        <div class="swiss-header-inner">
+            <a href="{{ site.baseurl }}/" class="swiss-logo">SA.</a>
+            <nav class="swiss-nav">
+                <a href="{{ '/' | relative_url }}">About</a>
+                <a href="{{ '/' | relative_url }}#experience">Experience</a>
+                <a href="{{ '/blog/' | relative_url }}" class="active">Blog</a>
+                <a href="{{ '/' | relative_url }}#projects">Projects</a>
+                <a href="{{ '/' | relative_url }}#skills">Skills</a>
+                <a href="{{ '/photography/' | relative_url }}">Photos</a>
+            </nav>
+            <button class="swiss-theme-toggle" aria-label="Toggle Dark Mode" onclick="const html = document.documentElement; const currentTheme = html.getAttribute('data-theme'); html.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark'); localStorage.setItem('theme', currentTheme === 'dark' ? 'light' : 'dark');">
+                <i class="fas fa-moon swiss-icon-light"></i>
+                <i class="fas fa-sun swiss-icon-dark"></i>
+            </button>
+            <button class="swiss-mobile-toggle" aria-label="Toggle Menu" onclick="document.querySelector('.swiss-nav').classList.toggle('active'); document.querySelector('.swiss-mobile-overlay').classList.toggle('active');">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="swiss-mobile-overlay" onclick="document.querySelector('.swiss-nav').classList.remove('active'); document.querySelector('.swiss-mobile-overlay').classList.remove('active');"></div>
+        <script>
+            // Close mobile menu when a link is clicked
+            document.querySelectorAll('.swiss-nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.querySelector('.swiss-nav').classList.remove('active');
+                    document.querySelector('.swiss-mobile-overlay').classList.remove('active');
+                });
+            });
+        </script>
+        </div>
+    </header>
 
-  <article>
-    <div class="table-responsive">
-      <table class="table table-sm table-borderless">
-        {% for post in page.posts %}
-          <tr>
-            <th scope="row">{{ post.date | date: '%b %d, %Y' }}</th>
-            <td>
-              {% if post.redirect == blank %}
-                <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-              {% elsif post.redirect contains '://' %}
-                <a class="post-link" href="{{ post.redirect }}" target="_blank">{{ post.title }}</a>
-              {% else %}
-                <a class="post-link" href="{{ post.redirect | relative_url }}">{{ post.title }}</a>
-              {% endif %}
-            </td>
-          </tr>
-        {% endfor %}
-      </table>
-    </div>
-  </article>
-</div>
+    <main class="swiss-main">
+        
+        <!-- Archive Header -->
+        <section class="swiss-blog-header">
+            <h1 class="swiss-page-title">
+                <span class="swiss-accent">#</span>{{ page.title | upcase }}
+            </h1>
+            <p class="swiss-page-subtitle">Posts tagged with "{{ page.title }}"</p>
+        </section>
+
+        <hr class="swiss-divider">
+
+        <!-- All Posts -->
+        <section class="swiss-section">
+            <div class="swiss-section-grid">
+                <div class="swiss-posts-list">
+                    {% for post in page.posts %}
+                    {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
+                    <article class="swiss-post-item">
+                        {% if post.redirect %}
+                          {% assign readings_url = post.redirect %}
+                        {% else %}
+                          {% assign readings_url = post.url | relative_url %}
+                        {% endif %}
+                        <a href="{{ readings_url }}" {% if post.external_source %}target="_blank"{% endif %} class="swiss-post-link">
+                            <div class="swiss-post-main">
+                                <h3 class="swiss-post-title">
+                                    {{ post.title }}
+                                    <i class="fas fa-arrow-right swiss-post-arrow"></i>
+                                </h3>
+                                <p class="swiss-post-desc">{{ post.description }}</p>
+                                <div class="swiss-post-meta">
+                                    <span class="swiss-post-date">{{ post.date | date: "%B %d, %Y" }}</span>
+                                    <span class="swiss-post-read">{{ read_time }} min read</span>
+                                    {% if post.tags.size > 0 %}
+                                    <span class="swiss-post-tags-inline">
+                                        {% for tag in post.tags limit: 2 %}
+                                        <span class="swiss-tag-inline">#{{ tag }}</span>
+                                        {% endfor %}
+                                    </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% if post.thumbnail %}
+                            <div class="swiss-post-thumbnail">
+                                <img src="{{ post.thumbnail | relative_url }}" alt="{{ post.title }}">
+                            </div>
+                            {% endif %}
+                        </a>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="swiss-footer">
+        <div class="swiss-footer-inner">
+            <div class="swiss-footer-cta">
+                <h4>Let's build something useful.</h4>
+                <p>Open for research collaborations and engineering opportunities.</p>
+            </div>
+            <div class="swiss-footer-social">
+                <div class="swiss-footer-icons">
+                    {% if site.github_username %}
+                    <a href="https://github.com/{{ site.github_username }}" target="_blank"><i class="fab fa-github"></i></a>
+                    {% endif %}
+                    {% if site.linkedin_username %}
+                    <a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    {% endif %}
+                    {% if site.x_username %}
+                    <a href="https://twitter.com/{{ site.x_username }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                    {% endif %}
+                </div>
+                <div class="swiss-footer-copy">
+                    Designed & Developed with <i class="fas fa-heart" style="color: var(--swiss-primary);"></i> by Sasika
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    {% include scripts/jquery.liquid %}
+    {% include scripts/bootstrap.liquid %}
+    {% include scripts/misc.liquid %}
+    {% include scripts/analytics.liquid %}
+</body>
+</html>
