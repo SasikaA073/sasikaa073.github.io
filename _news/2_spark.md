@@ -7,12 +7,12 @@ position: "Winner - Team EcoNova"
 location: "Spark Challenge 2024, UoM"
 
 work:
-  - "🥇 First Place Winner in the Electronic and Telecommunication Engineering Department challenge."
-  - "Designed sustainable IoT monitoring systems for agricultural use cases."
-  - "Optimized power consumption for long-term remote deployment."
+  - "🥇 First Place Winner of this Sustainability Challenge"
+  - "Pitched EcoNova agri-voltaic solar project"
+  - "Received a grant worth 600,000 LKR to work on our pilot project"
 
 dedicated: true
 ---
-
+Our team <b><i>EcoNova</i></b> won the Spark challenge 2024 for our agri-voltaic solar project. We received a grant worth 600,000 LKR to work on our pilot project.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/140QVWwTlfI?si=SgTqMgSiADg9AIEa" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

@@ -1841,3 +1841,25 @@ html[data-theme="dark"] .swiss-btn:hover .swiss-hf-icon {
     margin-bottom: 0.25rem;
     display: block;
 }
+
+// Advisor Section Styling
+.swiss-advisor-info {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--swiss-muted);
+    margin-top: 0.5rem; // Added spacing from the location line
+    margin-bottom: 0.5rem;
+
+    a {
+        color: inherit !important;
+        text-decoration: none;
+        font-weight: 700;
+        border-bottom: none; // Removed underline
+        transition: all 0.2s;
+
+        &:hover {
+            color: var(--swiss-primary) !important;
+            border-bottom: none;
+        }
+    }
+}

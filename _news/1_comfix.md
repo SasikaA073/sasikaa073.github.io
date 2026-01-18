@@ -7,10 +7,10 @@ position: "Winner - Team QSentinel"
 location: "ComFix 2024, IEEE ComSoc UoM"
 
 work:
-  - "🥇 Detailed work points needed based on content context." # Placeholder as user content was sparse 
-  - "Won the ComFix 2024 competition."
+  - "🥇 Pitched Qsentinal IOT Suite for this communication based competition."
 
-dedicated: true
+dedicated: false
 ---
 
-Our team <b><i>QSentinel</i></b> won the ComFix 2024 Organized by IEEE ComSoc Student Branch University of Moratuwa.
+Our team <b><i>QSentinel</i></b> managed to secure the first place in  ComFix 2024 Organized by IEEE ComSoc Student Branch University of Moratuwa. 
+We pitched our research with Qsentinal IOT Suite for this communication based competition.

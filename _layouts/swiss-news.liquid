@@ -58,6 +58,12 @@
                         {{ page.duration | default: page.date | date: "%b %Y" }}
                     </span>
                     {% endif %}
+                    
+                    {% if page.advisor_section %}
+                    <div class="swiss-advisor-info" style="margin-top: 0.5rem;">
+                        {{ page.advisor_section }}
+                    </div>
+                    {% endif %}
                 </div>
 
                 {% if page.tags.size > 0 %}
