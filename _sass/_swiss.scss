@@ -163,6 +163,45 @@ body.swiss-page {
 
     @media (min-width: 768px) {
         display: flex;
+        position: static;
+        flex-direction: row;
+        background: transparent;
+        padding: 0;
+        height: auto;
+        border-bottom: none;
+        width: auto;
+        box-shadow: none;
+    }
+
+    // Mobile View Styles when Active
+    &.active {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 60px);
+        background: var(--swiss-bg);
+        padding: 2rem;
+        gap: 2rem;
+        align-items: center;
+        justify-content: center;
+        border-bottom: none;
+        box-shadow: none;
+        z-index: 999;
+        animation: fadeIn 0.3s ease-out;
+
+        html[data-theme="dark"] & {
+            background: #121212;
+        }
+
+        a {
+            font-size: 1.5rem;
+            padding: 1rem 0;
+            width: 100%;
+            text-align: center;
+        }
     }
 
     a {
@@ -177,6 +216,66 @@ body.swiss-page {
         &:hover {
             color: var(--swiss-primary);
         }
+    }
+}
+
+.swiss-mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: var(--swiss-text);
+    cursor: pointer;
+    font-size: 1.25rem;
+    margin-left: 0.5rem;
+
+    @media (min-width: 768px) {
+        display: none;
+    }
+}
+
+.swiss-mobile-overlay {
+    display: none;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 998;
+
+    &.active {
+        display: block;
+
+        @media (min-width: 768px) {
+            display: none;
+        }
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
     }
 }
 

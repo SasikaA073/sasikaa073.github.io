@@ -108,7 +108,21 @@
                 <i class="fas fa-moon swiss-icon-light"></i>
                 <i class="fas fa-sun swiss-icon-dark"></i>
             </button>
+            <button class="swiss-mobile-toggle" aria-label="Toggle Menu" onclick="document.querySelector('.swiss-nav').classList.toggle('active'); document.querySelector('.swiss-mobile-overlay').classList.toggle('active');">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
+        <div class="swiss-mobile-overlay" onclick="document.querySelector('.swiss-nav').classList.remove('active'); document.querySelector('.swiss-mobile-overlay').classList.remove('active');"></div>
+        <script>
+            // Close mobile menu when a link is clicked
+            document.querySelectorAll('.swiss-nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.querySelector('.swiss-nav').classList.remove('active');
+                    document.querySelector('.swiss-mobile-overlay').classList.remove('active');
+                });
+            });
+        </script>
+        
     </header>
 
     <main class="swiss-main">
