@@ -221,7 +221,7 @@ html[data-theme="dark"] .swiss-theme-toggle {
 // ============================================
 
 .swiss-main {
-    padding-top: 6rem;
+    padding-top: 5rem;
     padding-bottom: 5rem;
     padding-left: 1.5rem;
     padding-right: 1.5rem;
@@ -236,11 +236,11 @@ html[data-theme="dark"] .swiss-theme-toggle {
 // ============================================
 
 .swiss-hero {
-    margin-bottom: 4rem;
-    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
 
     @media (min-width: 768px) {
-        margin-top: 4rem;
+        margin-top: 1.5rem;
     }
 }
 
@@ -271,6 +271,7 @@ html[data-theme="dark"] .swiss-theme-toggle {
     line-height: 1.1 !important;
     letter-spacing: -0.03em !important;
     margin-bottom: 1rem !important;
+    margin-top: 0 !important;
     color: var(--swiss-text) !important;
 
     html[data-theme="dark"] & {
@@ -402,6 +403,7 @@ html[data-theme="dark"] .swiss-theme-toggle {
 }
 
 .swiss-hero-profile {
+    margin-top: 1.5rem !important;
     order: 1;
     display: flex;
     flex-direction: column;
@@ -635,6 +637,11 @@ html[data-theme="dark"] .swiss-theme-toggle {
             background: white;
         }
     }
+
+    /* Ensure hover effect applies even to swiss-current */
+    &.swiss-current:hover::before {
+        background: var(--swiss-primary);
+    }
 }
 
 .swiss-timeline-header {
@@ -758,7 +765,7 @@ html[data-theme="dark"] .swiss-theme-toggle {
 // ============================================
 
 .swiss-section-header {
-    margin-bottom: 4rem;
+    margin-bottom: 2rem;
 
     h2 {
         font-family: $font-display;
@@ -785,6 +792,69 @@ html[data-theme="dark"] .swiss-theme-toggle {
 
     @media (min-width: 1280px) {
         grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.swiss-project-wrapper {
+    position: relative;
+    height: 100%;
+
+    &:hover .swiss-project-preview {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+.swiss-project-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--swiss-surface);
+    border: 1px solid var(--swiss-border-hover);
+    padding: 1.5rem;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    overflow-y: auto;
+    pointer-events: none;
+    /* Allows clicking through to the link */
+
+    /* Ensure text is readable and formatted nicely */
+    .swiss-preview-content {
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: var(--swiss-text);
+
+        /* Limit content so it doesn't overflow weirdly without scrolling, though overflow-y handles it */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 0.75rem;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 0.5rem 0;
+            display: none;
+            /* Hide images in preview to keep it text-focused? User said "text(big text)" */
+        }
+
+        /* Show images if user wants? "peep what's inside". I'll keep them but small? Or hide. */
     }
 }
 
@@ -829,7 +899,7 @@ html[data-theme="dark"] .swiss-theme-toggle {
     img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         opacity: 0.8;
         transition: transform 0.7s;
     }
@@ -1729,4 +1799,45 @@ html[data-theme="dark"] .swiss-theme-toggle {
 // Navigation active state
 .swiss-nav a.active {
     color: var(--swiss-primary);
+}
+
+// HuggingFace Icon Styling
+.swiss-hf-icon {
+    transition: filter 0.3s ease;
+}
+
+// Light Mode Hover: Icon becomes white
+.swiss-btn:hover .swiss-hf-icon {
+    filter: brightness(0) invert(1);
+}
+
+// Dark Mode Default: Icon is white
+html[data-theme="dark"] .swiss-hf-icon {
+    filter: brightness(0) invert(1);
+}
+
+// Dark Mode Hover: Icon becomes original color
+html[data-theme="dark"] .swiss-btn:hover .swiss-hf-icon {
+    filter: none;
+}
+
+// Footer Icon Styling (Always Dark Background)
+// Default: White
+.swiss-footer .swiss-hf-icon {
+    filter: brightness(0) invert(100%) !important;
+    opacity: 1;
+}
+
+// Hover: Original Color
+.swiss-footer a:hover .swiss-hf-icon {
+    filter: none !important;
+    opacity: 1;
+}
+
+.swiss-project-year {
+    font-size: 0.75rem;
+    color: var(--swiss-muted);
+    font-family: monospace;
+    margin-bottom: 0.25rem;
+    display: block;
 }

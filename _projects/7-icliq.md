@@ -4,7 +4,7 @@ layout: swiss-project
 title: "💡 iCliQ"
 description: a wearable clicker for public speakers and other professionals 
 img: assets/img/icliq/icliq_intro.jpg
-importance: 1
+importance: 6
 category: "Hardware"
 related_publications: false
 github: https://github.com/SasikaA073/EDP-iCliq-program
@@ -13,6 +13,7 @@ date: 2023-10-05T14:08:51+05:30
 draft: false
 tags : ['Arduino','ESP32','Embedded Systems', "Altium", "Solidworks"]
 
+year: 2023
 ---
 <div class="row">
     <div class="">

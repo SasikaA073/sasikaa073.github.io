@@ -63,7 +63,7 @@
                         {% endif %}
 
                         <a href="https://huggingface.co/SasikaA073" class="swiss-btn" target="_blank">
-                            <i class="fas fa-robot"></i>
+                            <img src="{{ '/assets/img/huggingface.png' | relative_url }}" alt="Hugging Face" class="swiss-hf-icon" style="height: 1.5em; width: auto; margin-right: 0.5em;">
                             <span>Hugging Face</span>
                         </a>
                         <a href="{{ '/assets/pdf/Sasika_CV.pdf' | relative_url }}" class="swiss-btn" target="_blank">
@@ -190,27 +190,41 @@
             </div>
             <div class="swiss-projects-grid">
                 {% assign sorted_projects = site.projects | sort: 'importance' %}
-                {% for project in sorted_projects limit: 12 %}
-                <a href="{{ project.url | relative_url }}" class="swiss-project-card">
-                    <div class="swiss-project-image">
-                        {% if project.img %}
-                        <img src="{{ project.img | relative_url }}" alt="{{ project.title }}">
-                        {% else %}
-                        <i class="fas fa-brain"></i>
-                        {% endif %}
-                    </div>
-                    <div class="swiss-project-content">
-                        <h3 class="swiss-project-title">{{ project.title }}</h3>
-                        <p class="swiss-project-desc">{{ project.description }}</p>
-                        {% if project.tags %}
-                        <div class="swiss-project-tags">
-                            {% for tag in project.tags limit: 3 %}
-                            <span class="swiss-tag">{{ tag }}</span>
-                            {% endfor %}
+                {% for project in sorted_projects limit: 16 %}
+                <div class="swiss-project-wrapper">
+                    {% if project.redirect_link %}
+                    <a href="{{ project.redirect_link }}" target="_blank" class="swiss-project-card">
+                    {% else %}
+                    <a href="{{ project.url | relative_url }}" class="swiss-project-card">
+                    {% endif %}
+                        <div class="swiss-project-image">
+                            {% if project.img %}
+                            <img src="{{ project.img | relative_url }}" alt="{{ project.title }}">
+                            {% else %}
+                            <i class="fas fa-brain"></i>
+                            {% endif %}
                         </div>
-                        {% endif %}
+                        <div class="swiss-project-content">
+                            {% if project.year %}
+                            <span class="swiss-project-year">{{ project.year }}</span>
+                            {% endif %}
+                            <h3 class="swiss-project-title">{{ project.title }}</h3>
+                            <p class="swiss-project-desc">{{ project.description }}</p>
+                            {% if project.tags %}
+                            <div class="swiss-project-tags">
+                                {% for tag in project.tags limit: 3 %}
+                                <span class="swiss-tag">{{ tag }}</span>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </a>
+                    <div class="swiss-project-preview">
+                        <div class="swiss-preview-content">
+                            {{ project.content }}
+                        </div>
                     </div>
-                </a>
+                </div>
                 {% endfor %}
             </div>
         </section>
@@ -221,7 +235,7 @@
         <section class="swiss-section" id="skills">
             <div class="swiss-section-header">
                 <h2>Skills &<br>Technologies</h2>
-                <p style="color: var(--swiss-muted); margin-top: 1rem; max-width: 600px;">Libraries and technologies I have worked with in my projects. Proficiency ranges from advanced to familiar.</p>
+                <p style="color: var(--swiss-muted); margin-top: 1rem;">Libraries and technologies I have worked with in my projects. Proficiency ranges from advanced to familiar.</p>
             </div>
             
             <!-- Core Stack -->
@@ -268,6 +282,14 @@
                         <div class="swiss-skill-item">
                             <i class="fas fa-cube"></i>
                             <span>Open3D</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>ONNX</span>
+                        </div>
+                        <div class="swiss-skill-item">
+                            <i class="fab fa-unity"></i>
+                            <span>Unity</span>
                         </div>
                     </div>
                 </div>
@@ -353,7 +375,10 @@
                     {% if site.x_username %}
                     <a href="https://twitter.com/{{ site.x_username }}" target="_blank"><i class="fab fa-twitter"></i></a>
                     {% endif %}
-                    <a href="https://huggingface.co/SasikaA073" target="_blank"><i class="fas fa-robot"></i></a>
+                    <a href="https://huggingface.co/SasikaA073" target="_blank">
+                        <!-- Hugging Face Icon -->
+                        <img src="{{ '/assets/img/huggingface.png' | relative_url }}" alt="Hugging Face" class="swiss-hf-icon" style="height: 1.25em; width: auto;">
+                    </a>
                 </div>
                 <div class="swiss-footer-copy">
                     Designed & Developed with <i class="fas fa-heart" style="color: var(--swiss-primary);"></i> by Sasika

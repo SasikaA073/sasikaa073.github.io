@@ -2,13 +2,15 @@
 layout: swiss-project
 title: "🌐 Jetson-Hololens Distributed Server Integration"
 description: "A distributed system integrating NVIDIA Jetson for edge computing with Microsoft Hololens for AR visualization."
-img: assets/img/jetson_hololens/hololens_sample_img.jpg
-importance: 2
+img: assets/img/projects/jetson_hololens.jpeg
+importance: 5
 category: "Robotics & AR"
 date: 2024-03-01
 draft: false
 tags: ['NVIDIA Jetson', 'Microsoft Hololens', 'Python', 'Networking', 'Edge Computing']
-github: https://github.com/SasikaA073/sg-jetson-hololens-server-integration
+github: https://github.com/a073-vlm-onedge/sg-jetson-hololens-server-integration
+redirect_link:  https://github.com/a073-vlm-onedge/sg-jetson-hololens-server-integration
+year: 2024
 ---
 
 **Distributed Systems & AR Integration Project**

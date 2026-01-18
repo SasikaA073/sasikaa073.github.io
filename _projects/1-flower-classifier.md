@@ -6,11 +6,13 @@ tags : ['Python','PyTorch']
 
 layout: swiss-project
 description: Finetuned model with backbone of VGG16 & Resnet to classify 102 classes of flower images
-# img: assets/img/flower-classifier-bg.png
-importance: 3
+img: assets/img/projects/floral_lens_banner.jpeg
+importance: 17
 category: "Data + Machine Learning"
 giscus_comments: false
 github: https://github.com/SasikaA073/flower-classifier-m
+redirect_link: https://huggingface.co/spaces/SasikaA073/floral-lens?logs=container
+year: 2023
 ---
 
 >This is my final project in the AI programming with Python Nanodegree program by Udacity. You can find the complete project repository here.

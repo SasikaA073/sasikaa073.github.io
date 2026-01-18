@@ -4,7 +4,7 @@ layout: swiss-project
 title: 🔆 D2BGAN  
 description: "PyTorch Implementation of paper titled D2BGAN: A Dark to Bright Image Conversion Model for Quality Enhancement and Analysis Tasks Without Paired Supervision"
 img: "https://user-images.githubusercontent.com/73076876/138980624-cbcf98bc-ac43-41a5-a399-5ca186858be0.png"
-importance: 1
+importance: 11
 category: "Data + Machine Learning"
 related_publications: false
 
@@ -12,6 +12,7 @@ date: 2022-10-05T14:08:51+05:30
 draft: false
 tags : ['Computational Photography',"PyTorch", "Image Processing", "CycleGAN"]
 github: https://github.com/SasikaA073/D2BGAN-m
+year: 2022
 ---
 # D2BGAN Model Implementation from scratch
 

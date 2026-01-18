@@ -4,7 +4,7 @@ layout: swiss-project
 title: 💊 Smart Medibox 
 description: "A smart medibox developed for module EN2853 : Embedded Systems and Applications"
 # img: assets/img/sp_cup_2024/sp_cup_denoising.png
-importance: 2
+importance: 30
 category: Ongoing
 related_publications: false
 
@@ -13,6 +13,7 @@ draft: true
 tags : ["ESP32", "Embedded Systems", "Node-RED"]
 github: https://github.com/SasikaA073/medibox-m/
 
+year: 2024
 ---
 
 Please visit [https://github.com/SasikaA073/smart-medibox-m](https://github.com/SasikaA073/smart-medibox-m) for more details. (Project is ongoing)

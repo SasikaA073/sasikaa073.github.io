@@ -7,6 +7,8 @@ importance: 1
 category: Data + Machine Learning
 related_publications: false
 tags: [Machine Learning, Visualization, Python]
+redirect_link: https://sasikaa073.github.io/web-tsne-viewer-m/
+year: 2024
 ---
 
 The methods used were inspired by:

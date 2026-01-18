@@ -1,10 +1,10 @@
 ---
 layout: swiss-project
 
-title: 🧠 Low-Resource Cross-Architecture Knowledge Transfer for Vision-Language Models
+title: "🧠 Embodied AI: Low-Resource Cross-Architecture Knowledge Transfer for Vision-Language Models"
 description: This is the work that I did during my internship at SMU & M3S
-# img: assets/img/sp_cup_2024/sp_cup_denoising.png
-importance: 1
+img: assets/img/projects/embodied_AI.jpg
+importance: 4
 category: "Research"
 related_publications: false
 
@@ -14,6 +14,7 @@ draft: false
 tags : ['PyTorch','Explainable AI','VLMs', "LLMs", "Jetson Orin Nano"]
 github: https://github.com/a073-vlm-onedge
 
+year: 2025
 ---
 
 The following document is a brief summary of some of the work I did during my internship. Note that it does not comprise the work to the fullest extent.  

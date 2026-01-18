@@ -1,19 +1,20 @@
-<!-- --- -->
+---
 layout: swiss-project
 
 title: "⏱️ Pomodoro Alarm"
 description: An alarm based on the Pomodoro Technique, dividing work into intervals signaled by melodies such as  Sweet Child of Mine and theme songs of Pirates of the Carribean , Game of Thrones.x
 # img: assets/img/sp_cup_2024/sp_cup_denoising.png
-importance: 2
+importance: 27
 category: "Hardware"
 related_publications: false
 
 
 date: 2022-08-05T14:08:51+05:30
+year: 2022
 draft: true
 tags : ['Arduino','C++']
 github: https://github.com/SasikaA073/arduino-pomodoro-alarm-m
-<!-- --- -->
+---
 
 # Arduino Alarm using Pomodro Technique
 

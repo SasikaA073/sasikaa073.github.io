@@ -1,18 +1,18 @@
 ---
 layout: swiss-project
 
-title: "📃 Student Performance Dataset"
+title: "📃 GCE AL 2020 Student Performance Dataset"
 date: 2022-10-05T14:08:51+05:30
 draft: false
-tags : ['Python','Data-engineering','AWS VM']
+tags : ['Data Engineering','AWS EC2']
 description : "Dataset of results of candidates who sat for GCE AL (University Entrance Examination) containing  more than 300,000 records "
-
-website: https://kaggle.com/datasets/sasikaamarasinghe/student-performance-gce-al-exam-2020-sri-lanka
+img: assets/img/projects/kaggle_2020_dataset.jpeg
 
 # img: assets/img/12.jpg
-importance: 5
+importance: 8
 category: "Data + Machine Learning"
 related_publications: true
+year: 2022
 ---
 
 

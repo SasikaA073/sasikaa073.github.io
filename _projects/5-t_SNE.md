@@ -4,7 +4,7 @@ layout: swiss-project
 title: "🔮 t-SNE visualizer for image data"  
 description: "Converts any image dataset into 2D t-SNE visualization"
 img: assets/img/t_sne/withluke_color_1_t_sne_2000x_color.png
-importance: 2
+importance: 10
 category: "Data + Machine Learning"
 related_publications: false
 
@@ -12,6 +12,7 @@ date: 2024-04-15T14:08:51+05:30
 draft: false
 tags : ["Image Processing", "Data Visualization"]
 github: https://github.com/SasikaA073/t-sne-visualiser/
+year: 2024
 ---
 
 t-SNE is a powerful technique for visualizing high-dimensional data in a low-dimensional space. It is particularly useful for exploring the structure of complex datasets and identifying patterns or clusters.

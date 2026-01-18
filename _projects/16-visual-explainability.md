@@ -2,16 +2,16 @@
 layout: swiss-project
 title: "👁️ Evaluation Tool for Vision Encoder Explainability Methods"
 description: "A tool to evaluate different explainability methods for Vision Transformer Architectures."
-img: assets/img/visual_explainability/vit_base_all_global_comparison.png
-importance: 1
+img: assets/img/projects/vision_encoder_explain/transformer-explain-eval-tool.png
+importance: 2
 category: "Computer Vision"
 date: 2024-01-01
 draft: false
 tags: ['PyTorch', 'DCT', 'LLMs', 'VLMs', 'Hugging Face']
 github: https://huggingface.co/spaces/SasikaA073/transformer-explainability
+redirect_link: https://huggingface.co/spaces/SasikaA073/transformer-explainability
+year: 2024
 ---
-
-**University Project (Internship @M3S, SMART & SMU)**
 
 We created this tool to evaluate different explainability methods for different Vision Transformer Architectures:
 
