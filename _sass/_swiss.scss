@@ -154,6 +154,8 @@ body.swiss-page {
 
     &:hover {
         color: var(--swiss-primary);
+        text-decoration: none;
+        border-bottom: none;
     }
 }
 
