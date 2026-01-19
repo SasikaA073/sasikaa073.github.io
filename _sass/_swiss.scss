@@ -67,8 +67,12 @@ body.swiss-page {
     padding: 0 !important;
     margin: 0 !important;
 
+
     display: flex;
     flex-direction: column;
+
+    // Body animation removed
+
 
     ::selection {
         background: var(--swiss-primary);
@@ -1986,3 +1990,24 @@ html[data-theme="dark"] .swiss-btn:hover .swiss-hf-icon {
 }
 
 @import "email_button";
+
+@keyframes swissSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.swiss-main,
+.swiss-footer {
+    animation: swissSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Swiss-style ease */
+    will-change: opacity, transform;
+    backface-visibility: hidden; // Fixes text flickering
+    transform: translateZ(0); // Force hardware acceleration
+}

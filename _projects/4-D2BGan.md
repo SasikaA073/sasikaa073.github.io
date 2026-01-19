@@ -12,7 +12,7 @@ date: 2022-10-05T14:08:51+05:30
 draft: false
 tags : ['Computational Photography',"PyTorch", "Image Processing", "CycleGAN"]
 github: https://github.com/SasikaA073/D2BGAN-m
-year: 2022
+year: 2023
 ---
 # D2BGAN Model Implementation from scratch
 

@@ -12,7 +12,7 @@ category: "Data + Machine Learning"
 giscus_comments: false
 github: https://github.com/SasikaA073/flower-classifier-m
 redirect_link: https://huggingface.co/spaces/SasikaA073/floral-lens?logs=container
-year: 2023
+year: 2022
 ---
 
 >This is my final project in the AI programming with Python Nanodegree program by Udacity. You can find the complete project repository here.

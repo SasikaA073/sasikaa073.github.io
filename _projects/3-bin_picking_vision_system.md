@@ -14,7 +14,7 @@ tags : ["PyTorch", "Image Processing", "Edge Computing"]
 github: https://github.com/mora-bprs/SAM-model
 website: https://mora-bprs.github.io/
 
-year: 2022
+year: 2024
 ---
 In this project, our assigned task was to `build a computer vision system to get the coordinates of a single box given an image using a segmentation method`. 
 

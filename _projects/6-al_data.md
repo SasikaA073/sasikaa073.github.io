@@ -12,7 +12,7 @@ img: assets/img/projects/kaggle_2020_dataset.jpeg
 importance: 8
 category: "Data + Machine Learning"
 related_publications: true
-year: 2022
+year: 2021
 ---
 
 

@@ -10,7 +10,7 @@ draft: false
 tags: ['Explainable AI', 'ViT', "🤗 Hugging Face"]
 github: https://huggingface.co/spaces/SasikaA073/transformer-explainability
 redirect_link: https://huggingface.co/spaces/SasikaA073/transformer-explainability
-year: 2024
+year: 2025
 ---
 
 We created this tool to evaluate different explainability methods for different Vision Transformer Architectures:

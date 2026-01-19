@@ -6,7 +6,7 @@
     {% include head.liquid %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="swiss-page">
     
@@ -102,7 +102,7 @@
                 <div class="swiss-hero-profile">
                     {% if page.profile.image %}
                     <div class="swiss-profile-image">
-                        <img src="{{ '/assets/img/' | append: page.profile.image | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }} Portrait">
+                        <img src="{{ '/assets/img/' | append: page.profile.image | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }} Portrait" loading="eager">
                     </div>
                     {% endif %}
                     <div class="swiss-profile-label">Engineer / Researcher / Developer</div>
@@ -118,24 +118,24 @@
                 <div class="swiss-affiliations-label">I have Worked / studied AT</div>
                 <div class="swiss-logos">
                     <a href="https://m3s.mit.edu/" target="_blank" rel="noopener">
-                        <img src="{{ '/assets/img/logos/m3s-light.svg' | relative_url }}" alt="M3S Lab" class="swiss-logo-light" style="height: 4rem;">
-                        <img src="{{ '/assets/img/logos/m3s-dark.svg' | relative_url }}" alt="M3S Lab" class="swiss-logo-dark" style="height: 4rem;">
+                        <img src="{{ '/assets/img/logos/m3s-light.svg' | relative_url }}" alt="M3S Lab" class="swiss-logo-light" style="height: 4rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/m3s-dark.svg' | relative_url }}" alt="M3S Lab" class="swiss-logo-dark" style="height: 4rem;" loading="eager">
                     </a>
                     <a href="https://computing.smu.edu.sg/" target="_blank" rel="noopener">
-                        <img src="{{ '/assets/img/logos/smu-light.png' | relative_url }}" alt="SMU" class="swiss-logo-light" style="height: 4rem;">
-                        <img src="{{ '/assets/img/logos/smu-dark.png' | relative_url }}" alt="SMU" class="swiss-logo-dark" style="height: 4rem;">
+                        <img src="{{ '/assets/img/logos/smu-light.png' | relative_url }}" alt="SMU" class="swiss-logo-light" style="height: 4rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/smu-dark.png' | relative_url }}" alt="SMU" class="swiss-logo-dark" style="height: 4rem;" loading="eager">
                     </a>
                     <a href="https://uom.lk/" target="_blank" rel="noopener">
-                        <img src="{{ '/assets/img/logos/uom-light.png' | relative_url }}" alt="University of Moratuwa" class="swiss-logo-light" style="height: 6rem;">
-                        <img src="{{ '/assets/img/logos/uom-dark.png' | relative_url }}" alt="University of Moratuwa" class="swiss-logo-dark" style="height: 6rem;">
+                        <img src="{{ '/assets/img/logos/uom-light.png' | relative_url }}" alt="University of Moratuwa" class="swiss-logo-light" style="height: 6rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/uom-dark.png' | relative_url }}" alt="University of Moratuwa" class="swiss-logo-dark" style="height: 6rem;" loading="eager">
                     </a>
                     <a href="https://ent.uom.lk/" target="_blank" rel="noopener">
-                        <img src="{{ '/assets/img/logos/entc-light.svg' | relative_url }}" alt="ENTC" class="swiss-logo-light" style="height: 2.5rem;">
-                        <img src="{{ '/assets/img/logos/entc-dark.svg' | relative_url }}" alt="ENTC" class="swiss-logo-dark" style="height: 2.5rem;">
+                        <img src="{{ '/assets/img/logos/entc-light.svg' | relative_url }}" alt="ENTC" class="swiss-logo-light" style="height: 2.5rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/entc-dark.svg' | relative_url }}" alt="ENTC" class="swiss-logo-dark" style="height: 2.5rem;" loading="eager">
                     </a>
                     <a href="https://edu.ieee.org/lk-uomsps/" target="_blank" rel="noopener">
-                        <img src="{{ '/assets/img/logos/sps-light.png' | relative_url }}" alt="IEEE SPS" class="swiss-logo-light" style="height: 4rem;">
-                        <img src="{{ '/assets/img/logos/sps-dark.png' | relative_url }}" alt="IEEE SPS" class="swiss-logo-dark" style="height: 4rem;">
+                        <img src="{{ '/assets/img/logos/sps-light.png' | relative_url }}" alt="IEEE SPS" class="swiss-logo-light" style="height: 4rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/sps-dark.png' | relative_url }}" alt="IEEE SPS" class="swiss-logo-dark" style="height: 4rem;" loading="eager">
                     </a>
                 </div>
             </div>
@@ -227,7 +227,7 @@
                     {% endif %}
                         <div class="swiss-project-image">
                             {% if project.img %}
-                            <img src="{{ project.img | relative_url }}" alt="{{ project.title }}">
+                            <img src="{{ project.img | relative_url }}" alt="{{ project.title }}" loading="lazy">
                             {% else %}
                             <i class="fas fa-brain"></i>
                             {% endif %}

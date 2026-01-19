@@ -8,7 +8,7 @@ category: Data + Machine Learning
 related_publications: false
 tags: [Machine Learning, Visualization, Three.js]
 redirect_link: https://sasikaa073.github.io/web-tsne-viewer-m/
-year: 2024
+year: 2024-2025
 ---
 
 The methods used were inspired by:

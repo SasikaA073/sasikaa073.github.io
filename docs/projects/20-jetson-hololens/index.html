@@ -32,7 +32,7 @@
   
 </title>
 <meta name="author" content="Sasika Amarasinghe">
-<meta name="description" content="A distributed system integrating NVIDIA Jetson for edge computing with Microsoft Hololens for AR visualization.">
+<meta name="description" content="Engineered a distributed system connecting an NVIDIA Jetson (Edge), Microsoft HoloLens 2, and a remote server for hybrid inference. Developed a pipeline where visual and audio inputs from the HoloLens are processed by lightweight VLM (Moondream, Florence-2) on the Jetson or offloaded to large VLM(Llama 3.2 Vision) on the remote server.">
 
   <meta name="keywords" content="sasika-amarasinghe, deep-learning, computational-photography, explainableAI, interpretableAI">
 
@@ -191,7 +191,7 @@
                 
 
                 
-                <p class="swiss-article-description">A distributed system integrating NVIDIA Jetson for edge computing with Microsoft Hololens for AR visualization.</p>
+                <p class="swiss-article-description">Engineered a distributed system connecting an NVIDIA Jetson (Edge), Microsoft HoloLens 2, and a remote server for hybrid inference. Developed a pipeline where visual and audio inputs from the HoloLens are processed by lightweight VLM (Moondream, Florence-2) on the Jetson or offloaded to large VLM(Llama 3.2 Vision) on the remote server.</p>
                 
             </header>
 
@@ -199,35 +199,11 @@
 
             <!-- Project Content -->
             <div class="swiss-article-content">
-                <p><strong>Distributed Systems &amp; AR Integration Project</strong></p>
-
-<p>This project establishes a robust communication pipeline between an <strong>NVIDIA Jetson</strong> (acting as an edge inference server) and a <strong>Microsoft Hololens</strong> (acting as an AR client).</p>
-
-<h3 id="key-features">Key Features</h3>
-<ul>
-  <li>
-<strong>Client-Server Architecture</strong>: Implemented a custom TCP/IP socket-based communication protocol.
-    <ul>
-      <li>
-<code class="language-plaintext highlighter-rouge">workstation_server</code>: Handles heavy computation and deep learning inference on the powerful Jetson/Workstation GPU.</li>
-      <li>
-<code class="language-plaintext highlighter-rouge">jetson_client</code>: Manages data transmission and acts as an intermediary.</li>
-    </ul>
-  </li>
-  <li>
-<strong>Real-time Inference</strong>: Offloads complex vision tasks (like object detection/segmentation) from the Hololens to the Jetson to achieve real-time performance.</li>
-  <li>
-<strong>AR Visualization</strong>: Sends processed results back to the Hololens for overlaying information in the user’s view.</li>
-</ul>
-
-<h3 id="directory-structure">Directory Structure</h3>
-<ul>
-  <li>
-<code class="language-plaintext highlighter-rouge">jetson_client/</code>: Code running on the Jetson side for networking.</li>
-  <li>
-<code class="language-plaintext highlighter-rouge">workstation_server/</code>: Code for the central inference server.</li>
-  <li>
-<code class="language-plaintext highlighter-rouge">inference_code/</code>: Modules for the vision models used.</li>
+                <ul>
+  <li>Engineered a distributed system connecting an NVIDIA Jetson (Edge), Microsoft HoloLens 2, and a remote server for
+hybrid inference.</li>
+  <li>Developed a pipeline where visual and audio inputs from the HoloLens are processed by lightweight VLM (Moondream,
+Florence-2) on the Jetson or offloaded to large VLM(Llama 3.2 Vision) on the remote server.</li>
 </ul>
 
             </div>
