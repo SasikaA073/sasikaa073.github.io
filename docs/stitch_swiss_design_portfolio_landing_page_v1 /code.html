@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sasika Amarasinghe - Swiss Design Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#CE3B3B","background-light": "#F5F5F5","background-dark": "#121212",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1E1E1E",
+                        "text-light": "#1A1A1A",
+                        "text-dark": "#E0E0E0",
+                        "muted-light": "#666666",
+                        "muted-dark": "#A0A0A0",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],},
+                    spacing: {
+                        '128': '32rem',
+                    }
+                },
+            },
+        };
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(156, 163, 175, 0.5);
+            border-radius: 4px;
+        }.swiss-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-sans antialiased transition-colors duration-300 selection:bg-primary selection:text-white">
+<header class="fixed top-0 left-0 w-full z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-sm border-b border-black/10 dark:border-white/10">
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+<a class="font-display font-bold text-lg tracking-tight hover:text-primary transition-colors" href="#">SA.</a>
+<nav class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-wider">
+<a class="hover:text-primary transition-colors" href="#about">About</a>
+<a class="hover:text-primary transition-colors" href="#experience">Experience</a>
+<a class="hover:text-primary transition-colors" href="#blog">Blog</a>
+<a class="hover:text-primary transition-colors" href="#projects">Work</a>
+</nav>
+<button aria-label="Toggle Dark Mode" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<i class="fas fa-moon dark:hidden"></i>
+<i class="fas fa-sun hidden dark:block"></i>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-20 px-6 max-w-7xl mx-auto">
+<section class="mb-32 mt-10 md:mt-20" id="about">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+<div class="lg:col-span-8">
+<h1 class="font-display font-bold text-6xl md:text-8xl lg:text-9xl leading-[0.9] tracking-tighter mb-8 text-black dark:text-white">
+                        SASIKA <br/>
+<span class="text-primary">AMARASINGHE</span>
+</h1>
+<div class="space-y-6 text-lg md:text-xl font-light max-w-3xl leading-relaxed text-muted-light dark:text-muted-dark">
+<p>
+                            Final-year Electronic &amp; Telecommunication Engineering undergraduate at <a class="underline decoration-1 decoration-primary underline-offset-4 hover:text-primary hover:decoration-2 transition-all" href="#">University of Moratuwa</a>.
+                        </p>
+<p>
+                            Focusing on <strong class="font-semibold text-text-light dark:text-text-dark">Spatio-Temporal 3D Visual Grounding</strong> on Dynamic Point Clouds. Passionate about <em class="italic font-serif">3D Computer Vision</em>, <em class="italic font-serif">Multimodal Learning</em>, and <em class="italic font-serif">Computational Photography</em>.
+                        </p>
+</div>
+<div class="mt-12 flex flex-wrap gap-4">
+<a class="group flex items-center gap-3 px-6 py-3 border border-black dark:border-white rounded-none hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all uppercase text-sm font-bold tracking-widest" href="#">
+<i class="fab fa-github text-lg"></i>
+<span>GitHub</span>
+</a>
+<a class="group flex items-center gap-3 px-6 py-3 border border-black dark:border-white rounded-none hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all uppercase text-sm font-bold tracking-widest" href="#">
+<i class="fab fa-linkedin text-lg"></i>
+<span>LinkedIn</span>
+</a>
+<a class="group flex items-center gap-3 px-6 py-3 border border-black dark:border-white rounded-none hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all uppercase text-sm font-bold tracking-widest" href="#">
+<i class="fab fa-twitter text-lg"></i>
+<span>Twitter</span>
+</a>
+<a class="group flex items-center gap-3 px-6 py-3 bg-primary text-white border border-primary hover:bg-red-700 transition-all uppercase text-sm font-bold tracking-widest" href="#">
+<i class="fas fa-envelope text-lg"></i>
+<span>Email Me</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-4 flex flex-col items-start lg:items-end mt-8 lg:mt-0">
+<div class="relative w-full max-w-sm aspect-square overflow-hidden bg-gray-200 dark:bg-gray-800 grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Sasika Amarasinghe Portrait" class="object-cover w-full h-full mix-blend-multiply dark:mix-blend-normal opacity-90 hover:opacity-100 hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcYZv_a-bw7UEZ6ffhUv33UFQuo3h_IQDB3NzBs-5JGh3Jvm4Nx5YEdldkOjPgZIi_7d60y39BRhKxm-qdWtsz3oZb8OTDFQqny2xEZOn54EKBQlQ6-HQFod3S5thNMdIw71QpVtYqOmXJ0_4teNe5358gd2fPPimjZ6dHWttTJnYvKJkN8OgJbi4v_AqmcH2HTMp2ySsU5qbUhFU3ps_D4vNGFx-T-hdfBMoYGysgozLwXHjgCi-30162Sq9pF-N6MLdAbCx08hw"/>
+</div>
+<div class="mt-4 text-xs uppercase tracking-widest text-muted-light dark:text-muted-dark w-full text-left lg:text-right font-mono">
+                        Researcher / Engineer / Developer
+                    </div>
+</div>
+</div>
+</section>
+<hr class="border-black dark:border-white opacity-20 my-16"/>
+<section class="mb-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-3">
+<h3 class="font-sans text-xs font-medium uppercase tracking-widest text-muted-light dark:text-muted-dark">I have studied / worked at</h3>
+</div>
+<div class="lg:col-span-9">
+<div class="flex flex-wrap justify-between items-center gap-8 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+<img alt="SMU Logo" class="h-10 dark:invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSCgswcX7Zudtn1MdXQHDnf1GhoSzrA3Sy_RjHtmNwQT7bWM2OzTGL7cF7q9ZpJpRMypd-Je5sg_PAD6C7GAG5_egiv3JGX_7hQVSuV68GWsALEWKhulf_91XBN7pKJpVdMt_HbQu2L35Tk3h--8TMuuIg_3CEMHyUWBUoBsMdi0B2BcsAJBGov0dFATQxva5rRXWfOciNbuRQ-8PxwMBCnrK74sxSYf4pkjd-KqvfmIAmnWL7dMsOaOW31u4g8A4PDfTk709Pi-E"/>
+<img alt="UOM Logo" class="h-16" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY8ngeWUkNdO4gOdWjHMUAgj9YcxbqlGRDpxQiLG2vZEBggZn5-xqzpo-o7tx212zRSa1Q1fOJq-GBgrPrpLv_2Xx5HBLlDKnRX_ENpttzV7bEocJ7Z8hErwX9jHXe0UcKsv4KUYkkCK9tILc6FO3ez5TLH_8xtLfeu_fGHXzZ4f8DdnKpxciOHCRxHcai27dgSOyJuHx5C1MDsVn76ZWxEZ7RbVroMrSFkGBm_plD8rTMw8TGchMA8GTb0cQCLUtiqyEzgZ02T5U"/>
+<div class="h-10 flex items-center font-display font-bold text-xl border-2 border-current px-2">M3S LAB</div>
+<div class="h-10 flex items-center font-display font-bold text-xl border-2 border-current px-2">ENTC</div>
+<img alt="IEEE Logo" class="h-8 dark:invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzdClMtxby-1Bm6VmKIgfmqtbG3Mhfs1a0KM_BcB3dmZGf3Btigd6c8BlFJN0340nP62wAb-v5AMCkhIbKfRNa3DK2if9uuZ5Pfqk64NkchO8NpjB3CXk5ppJu9hyI2IJs3mvkAwHsbnNnZpDYXkn1d4iIx6o98oAooOL-BluYWoA_OOy82FnnbxeVE9aUtfygrX2_dHGynBB56UU2_zeuLXXTIQPb8pSlIOSf8PHTDd0XolyQeqm2Ir4Psiwbjq8ZTRxqDww63FI"/>
+</div>
+</div>
+</div>
+</section>
+<hr class="border-black dark:border-white opacity-20 my-16"/>
+<section class="mb-32" id="experience">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="lg:col-span-3">
+<h2 class="font-display font-bold text-4xl uppercase tracking-tighter sticky top-24">Experience</h2>
+</div>
+<div class="lg:col-span-9">
+<div class="relative border-l border-black/20 dark:border-white/20 ml-3 lg:ml-4 space-y-12">
+<div class="mb-10 ml-8 relative group">
+<span class="absolute -left-10 lg:-left-11 top-1.5 h-4 w-4 rounded-full border-2 border-white dark:border-background-dark bg-primary ring-4 ring-background-light dark:ring-background-dark"></span>
+<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
+<h3 class="text-xl md:text-2xl font-bold font-display text-text-light dark:text-text-dark">Research Intern (Remote)</h3>
+<span class="text-sm font-mono text-primary font-medium mt-1 sm:mt-0">Jul 2025 - Present</span>
+</div>
+<h4 class="text-lg font-medium text-muted-light dark:text-muted-dark mb-4">A*STAR Institute of High Performance Computing (IHPC), 🇸🇬 Singapore</h4>
+<ul class="list-disc list-outside ml-4 space-y-2 text-muted-light dark:text-muted-dark text-base leading-relaxed marker:text-primary">
+<li>Conducting research on <span class="text-primary font-medium">Vision-Language Models</span> for low-resource environments.</li>
+<li>Developing cross-architecture knowledge transfer pipelines using PyTorch.</li>
+<li>Collaborating with international research teams on cutting-edge AI solutions.</li>
+</ul>
+</div>
+<div class="mb-10 ml-8 relative group">
+<span class="absolute -left-10 lg:-left-11 top-1.5 h-4 w-4 rounded-full border-2 border-white dark:border-background-dark bg-black dark:bg-white ring-4 ring-background-light dark:ring-background-dark group-hover:bg-primary transition-colors"></span>
+<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
+<h3 class="text-xl md:text-2xl font-bold font-display text-text-light dark:text-text-dark">Research Intern</h3>
+<span class="text-sm font-mono text-muted-light dark:text-muted-dark font-medium mt-1 sm:mt-0">Dec 2024 - Jun 2025</span>
+</div>
+<h4 class="text-lg font-medium text-muted-light dark:text-muted-dark mb-4">Singapore Management University &amp; M3S, SMART Lab, 🇸🇬 Singapore</h4>
+<ul class="list-disc list-outside ml-4 space-y-2 text-muted-light dark:text-muted-dark text-base leading-relaxed marker:text-black dark:marker:text-white">
+<li>Developed 3D visual grounding frameworks for dynamic environments.</li>
+<li>Implemented real-time inference models on edge devices like <span class="text-primary font-medium">Jetson Orin Nano</span>.</li>
+<li>Authored technical reports and contributed to lab publications on multimodal learning.</li>
+</ul>
+</div>
+<div class="mb-10 ml-8 relative group">
+<span class="absolute -left-10 lg:-left-11 top-1.5 h-4 w-4 rounded-full border-2 border-white dark:border-background-dark bg-black dark:bg-white ring-4 ring-background-light dark:ring-background-dark group-hover:bg-primary transition-colors"></span>
+<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
+<h3 class="text-xl md:text-2xl font-bold font-display text-text-light dark:text-text-dark">Team Lead - QSentinel</h3>
+<span class="text-sm font-mono text-muted-light dark:text-muted-dark font-medium mt-1 sm:mt-0">Nov 2024</span>
+</div>
+<h4 class="text-lg font-medium text-muted-light dark:text-muted-dark mb-4">IEEE ComSoc Student Competition 2024</h4>
+<ul class="list-disc list-outside ml-4 space-y-2 text-muted-light dark:text-muted-dark text-base leading-relaxed marker:text-black dark:marker:text-white">
+<li>Received <span class="text-primary font-medium">Honorary Mention</span> for innovative communications solution.</li>
+<li>Led a team of 4 engineers in designing a robust signal processing prototype.</li>
+<li>Presented technical findings to a panel of industry experts and academics.</li>
+</ul>
+</div>
+<div class="mb-10 ml-8 relative group">
+<span class="absolute -left-10 lg:-left-11 top-1.5 h-4 w-4 rounded-full border-2 border-white dark:border-background-dark bg-black dark:bg-white ring-4 ring-background-light dark:ring-background-dark group-hover:bg-primary transition-colors"></span>
+<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
+<h3 class="text-xl md:text-2xl font-bold font-display text-text-light dark:text-text-dark">Team Lead - EcoNova</h3>
+<span class="text-sm font-mono text-muted-light dark:text-muted-dark font-medium mt-1 sm:mt-0">Sep 2024</span>
+</div>
+<h4 class="text-lg font-medium text-muted-light dark:text-muted-dark mb-4">Spark Challenge 2024, UoM</h4>
+<ul class="list-disc list-outside ml-4 space-y-2 text-muted-light dark:text-muted-dark text-base leading-relaxed marker:text-black dark:marker:text-white">
+<li><span class="text-primary font-medium">First Place Winner</span> in the Electronic and Telecommunication Engineering Department challenge.</li>
+<li>Designed sustainable IoT monitoring systems for agricultural use cases.</li>
+<li>Optimized power consumption for long-term remote deployment.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<hr class="border-black dark:border-white opacity-20 my-16"/>
+<section class="mb-32" id="blog">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="lg:col-span-3">
+<h2 class="font-display font-bold text-4xl uppercase tracking-tighter sticky top-24">Writing</h2>
+</div>
+<div class="lg:col-span-9">
+<ul class="space-y-8">
+<li>
+<a class="group block" href="#">
+<h3 class="text-xl md:text-2xl font-medium mb-1 group-hover:text-primary transition-colors">
+                                    Capture Activations and Attention Maps using PyTorch Hooks
+                                    <i class="fas fa-arrow-up-right-from-square text-sm ml-2 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+</h3>
+<p class="text-muted-light dark:text-muted-dark text-sm">Technical Guide • 5 min read</p>
+</a>
+</li>
+<li>
+<a class="group block" href="#">
+<h3 class="text-xl md:text-2xl font-medium mb-1 group-hover:text-primary transition-colors">
+                                    A guide for the unknown: #ScholarX
+                                    <i class="fas fa-arrow-up-right-from-square text-sm ml-2 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+</h3>
+<p class="text-muted-light dark:text-muted-dark text-sm">Career &amp; Mentorship • 8 min read</p>
+</a>
+</li>
+<li>
+<a class="group block" href="#">
+<h3 class="text-xl md:text-2xl font-medium mb-1 group-hover:text-primary transition-colors">
+                                    Enhancing Low Light Images: A Deep Dive into Autoencoders
+                                    <i class="fas fa-arrow-up-right-from-square text-sm ml-2 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+</h3>
+<p class="text-muted-light dark:text-muted-dark text-sm">Computer Vision • 12 min read</p>
+</a>
+</li>
+<li>
+<a class="group block" href="#">
+<h3 class="text-xl md:text-2xl font-medium mb-1 group-hover:text-primary transition-colors">
+                                    Hybrid Images through Frequency Wizardry
+                                    <i class="fas fa-arrow-up-right-from-square text-sm ml-2 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+</h3>
+<p class="text-muted-light dark:text-muted-dark text-sm">Image Processing • 6 min read</p>
+</a>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<hr class="border-black dark:border-white opacity-20 my-16"/>
+<section class="mb-32" id="projects">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+<div class="lg:col-span-12">
+<h2 class="font-display font-bold text-4xl md:text-6xl uppercase tracking-tighter">Selected<br/>Tools &amp; Work</h2>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<article class="group flex flex-col bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 h-full hover:border-black/30 dark:hover:border-white/30 transition-all duration-300">
+<div class="relative aspect-[4/3] bg-gray-100 dark:bg-gray-800 overflow-hidden border-b border-black/5 dark:border-white/5">
+<div class="w-full h-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center group-hover:scale-105 transition-transform duration-700">
+<i class="fas fa-brain text-6xl text-gray-300 dark:text-gray-600"></i>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2 leading-tight group-hover:text-primary transition-colors">
+                            🧠 Low-Resource Cross-Architecture Knowledge Transfer
+                        </h3>
+<p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed mb-4 flex-grow line-clamp-4">
+                            Vision-Language Models work done during internship at SMU &amp; M3S. Focus on transferring knowledge between architectures without paired supervision.
+                        </p>
+<div class="flex flex-wrap gap-1.5 mt-auto">
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">PyTorch</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Explainable AI</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">VLMs</span>
+</div>
+</div>
+</article>
+<article class="group flex flex-col bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 h-full hover:border-black/30 dark:hover:border-white/30 transition-all duration-300">
+<div class="relative aspect-[4/3] bg-white dark:bg-gray-900 overflow-hidden border-b border-black/5 dark:border-white/5 flex items-center justify-center">
+<i class="fas fa-robot text-6xl text-gray-200 dark:text-gray-700 group-hover:text-primary/50 transition-colors duration-300 group-hover:scale-110 transition-transform"></i>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2 leading-tight group-hover:text-primary transition-colors">
+                            🦾 Bin Picking Robot Arm System
+                        </h3>
+<p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed mb-4 flex-grow line-clamp-4">
+                            Computer Vision System for Bin Picking Task using image Segmentation models such as SAM, DeepLab, Unet, and Segnet on an industrial robot arm.
+                        </p>
+<div class="flex flex-wrap gap-1.5 mt-auto">
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">PyTorch</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Edge Comp.</span>
+</div>
+</div>
+</article>
+<article class="group flex flex-col bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 h-full hover:border-black/30 dark:hover:border-white/30 transition-all duration-300">
+<div class="relative aspect-[4/3] bg-black overflow-hidden border-b border-black/5 dark:border-white/5">
+<img alt="D2BGAN" class="object-cover w-full h-full opacity-80 hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjorxA4RBn4jbT00_ezcnemX7YSjjCw4YXTRc0ImwO9b8q7bD9aVqfqqtP02tKC2PDHcqSMKi0A5xqcTPXNxiSWzo0c9TRComH68z_boq08P5RJIFKir1Pep6xCPV8PCFnbliOmsZ0xr-SsjdHhmEuaL4w-ZroVoT8Gp65IV9JFjeu9F8O5Sgcpu-kNM-7xg3e5o2cMsB_OngrlBhik6luRtczu9dGa0R630Vd1MmVxEkxKMww2WlS-mnRxDB22uS-HIUy1MiHIZg"/>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2 leading-tight group-hover:text-primary transition-colors">
+                            🔆 D2BGAN
+                        </h3>
+<p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed mb-4 flex-grow line-clamp-4">
+                            PyTorch Implementation of paper titled D2BGAN: A Dark to Bright Image Conversion Model for Quality Enhancement without Paired Supervision.
+                        </p>
+<div class="flex flex-wrap gap-1.5 mt-auto">
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">PyTorch</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">CycleGAN</span>
+</div>
+</div>
+</article>
+<article class="group flex flex-col bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 h-full hover:border-black/30 dark:hover:border-white/30 transition-all duration-300">
+<div class="relative aspect-[4/3] bg-black overflow-hidden border-b border-black/5 dark:border-white/5">
+<img alt="t-SNE" class="object-cover w-full h-full opacity-80 hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANdsiI55pxRTvFQqZ6ywoMVeOZ0zU9rxMjaQ9RozLjqBCVmpEYTjXYmvQg1yH1T33-2K228bdF-lwselMHXK6gF4DTsPi-8gGSKCXoADTb1pK-zC85n63-KaqlqhQkzQarAdnKtFY828DGOxHofxsdgEr3Yq2afyxGLKc9jT-49RF7ieE3d9lEzTJNdnk5w-EOoZN-jV60lD3wJSi-ajegPzpGaLyN65MP_JRQTQl3G4Xx9FNaL5da2AmSa7b9-hK-4BCOLi-LvmI"/>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2 leading-tight group-hover:text-primary transition-colors">
+                            🌌 t-SNE visualizer
+                        </h3>
+<p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed mb-4 flex-grow line-clamp-4">
+                            Converts any image dataset into 2D t-SNE visualization for interactive 3D mapping of photography based on visual features.
+                        </p>
+<div class="flex flex-wrap gap-1.5 mt-auto">
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Image Proc.</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Viz</span>
+</div>
+</div>
+</article>
+<article class="group flex flex-col bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 h-full hover:border-black/30 dark:hover:border-white/30 transition-all duration-300">
+<div class="relative aspect-[4/3] bg-gray-50 dark:bg-gray-900 overflow-hidden border-b border-black/5 dark:border-white/5 flex items-center justify-center">
+<i class="fas fa-microphone-lines text-5xl text-gray-300 dark:text-gray-600 group-hover:text-primary/50 transition-colors duration-300 group-hover:scale-110 transition-transform"></i>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2 leading-tight group-hover:text-primary transition-colors">
+                            🔊 MFCC Speaker Recognition
+                        </h3>
+<p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed mb-4 flex-grow line-clamp-4">
+                            Audio Signal Processing Challenge 2024 on Robovox Dataset for far-field speaker recognition by a mobile robot.
+                        </p>
+<div class="flex flex-wrap gap-1.5 mt-auto">
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">PyTorch</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Audio</span>
+</div>
+</div>
+</article>
+<article class="group flex flex-col bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 h-full hover:border-black/30 dark:hover:border-white/30 transition-all duration-300">
+<div class="relative aspect-[4/3] bg-white border-b border-black/5 dark:border-white/5 overflow-hidden">
+<img alt="Evaluation grid" class="w-full h-full object-cover object-top opacity-90 group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTRRBIjkcHwS1P0qtQ7k9JWKUbcQ2HVfXZw7YFzWbAQ6OD99rZf70l5gPUeDYZZONGmY4CUqKdNXQ-hz--HNTNEI_JWGKSCdvxAs_Giik7MikbPh18Ye0HzdgxeK2R28vG4kIWSI-RLOJFOJjsj9DorXNd3sBsbn6Wd4FC2h41DBWL-eoFO3_DlDWW4p1ja5X5xFlntrvqgwRJlO0pgNJCSk5EBv9cyV4hAljv1zp54Nd_WFYcdMfKXclVsRGB8jKHqyn53gE5uZk"/>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2 leading-tight group-hover:text-primary transition-colors">
+                            👁️ Vision Encoder Eval Tool
+                        </h3>
+<p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed mb-4 flex-grow line-clamp-4">
+                            A tool to evaluate different explainability methods for Vision Transformer Architectures.
+                        </p>
+<div class="flex flex-wrap gap-1.5 mt-auto">
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">LLMs</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Hugging Face</span>
+</div>
+</div>
+</article>
+<article class="group flex flex-col bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 h-full hover:border-black/30 dark:hover:border-white/30 transition-all duration-300">
+<div class="relative aspect-[4/3] bg-black border-b border-black/5 dark:border-white/5 overflow-hidden">
+<img alt="Camera lens" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmYYE38QVcAYlfV7X8Z8q9mVjW2I6US9AO_yQHNUMSxpUL1l1gcEjYB-PpcPLG8WHlH5-umLSA1W43bo7c_odcgtF4QQYByLdDKwlJKCTl1GOWOc191BkP31cSwwOCynojuC6_OKQbv7fHHxGNkOyb7LIDZmgfXuBZSMhsNWs1Cvl8WyRYoHm7IMwSTrNavcyF9GYxbgcgHCDtSr5yqKIKXgZPauJC-YLWIjVJxwOFWP3D740GTVS1LJ5CSgF9r3stzP1QX0Oa7gA"/>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2 leading-tight group-hover:text-primary transition-colors">
+                            🎥 Real-Time 4K Video Exposure
+                        </h3>
+<p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed mb-4 flex-grow line-clamp-4">
+                            Extended WACV 2024 implementation for real-time 4K video exposure correction pipeline.
+                        </p>
+<div class="flex flex-wrap gap-1.5 mt-auto">
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Python</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">OpenCV</span>
+</div>
+</div>
+</article>
+<article class="group flex flex-col bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 h-full hover:border-black/30 dark:hover:border-white/30 transition-all duration-300">
+<div class="relative aspect-[4/3] bg-gray-100 dark:bg-gray-800 border-b border-black/5 dark:border-white/5 overflow-hidden">
+<img alt="AR Interface" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPVr5XE4oeXT6EEqvtxsX2Ot9MQTvsoNTWBosKDr7lMk62zUpRavzyhd68pQCNVG32XyuLC1zUPEdxO2hQdqpVt7S0ktJWJZYYldk-3l8mWaMbhWSL7fdksg8082em4zQ0SjkojihgmJOCb4jmHca0ogbhedntG8xc0-Yg4nQyC-mZAZVvb_Bwev5jbLYCb8Nw66tThyLTtXdg4KmK_tOQvQ17pqqekV0o7GTpv2hX8_tq1KyelzCQn94CTKpt266uqLKEz1HDiLg"/>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2 leading-tight group-hover:text-primary transition-colors">
+                            🌐 Jetson-Hololens Integration
+                        </h3>
+<p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed mb-4 flex-grow line-clamp-4">
+                            A distributed system integrating NVIDIA Jetson for edge computing with Microsoft Hololens for AR visualization.
+                        </p>
+<div class="flex flex-wrap gap-1.5 mt-auto">
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">AR/VR</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Networking</span>
+</div>
+</div>
+</article>
+<article class="group flex flex-col bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 h-full hover:border-black/30 dark:hover:border-white/30 transition-all duration-300">
+<div class="relative aspect-[4/3] bg-white dark:bg-white border-b border-black/5 dark:border-white/5 overflow-hidden p-4 flex items-center justify-center">
+<div class="w-full h-full bg-gray-50 border border-gray-100 flex items-center justify-center group-hover:scale-105 transition-transform duration-700">
+<i class="fas fa-chart-line text-4xl text-gray-300"></i>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2 leading-tight group-hover:text-primary transition-colors">
+                            🚶 Infra-Free 3D Human Tracking
+                        </h3>
+<p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed mb-4 flex-grow line-clamp-4">
+                            Implementation of Kalman Filter for tracking humans in 3D point cloud data without pre-installed infrastructure.
+                        </p>
+<div class="flex flex-wrap gap-1.5 mt-auto">
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Kalman</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Point Clouds</span>
+</div>
+</div>
+</article>
+<article class="group flex flex-col bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 h-full hover:border-black/30 dark:hover:border-white/30 transition-all duration-300">
+<div class="relative aspect-[4/3] bg-gray-100 dark:bg-gray-800 border-b border-black/5 dark:border-white/5 overflow-hidden flex items-center justify-center">
+<span class="font-display font-bold text-4xl text-gray-400 group-hover:text-primary transition-colors">iCliQ</span>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2 leading-tight group-hover:text-primary transition-colors">
+                            💡 iCliQ Wearable
+                        </h3>
+<p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed mb-4 flex-grow line-clamp-4">
+                            A wearable clicker for public speakers and other professionals. Custom PCB and enclosure design.
+                        </p>
+<div class="flex flex-wrap gap-1.5 mt-auto">
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">PCB</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">ESP32</span>
+</div>
+</div>
+</article>
+<article class="group flex flex-col bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 h-full hover:border-black/30 dark:hover:border-white/30 transition-all duration-300">
+<div class="relative aspect-[4/3] bg-gray-50 dark:bg-gray-900 border-b border-black/5 dark:border-white/5 flex items-center justify-center">
+<i class="fas fa-share-nodes text-5xl text-gray-300 dark:text-gray-600 group-hover:text-primary/50 transition-colors duration-300 group-hover:scale-110 transition-transform"></i>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2 leading-tight group-hover:text-primary transition-colors">
+                            🤖 Social Media Bots
+                        </h3>
+<p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed mb-4 flex-grow line-clamp-4">
+                            Automated bots for Instagram and Twitter using Selenium and Python for engagement automation.
+                        </p>
+<div class="flex flex-wrap gap-1.5 mt-auto">
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Python</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Selenium</span>
+</div>
+</div>
+</article>
+<article class="group flex flex-col bg-white dark:bg-surface-dark border border-black/10 dark:border-white/10 h-full hover:border-black/30 dark:hover:border-white/30 transition-all duration-300">
+<div class="relative aspect-[4/3] bg-gray-50 dark:bg-gray-900 border-b border-black/5 dark:border-white/5 flex items-center justify-center">
+<i class="fas fa-bolt text-5xl text-gray-300 dark:text-gray-600 group-hover:text-primary/50 transition-colors duration-300 group-hover:scale-110 transition-transform"></i>
+</div>
+<div class="p-5 flex flex-col flex-grow">
+<h3 class="font-display font-bold text-lg mb-2 leading-tight group-hover:text-primary transition-colors">
+                            🔌 Transformer Web App
+                        </h3>
+<p class="text-xs text-muted-light dark:text-muted-dark leading-relaxed mb-4 flex-grow line-clamp-4">
+                            A comprehensive web application for managing power transformer inspections with AI-powered analysis.
+                        </p>
+<div class="flex flex-wrap gap-1.5 mt-auto">
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">Springboot</span>
+<span class="px-2 py-1 rounded bg-black/5 dark:bg-white/10 text-black dark:text-white text-[10px] font-bold uppercase tracking-widest">React</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<hr class="border-black dark:border-white opacity-20 my-16"/>
+<section class="mb-32" id="skills">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+<div class="lg:col-span-12">
+<h2 class="font-display font-bold text-4xl md:text-6xl uppercase tracking-tighter">Skills &amp;<br/>Technologies</h2>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-black/20 dark:border-white/20 pt-10 pb-8">
+<div class="lg:col-span-3">
+<h3 class="font-display text-xl font-bold uppercase tracking-widest text-muted-light dark:text-muted-dark sticky top-24">Core Stack</h3>
+</div>
+<div class="lg:col-span-9">
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fab fa-python text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">Python</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fas fa-code text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">C++</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fas fa-fire text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">PyTorch</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fab fa-docker text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">Docker</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fas fa-robot text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">ROS</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fab fa-linux text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">Linux</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fab fa-git-alt text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">Git</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fas fa-cube text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">OpenCV</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fas fa-microchip text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">Arduino</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fas fa-database text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">SQL</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-black/20 dark:border-white/20 pt-10 pb-8">
+<div class="lg:col-span-3">
+<h3 class="font-display text-xl font-bold uppercase tracking-widest text-muted-light dark:text-muted-dark sticky top-24">Development</h3>
+</div>
+<div class="lg:col-span-9">
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8">
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fab fa-react text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">React</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fab fa-js text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">JavaScript</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fab fa-html5 text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">HTML5</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fab fa-css3-alt text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">CSS3</span>
+</div>
+<div class="group flex flex-col items-center gap-3 p-4 hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-300 border border-transparent hover:border-black/5 dark:hover:border-white/5">
+<i class="fab fa-java text-4xl text-black dark:text-white group-hover:text-primary transition-colors duration-300"></i>
+<span class="text-xs font-bold uppercase tracking-widest">Java</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-black text-white dark:bg-surface-dark py-12 px-6">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
+<div>
+<h4 class="font-display font-bold text-2xl mb-2">Let's build something useful.</h4>
+<p class="text-gray-400 max-w-md text-sm">Open for research collaborations and engineering opportunities.</p>
+</div>
+<div class="flex flex-col items-start md:items-end">
+<div class="flex gap-4 mb-4">
+<a class="hover:text-primary transition-colors" href="#"><i class="fab fa-github text-xl"></i></a>
+<a class="hover:text-primary transition-colors" href="#"><i class="fab fa-linkedin text-xl"></i></a>
+<a class="hover:text-primary transition-colors" href="#"><i class="fab fa-twitter text-xl"></i></a>
+</div>
+<div class="text-xs text-gray-500 font-mono">
+                    © 2025 Sasika Amarasinghe. Inspired by Swiss Style.
+                </div>
+</div>
+</div>
+</footer>
+</body></html>

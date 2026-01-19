@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+  <!-- Website verification -->
+  
+    <meta name="google-site-verification" content="1lC8Y8nSYaZ55hcRaaoismFKHlitt3F6c6dnANkKlBY">
+  
+  
+  <!--
+    Avoid warning on Google Chrome Error with Permissions-Policy header:
+    Origin trial controlled feature not enabled: 'interest-cohort'.
+    see https://stackoverflow.com/a/75119417
+  -->
+  <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      🤖 Bots | Sasika Amarasinghe
+    
+  
+</title>
+<meta name="author" content="Sasika Amarasinghe">
+<meta name="description" content="Automated bots for Instagram and Twitter using Selenium (Python)">
+
+  <meta name="keywords" content="sasika-amarasinghe, deep-learning, computational-photography, explainableAI, interpretableAI">
+
+
+
+
+
+
+
+
+
+
+<!-- Bootstrap & MDB -->
+<link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04">
+<!-- <link rel="stylesheet" href="/assets/css/mdb.min.css?62a43d1430ddb46fc4886f9d0e3b49b8"> -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+
+<!-- Bootstrap Table -->
+
+
+<!-- Fonts & Icons -->
+<link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5">
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+
+
+<!-- Styles -->
+
+  <link rel="shortcut icon" href="/assets/img/favicon.jpg?878661e19777baf80676c1331df4a4c3">
+
+<link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e">
+<link rel="canonical" href="https://sasikaa073.github.io/projects/10-insta_twitter_bot/">
+
+<!-- Dark Mode -->
+
+  <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+  <script src="/assets/js/theme.js?b4d278615fd7d8d7929c5ffa91676b9c"></script>
+ 
+
+<!-- GeoJSON support via Leaflet -->
+
+
+<!-- diff2html -->
+
+
+
+
+
+
+<!-- Font Awesome -->
+<script defer src="https://kit.fontawesome.com/6d2e407f2b.js" crossorigin="anonymous"></script>   
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    
+</head>
+<body class="swiss-page swiss-project-page">
+    
+    <!-- Swiss Header -->
+    <header class="swiss-header">
+        <div class="swiss-header-inner">
+            <a href="/" class="swiss-logo">SA.</a>
+            <nav class="swiss-nav">
+                <a href="/">About</a>
+                <a href="/#experience">Experience</a>
+                <a href="/blog/">Blog</a>
+                <a href="/#projects" class="active">Projects</a>
+                <a href="/#skills">Skills</a>
+                <a href="/photography/">Photos</a>
+            </nav>
+            <button class="swiss-theme-toggle" aria-label="Toggle Dark Mode" onclick="const html = document.documentElement; const currentTheme = html.getAttribute('data-theme'); html.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark'); localStorage.setItem('theme', currentTheme === 'dark' ? 'light' : 'dark');">
+                <i class="fas fa-moon swiss-icon-light"></i>
+                <i class="fas fa-sun swiss-icon-dark"></i>
+            </button>
+            <button class="swiss-mobile-toggle" aria-label="Toggle Menu" onclick="document.querySelector('.swiss-nav').classList.toggle('active'); document.querySelector('.swiss-mobile-overlay').classList.toggle('active');">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="swiss-mobile-overlay" onclick="document.querySelector('.swiss-nav').classList.remove('active'); document.querySelector('.swiss-mobile-overlay').classList.remove('active');"></div>
+        <script>
+            // Close mobile menu when a link is clicked
+            document.querySelectorAll('.swiss-nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.querySelector('.swiss-nav').classList.remove('active');
+                    document.querySelector('.swiss-mobile-overlay').classList.remove('active');
+                });
+            });
+        </script>
+        
+    </header>
+
+    <main class="swiss-main swiss-article-main">
+        
+        <!-- Back to Projects -->
+        <a href="/#projects" class="swiss-back-link">
+            <i class="fas fa-arrow-left"></i> Back to Projects
+        </a>
+
+        <!-- Project Header -->
+        <article class="swiss-article">
+            <header class="swiss-article-header">
+                <h1 class="swiss-article-title">🤖 Bots</h1>
+                
+                <div class="swiss-article-meta">
+                    
+                    <span class="swiss-article-date">
+                        <i class="fas fa-calendar"></i>
+                        May 2021
+                    </span>
+                    
+                    
+
+                </div>
+
+                <!-- Project Links -->
+                
+
+                
+                <div class="swiss-article-tags">
+                    
+                    <span class="swiss-tag">
+                        #Python
+                    </span>
+                    
+                    <span class="swiss-tag">
+                        #Selenium
+                    </span>
+                    
+                </div>
+                
+
+                
+                <p class="swiss-article-description">Automated bots for Instagram and Twitter using Selenium (Python)</p>
+                
+            </header>
+
+            <hr class="swiss-divider">
+
+            <!-- Project Content -->
+            <div class="swiss-article-content">
+                <h2 id="-instagram-bot">🔰 Instagram Bot</h2>
+
+<p><img src="https://www.bestproxyreviews.com/wp-content/uploads/2020/10/Best-Instagram-Bots.jpg" alt="instagram-bot"></p>
+
+<h3 id="-github-repo">🌐 <a href="https://github.com/SasikaA073/instagram-bot-m" rel="external nofollow noopener" target="_blank">Github repo</a>
+</h3>
+
+<p>This is an Instagram bot written in Python that automates several tasks on Instagram, including logging in, sending messages, and chatting with other users.</p>
+
+<h4 id="key-features">Key Features</h4>
+<ul>
+  <li>Automated login to Instagram using provided credentials</li>
+  <li>Ability to send messages to specified users over specific time intervals</li>
+  <li>Ability to chat with other users when given their Instagram URL</li>
+</ul>
+
+<p>The bot is designed to make it easier to manage multiple Instagram accounts and automate repetitive tasks. It leverages the power of Python programming to simplify these tasks and streamline the Instagram experience.</p>
+
+<h4 id="getting-started">Getting Started</h4>
+<p>To use this repository, you will need to have a basic understanding of Python programming and be familiar with using the terminal. Before you get started, make sure you have the necessary dependencies installed, including the latest version of Python.</p>
+
+<p>If you have any questions or run into any issues, please feel free to open an issue in the repository or reach out to the repository owner for support.</p>
+
+<blockquote>
+  <p><strong>NOTE:</strong> Currently, this repository is not under development.</p>
+</blockquote>
+
+<hr>
+
+<h2 id="-twitter-bot">🔰 Twitter Bot</h2>
+
+<p><img src="https://pbs.twimg.com/media/FSsXCROagAAmlng?format=jpg&amp;name=4096x4096" alt="Twitter bot post"></p>
+
+<h3 id="-github-repo-1">🌐 <a href="https://github.com/SasikaA073/twitter-post-bot-m" rel="external nofollow noopener" target="_blank">Github repo</a>
+</h3>
+
+<p>This Twitter bot is designed to fetch quotes from an API, retrieve images from a stock image site, process the image, and post it to Twitter. The bot is written in Python using the Selenium library and is capable of tweeting at specific intervals over a duration of time.</p>
+
+<p>Here is my Twitter automated profile that I maintained using this Twitter bot:</p>
+
+<blockquote>
+  <p>🌐 <a href="https://mobile.twitter.com/MHub073" rel="external nofollow noopener" target="_blank">My automated Twitter page</a></p>
+</blockquote>
+
+<h4 id="key-features-1">Key Features</h4>
+
+<ul>
+  <li>Fetches quotes from an API</li>
+  <li>Retrieves images from a stock image site</li>
+  <li>Processes the image to enhance its visual appeal</li>
+  <li>Posts the quote and image to Twitter at specific intervals</li>
+  <li>Written in Python using the Selenium library</li>
+</ul>
+
+<h4 id="getting-started-1">Getting Started</h4>
+
+<ol>
+  <li>Clone the repository to your local machine.</li>
+  <li>Install the required libraries specified in the <code class="language-plaintext highlighter-rouge">requirements.txt</code> file.</li>
+  <li>Provide your Twitter API credentials in the designated fields in the code.</li>
+  <li>Run the script and watch as the bot posts quotes and images to Twitter at the specified intervals.</li>
+</ol>
+
+<h4 id="support">Support</h4>
+
+<p>For support and questions, please open an issue in the repository or reach out to the repository owner.</p>
+
+<p>Enjoy tweeting quotes and images with this Twitter bot!</p>
+
+<blockquote>
+  <p><strong>NOTE:</strong> This repository is not currently under development.</p>
+</blockquote>
+
+
+            </div>
+
+            <!-- References -->
+            
+        </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="swiss-footer">
+        <div class="swiss-footer-inner">
+            <div class="swiss-footer-cta">
+                <h4>Let's build something useful.</h4>
+                <p>Open for research collaborations and engineering opportunities.</p>
+            </div>
+            <div class="swiss-footer-social">
+                <div class="swiss-footer-icons">
+                    
+                    <a href="https://github.com/SasikaA073" target="_blank" rel="external nofollow noopener"><i class="fab fa-github"></i></a>
+                    
+                    
+                    <a href="https://linkedin.com/in/sasika-amarasinghe" target="_blank" rel="external nofollow noopener"><i class="fab fa-linkedin"></i></a>
+                    
+                    
+                    <a href="https://twitter.com/SasikaA073" target="_blank" rel="external nofollow noopener"><i class="fab fa-twitter"></i></a>
+                    
+                    <a href="https://huggingface.co/SasikaA073" target="_blank" rel="external nofollow noopener"><i class="fas fa-robot"></i></a>
+                </div>
+                <div class="swiss-footer-copy">
+                    Designed &amp; Developed with <i class="fas fa-heart" style="color: var(--swiss-primary);"></i> by Sasika
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+    <!-- Bootsrap & MDB scripts -->
+<script src="/assets/js/bootstrap.bundle.min.js" defer></script>
+<!-- <script src="/assets/js/mdb.min.js"></script> -->
+<script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous" defer></script>
+
+    
+  <!-- Enable Tooltips -->
+  <script type="text/javascript">
+    $(function () {
+      $('[data-toggle="tooltip"]').tooltip();
+    });
+  </script>
+
+
+  <!-- Medium Zoom JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+  <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script>
+
+
+
+<!-- Bootstrap Table -->
+
+
+<!-- Load Common JS -->
+<script src="/assets/js/no_defer.js?2930004b8d7fcd0a8e00fdcfc8fc9f24"></script>
+<script defer src="/assets/js/common.js?da39b660470d1ba6e6b8bf5f37070b6e"></script>
+<script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script>
+
+    
+  <!-- MathJax -->
+  <script type="text/javascript">
+    window.MathJax = {
+      tex: {
+        tags: 'ams',
+      },
+    };
+  </script>
+  <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.js"></script>
+  <script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
+
+    
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GXX32S7ZX1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-GXX32S7ZX1');
+  </script>
+
+
+
+</body>
+</html>
