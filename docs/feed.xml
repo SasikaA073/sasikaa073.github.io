@@ -1,5 +1,304 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://sasikaa073.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://sasikaa073.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-01-19T23:37:50+05:30</updated><id>https://sasikaa073.github.io/feed.xml</id><title type="html">blank</title><subtitle>Sasika Amarasinghe&apos;s website | Engineer | Researcher | Developer | Multimodal Learning | 3D Computer Vision | Embodied AI | Explainable AI 
-</subtitle><entry><title type="html">Capture Activations and Attention Maps using PyTorch Hooks</title><link href="https://sasikaa073.github.io/blog/2025/activation-attention-maps-hooks/" rel="alternate" type="text/html" title="Capture Activations and Attention Maps using PyTorch Hooks" /><published>2025-09-28T00:00:00+05:30</published><updated>2025-09-28T00:00:00+05:30</updated><id>https://sasikaa073.github.io/blog/2025/activation-attention-maps-hooks</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2025/activation-attention-maps-hooks/"><![CDATA[<p>I first stumbled upon hooks when I was trying to implement CheferCAM during my internship for the explainability of ViTs. This is how a code snippet from <a href="https://github.com/hila-chefer/Transformer-Explainability/blob/main/modules/layers_ours.py">that codebase</a> look like. It was kind of very strange to me, at that time.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://sasikaa073.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://sasikaa073.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-01-22T16:57:12+05:30</updated><id>https://sasikaa073.github.io/feed.xml</id><title type="html">blank</title><subtitle>Sasika Amarasinghe&apos;s website | Engineer | Researcher | Developer | Multimodal Learning | 3D Computer Vision | Embodied AI | Explainable AI 
+</subtitle><entry><title type="html">The Cost of Being Wrong: KL Divergence</title><link href="https://sasikaa073.github.io/blog/2026/kl-divergence/" rel="alternate" type="text/html" title="The Cost of Being Wrong: KL Divergence" /><published>2026-01-21T00:00:00+05:30</published><updated>2026-01-21T00:00:00+05:30</updated><id>https://sasikaa073.github.io/blog/2026/kl-divergence</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2026/kl-divergence/"><![CDATA[<p>In my previous post, I talked about Entropy (the uncertainty of the universe) and Cross-Entropy (how surprised our model is). But as I dug deeper into the math for my graduate studies, I realized there was a missing link.</p>
+
+<p>We usually train models to minimize Cross-Entropy, but in research papers—especially regarding Generative AI or Model Distillation—everyone talks about <strong>KL Divergence</strong>.</p>
+
+<p>It turns out, they are two sides of the same coin. If Cross-Entropy is the total cost of sending a message, KL Divergence is the <strong>unnecessary tax</strong> you pay for having a bad model.</p>
+
+<p>Here is my intuitive breakdown of KL Divergence, why the order of inputs matters (a lot!), and how it connects to other fancy terms like Mutual Information.</p>
+
+<h2 id="1-the-intuition-the-inefficiency-tax">1. The Intuition: The “Inefficiency Tax”</h2>
+
+<p>Let’s go back to our “Surprise” analogy.</p>
+
+<ul>
+  <li><strong>Entropy $H(P)$</strong>: The inevitable surprise. The minimum bits needed to describe the truth. You can’t get lower than this.</li>
+  <li><strong>Cross-Entropy $H(P, Q)$</strong>: The surprise your model experiences.</li>
+</ul>
+
+<p><strong>Kullback-Leibler (KL) Divergence</strong> is simply the difference between them. It measures the “extra” bits you wasted because your model $Q$ wasn’t perfect.</p>
+
+\[D_{KL}(P \| Q) = H(P, Q) - H(P)\]
+
+<p>Or, rearranged:</p>
+
+\[H(P, Q) = H(P) + D_{KL}(P \| Q)\]
+
+<p><strong>The Insight:</strong></p>
+
+<p>Since $H(P)$ (the truth) is fixed and unchangeable, minimizing Cross-Entropy is mathematically identical to minimizing KL Divergence.</p>
+
+<ul>
+  <li>If your model is perfect ($Q = P$), then $D_{KL} = 0$.</li>
+  <li>If your model is wrong, $D_{KL} &gt; 0$.</li>
+</ul>
+
+<h2 id="2-the-trap-forward-vs-reverse-kl-why-order-matters">2. The Trap: “Forward” vs. “Reverse” KL (Why Order Matters)</h2>
+
+<p>This is the part that confused me the most in lectures.</p>
+
+<p>In standard distance metrics (like Euclidean distance), the distance from A to B is the same as B to A.</p>
+
+\[\text{Distance}(A, B) = \text{Distance}(B, A)\]
+
+<p><strong>KL Divergence is NOT symmetric.</strong></p>
+
+\[D_{KL}(P \| Q) \neq D_{KL}(Q \| P)\]
+
+<p>Why? Let’s look at the formula:</p>
+
+\[D_{KL}(P \| Q) = \sum P(x) \log \frac{P(x)}{Q(x)}\]
+
+<p>The weighting term is $P(x)$. This leads to two very different behaviors depending on which distribution comes first.</p>
+
+<h3 id="case-a-forward-kl-d_klp--q--mean-seeking">Case A: Forward KL ($D_{KL}(P | Q)$) – “Mean Seeking”</h3>
+
+<p><strong>Usage:</strong> Standard Supervised Learning (Classification).</p>
+
+<p><strong>The Logic:</strong> We weight by the Truth ($P$).</p>
+
+<p><strong>Effect:</strong> Wherever $P(x) &gt; 0$ (where data exists), $Q(x)$ MUST cover it. If the real data is there and your model predicts zero probability, the loss explodes to infinity.</p>
+
+<p><strong>Result:</strong> The model tries to “cover” everything. It becomes a wide, blurry average of all the data modes.</p>
+
+<h3 id="case-b-reverse-kl-d_klq--p--mode-seeking">Case B: Reverse KL ($D_{KL}(Q | P)$) – “Mode Seeking”</h3>
+
+<p><strong>Usage:</strong> Variational Autoencoders (VAEs), Reinforcement Learning.</p>
+
+<p><strong>The Logic:</strong> We weight by the Model ($Q$).</p>
+
+<p><strong>Effect:</strong> The model only cares about being right where <em>it</em> thinks the data is.</p>
+
+<p><strong>Result:</strong> The model finds one peak (mode) of the data and sits there perfectly, ignoring other valid data points. It prefers being “precise but incomplete” rather than “broad but blurry.”</p>
+
+<h3 id="tldr-on-order">TL;DR on Order:</h3>
+
+<ul>
+  <li><strong>Forward KL:</strong> “I must cover every single data point, even if I have to be blurry.” (Mean-Seeking)</li>
+  <li><strong>Reverse KL:</strong> “I will pick one specific data cluster and fit it perfectly, ignoring the rest.” (Mode-Seeking)</li>
+</ul>
+
+<h2 id="3-the-peacemaker-jensen-shannon-divergence-jsd">3. The Peacemaker: Jensen-Shannon Divergence (JSD)</h2>
+
+<p>Since KL is asymmetric (and can explode to infinity), it’s sometimes annoying to work with. Enter <strong>Jensen-Shannon Divergence</strong>.</p>
+
+<p>JSD is essentially a <strong>symmetric and smoothed</strong> version of KL.</p>
+
+<p>It works by averaging the two distributions first ($M = \frac{P+Q}{2}$) and then checking how much $P$ and $Q$ diverge from that average.</p>
+
+\[JSD(P \| Q) = \frac{1}{2} D_{KL}(P \| M) + \frac{1}{2} D_{KL}(Q \| M)\]
+
+<p><strong>Why care?</strong></p>
+
+<p>This is the metric used in <strong>GANs</strong> (Generative Adversarial Networks). It’s stable, bounded between 0 and 1 (if using log base 2), and symmetric.</p>
+
+<h2 id="4-mutual-information-mi-the-intersection">4. Mutual Information (MI): The Intersection</h2>
+
+<p>Finally, how does information relate to correlation?</p>
+
+<p><strong>Mutual Information ($I$)</strong> measures how much knowing one variable ($X$) tells you about another ($Y$).</p>
+
+<ul>
+  <li>If $X$ and $Y$ are independent, knowing $X$ tells you nothing about $Y$. Their Mutual Information is zero.</li>
+</ul>
+
+<p>Interestingly, MI is just the KL Divergence between the Joint Distribution and the Product of Marginals:</p>
+
+\[I(X; Y) = D_{KL}( P(X, Y) \| P(X)P(Y) )\]
+
+<ul>
+  <li><strong>$P(X, Y)$</strong>: The reality of how X and Y occur together.</li>
+  <li><strong>$P(X)P(Y)$</strong>: The theoretical assumption if X and Y were completely unrelated.</li>
+</ul>
+
+<p>So, Mutual Information is literally: <em>“How far is the reality of their relationship from the assumption that they are unrelated?”</em></p>
+
+<h2 id="bonus-for-cv-engineers-kl-divergence-in-vision-transformers-vits">Bonus for CV Engineers: KL Divergence in Vision Transformers (ViTs)</h2>
+
+<p>If you are working with Vision Transformers, you are actually using these concepts every time you run a forward pass.</p>
+
+<h3 id="1-attention-is-a-probability-distribution">1. Attention is a Probability Distribution</h3>
+
+<p>The Softmax operation in the Self-Attention mechanism converts raw scores into a probability distribution.</p>
+
+\[\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V\]
+
+<p>When we analyze Model Explainability (like checking if a head is attending to the object or the background), we often look at the <strong>Entropy</strong> of this attention map.</p>
+
+<ul>
+  <li><strong>Low Entropy:</strong> The head is very confident (Spiky distribution). It is looking at one specific patch.</li>
+  <li><strong>High Entropy:</strong> The head is confused (Flat distribution). It is averaging information from everywhere.</li>
+</ul>
+
+<h3 id="2-knowledge-distillation-deit">2. Knowledge Distillation (DeiT)</h3>
+
+<p>In papers like <strong>DeiT</strong> (Data-efficient Image Transformers), researchers use a “Teacher-Student” setup. The Student model isn’t just trained on the ground truth labels (Cross-Entropy); it is also trained to match the Teacher’s probability distribution.</p>
+
+<p>The loss function they use to align the Student with the Teacher? <strong>KL Divergence.</strong></p>
+
+\[\mathcal{L} = (1-\alpha)\mathcal{L}_{CE} + \alpha \cdot D_{KL}(\text{Teacher} \| \text{Student})\]
+
+<p>Here, the Student is penalized if its output distribution diverges from the Teacher’s soft labels. This allows the Student to learn not just “This is a cat,” but “This is a cat, but it looks a little bit like a dog,” capturing the rich, dark knowledge hidden in the Teacher’s probabilities.</p>
+
+<h2 id="summary">Summary</h2>
+
+<ul>
+  <li><strong>KL Divergence</strong> measures the extra bits wasted due to model imperfection</li>
+  <li><strong>Forward KL</strong> ($D_{KL}(P | Q)$) is mean-seeking — covers all modes</li>
+  <li><strong>Reverse KL</strong> ($D_{KL}(Q | P)$) is mode-seeking — focuses on one peak</li>
+  <li><strong>Jensen-Shannon Divergence</strong> is a symmetric, bounded alternative</li>
+  <li><strong>Mutual Information</strong> quantifies how much two variables tell us about each other</li>
+</ul>
+
+<p>Understanding these concepts is crucial for anyone working on generative models, knowledge distillation, or model interpretability.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[If Cross-Entropy is the total cost of sending a message, KL Divergence is the unnecessary tax you pay for having a bad model.]]></summary></entry><entry><title type="html">From Telecom Lectures to Deep Learning: Finally Understanding Entropy</title><link href="https://sasikaa073.github.io/blog/2025/Entropy/" rel="alternate" type="text/html" title="From Telecom Lectures to Deep Learning: Finally Understanding Entropy" /><published>2025-10-27T00:00:00+05:30</published><updated>2025-10-27T00:00:00+05:30</updated><id>https://sasikaa073.github.io/blog/2025/Entropy</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2025/Entropy/"><![CDATA[<h2 id="tldr">TL;DR</h2>
+
+<ul>
+  <li><strong>Information</strong> is the inverse of probability. Rare events = High Information.</li>
+  <li><strong>Shannon Entropy</strong> is the <strong>average</strong> amount of information (surprise) inherent in a system.</li>
+  <li><strong>Cross-Entropy</strong> measures the difference between two probability distributions: the Truth ($P$) and our Prediction ($Q$).</li>
+</ul>
+
+<blockquote>
+  <p>When we train neural networks, we are essentially trying to lower our <strong>surprise</strong> about the data until our model’s predictions align perfectly with reality.</p>
+</blockquote>
+
+<p>Sometime ago, I stumbled upon this reply tweet to a tweet by Yi Ma (@YiMaTweets).</p>
+
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Essentially entropy is a measure of volume of the space occupied by the data. It is better viewed as the number of epsilon-balls needed to pack the space...</p>&mdash; Yi Ma (@YiMaTweets) <a href="https://twitter.com/YiMaTweets/status/1919569979260764656?ref_src=twsrc%5Etfw">May 6, 2025</a></blockquote>
+<script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+<p>The formula looked so familiar but had a slightly different form. I quickly googled the formula for Cross-Entropy Loss, a concept I use constantly from simple image classification tasks to Language Model pre-training. Although Cross-Entropy had the same structure, the formula in the tweet—Shannon Entropy—had different terms.</p>
+
+<p>As a prospective graduate student, I realized I wanted to understand this intuitively. It turns out I had actually <strong>learned</strong> this formula in my first-year telecommunication engineering lectures. But back then, it was just symbols on a slide. No intuition. Just math.</p>
+
+<p>This post aims to bridge that gap. I want to explain the intuition I wish I had back then, moving from simple coin flips to the loss functions we use to train neural networks.</p>
+
+<h2 id="1-what-is-information">1. What is Information?</h2>
+
+<p>To understand Entropy, we first have to redefine how we see information. According to Information Theory, information isn’t just <strong>data</strong>—it is a measure of surprise.</p>
+
+<p>Consider the event of the sun rising in the East.</p>
+
+<p>There is absolutely no surprise there. We know for a fact it happens every day.</p>
+
+\[P(\text{Sun rises East}) = 1\]
+
+<p>If you tell your mom, <strong>The sun rose in the East today</strong>, she won’t be surprised. You haven’t conveyed any new information. But if you tell her, <strong>Tomorrow the sun will rise in the West</strong>, she will be amazed. That is a highly improbable event, so it carries a massive amount of information.</p>
+
+<p><strong>Key Intuition:</strong></p>
+
+<ul>
+  <li>High Probability ($P \approx 1$) → Low Surprise → Low Information</li>
+  <li>Low Probability ($P \approx 0$) → High Surprise → High Information</li>
+</ul>
+
+<p>Therefore, Information $I(x)$ has an inverse relationship to the probability of an event:</p>
+
+\[I(x) \approx \frac{1}{p(x)}\]
+
+<h3 id="why-the-logarithm">Why the Logarithm?</h3>
+
+<p>If an event is incredibly rare (like $p(x) = 0.0000001$), then $1/p(x)$ becomes a massive number. To make this manageable and to satisfy some nice mathematical properties, we scale this using the logarithm.</p>
+
+\[I(x) = \log_2 \left( \frac{1}{p(x)} \right) = -\log_2 p(x)\]
+
+<p>We use base 2 because in computer science, we measure information in bits.</p>
+
+<h2 id="2-counting-bits-the-coin-vs-the-lottery">2. Counting Bits: The Coin vs. The Lottery</h2>
+
+<p>Let’s look at a concrete example to verify this.</p>
+
+<h3 id="the-coin-flip">The Coin Flip</h3>
+
+<p>Imagine I flip a fair coin. The probability of heads is 0.5. How much <strong>information</strong> or <strong>surprise</strong> do I get when I see heads?</p>
+
+\[I(\text{Heads}) = -\log_2(0.5) = 1 \text{ bit}\]
+
+<p>This makes perfect sense. To tell a computer the result of a coin flip, you need exactly 1 bit (0 or 1).</p>
+
+<h3 id="the-lottery-biased-events">The Lottery (Biased Events)</h3>
+
+<p>Now, imagine a lottery. You have a 1 in a billion chance of winning, and a massive chance of losing.</p>
+
+<ul>
+  <li><strong>If you win:</strong> You are incredibly surprised. The math gives you roughly 30 bits of information. (Huge surprise!)</li>
+  <li><strong>If you lose:</strong> You aren’t surprised at all. The math gives you roughly 0.0000001 bits. (No surprise).</li>
+</ul>
+
+<h2 id="3-shannon-entropy-the-average-surprise">3. Shannon Entropy: The Average Surprise</h2>
+
+<p>We now know how to calculate the surprise for a single event. But in a system (like a coin toss or a language model), we have many possible outcomes.</p>
+
+<p>Entropy (denoted as $H$) is simply the Expected Value (weighted average) of that surprise. It tells us: on average, how unpredictable is this system?</p>
+
+\[H(X) = \mathbb{E}[I(x)] = \sum p(x) \cdot I(x)\]
+
+<p>Substituting our information formula:</p>
+
+\[H(X) = - \sum p(x) \log p(x)\]
+
+<p>Let’s compare our two examples using this formula:</p>
+
+<ul>
+  <li><strong>The Fair Coin:</strong> The outcomes (Heads/Tails) are equally likely. It is maximum chaos. You have no idea what will happen. Entropy is High (1 bit).</li>
+  <li><strong>The Lottery:</strong> The outcomes are heavily biased. You are almost certain you will lose. The system is very predictable. Entropy is Low (near 0 bits).</li>
+</ul>
+
+<p><strong>Takeaway:</strong> Entropy measures the uncertainty of a probability distribution. A <strong>flat</strong> distribution (everything is equally likely) has the highest Entropy. A <strong>spiky</strong> distribution (one thing is certain) has the lowest Entropy.</p>
+
+<h2 id="4-from-entropy-to-cross-entropy">4. From Entropy to Cross-Entropy</h2>
+
+<p>Now, let’s connect this to Deep Learning.</p>
+
+<p>In Entropy, we assume we know the true probability distribution $P(x)$ of the universe. But in Machine Learning, we don’t know the truth—we are trying to model it.</p>
+
+<ul>
+  <li>Let $P(x)$ be the <strong>True Distribution</strong> (Ground Truth).</li>
+  <li>Let $Q(x)$ be our <strong>Predicted Distribution</strong> (what our Neural Network thinks).</li>
+</ul>
+
+<p>Cross-Entropy asks: What is the average surprise if the expected outcome is governed by reality ($P$), but we calculate the surprise using our model’s probabilities ($Q$)?</p>
+
+\[H(P, Q) = - \sum_{\text{all classes}} P(x) \log Q(x)\]
+
+<h3 id="why-do-we-minimize-this">Why do we minimize this?</h3>
+
+<p>In a classification task (like ImageNet), the True Distribution $P(x)$ is usually a <strong>One-Hot</strong> vector. If the image is a Cat, the true probabilities are:</p>
+
+<ul>
+  <li>$P(\text{Cat}) = 1$</li>
+  <li>$P(\text{Dog}) = 0$</li>
+  <li>$P(\text{Bird}) = 0$</li>
+</ul>
+
+<p>Our model might predict $Q(x)$:</p>
+
+<ul>
+  <li>$Q(\text{Cat}) = 0.7$</li>
+  <li>$Q(\text{Dog}) = 0.2$</li>
+  <li>$Q(\text{Bird}) = 0.1$</li>
+</ul>
+
+<p>If we plug these into the Cross-Entropy formula:</p>
+
+\[H(P, Q) = - [ (1 \cdot \log 0.7) + (0 \cdot \log 0.2) + (0 \cdot \log 0.1) ]\]
+
+<p>Because of the zeros in $P(x)$, the terms for Dog and Bird disappear! We are left with:</p>
+
+\[H(P, Q) = - \log(0.7)\]
+
+<p>This shows us why we use Cross-Entropy as a loss function. Minimizing Cross-Entropy is exactly the same as maximizing the log-probability of the correct class.</p>
+
+<p>We want our model’s predicted probability $Q(\text{Cat})$ to get as close to 1 as possible. As $Q(\text{Cat}) \to 1$, the loss approaches 0.</p>
+
+<p>When we train neural networks, we are essentially trying to lower our <strong>surprise</strong> about the data until our model’s predictions align perfectly with reality.</p>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li><a href="https://twitter.com/YiMaTweets/status/1919569979260764656">The tweet made me curious about ‘Entropy’ - Yi Ma (@YiMaTweets)</a></li>
+  <li><a href="https://www.youtube.com/watch?v=b6VdGHSV6qg">Why Information Theory is Important - Computerphile</a></li>
+</ol>]]></content><author><name></name></author><summary type="html"><![CDATA[When we train neural networks, we are essentially trying to lower our surprise about the data until our model's predictions align perfectly with reality.]]></summary></entry><entry><title type="html">Capture Activations and Attention Maps using PyTorch Hooks</title><link href="https://sasikaa073.github.io/blog/2025/activation-attention-maps-hooks/" rel="alternate" type="text/html" title="Capture Activations and Attention Maps using PyTorch Hooks" /><published>2025-09-28T00:00:00+05:30</published><updated>2025-09-28T00:00:00+05:30</updated><id>https://sasikaa073.github.io/blog/2025/activation-attention-maps-hooks</id><content type="html" xml:base="https://sasikaa073.github.io/blog/2025/activation-attention-maps-hooks/"><![CDATA[<p>I first stumbled upon hooks when I was trying to implement CheferCAM during my internship for the explainability of ViTs. This is how a code snippet from <a href="https://github.com/hila-chefer/Transformer-Explainability/blob/main/modules/layers_ours.py">that codebase</a> look like. It was kind of very strange to me, at that time.</p>
 
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">forward_hook</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="nb">input</span><span class="p">,</span> <span class="n">output</span><span class="p">):</span>
     <span class="k">if</span> <span class="nf">type</span><span class="p">(</span><span class="nb">input</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="ow">in</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
