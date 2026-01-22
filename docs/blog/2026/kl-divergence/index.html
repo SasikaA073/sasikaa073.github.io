@@ -148,7 +148,7 @@
                     
                     <span class="swiss-article-read">
                         <i class="fas fa-clock"></i>
-                        6 min read
+                        7 min read
                     </span>
                     
                 </div>
@@ -167,13 +167,32 @@
 
             <!-- Article Content -->
             <div class="swiss-article-content">
-                <p>In my previous post, I talked about Entropy (the uncertainty of the universe) and Cross-Entropy (how surprised our model is). But as I dug deeper into the math for my graduate studies, I realized there was a missing link.</p>
+                <h2 id="tldr">TL;DR</h2>
+
+<ul>
+  <li>
+<strong>KL Divergence</strong> measures the extra bits wasted due to model imperfection</li>
+  <li>
+<strong>Forward KL</strong> ($D_{KL}(P | Q)$) is mean-seeking — covers all modes</li>
+  <li>
+<strong>Reverse KL</strong> ($D_{KL}(Q | P)$) is mode-seeking — focuses on one peak</li>
+  <li>
+<strong>Jensen-Shannon Divergence</strong> is a symmetric, bounded alternative</li>
+  <li>
+<strong>Mutual Information</strong> quantifies how much two variables tell us about each other</li>
+</ul>
+
+<hr>
+
+<p>In my <a href="https://sasikaa073.github.io/blog/2025/Entropy/">previous post</a>, I talked about Entropy (the uncertainty of the universe) and Cross-Entropy (how surprised our model is). But as I dug deeper into the math for my graduate studies, I realized there was a missing link.</p>
 
 <p>We usually train models to minimize Cross-Entropy, but in research papers—especially regarding Generative AI or Model Distillation—everyone talks about <strong>KL Divergence</strong>.</p>
 
 <p>It turns out, they are two sides of the same coin. If Cross-Entropy is the total cost of sending a message, KL Divergence is the <strong>unnecessary tax</strong> you pay for having a bad model.</p>
 
-<p>Here is my intuitive breakdown of KL Divergence, why the order of inputs matters (a lot!), and how it connects to other fancy terms like Mutual Information.</p>
+<p>Huge shoutout to my good friend <a href="https://lk.linkedin.com/in/sayuru-amugoda-289626276" rel="external nofollow noopener" target="_blank">Sayuru</a>! We were discussing about the order of the inputs in KL Divergence and how it affects the final output. This blog post is a result of our discussion.</p>
+
+<p>The following is my intuitive breakdown of KL Divergence, why the order of inputs matters (a lot!), and how it connects to other fancy terms like Mutual Information.</p>
 
 <h2 id="1-the-intuition-the-inefficiency-tax">1. The Intuition: The “Inefficiency Tax”</h2>
 
@@ -285,9 +304,11 @@
 <strong>$P(X)P(Y)$</strong>: The theoretical assumption if X and Y were completely unrelated.</li>
 </ul>
 
-<p>So, Mutual Information is literally: <em>“How far is the reality of their relationship from the assumption that they are unrelated?”</em></p>
+<p>So, Mutual Information (MI) is literally: <em>“How far is the reality of their relationship from the assumption that they are unrelated?”</em></p>
 
-<h2 id="bonus-for-cv-engineers-kl-divergence-in-vision-transformers-vits">Bonus for CV Engineers: KL Divergence in Vision Transformers (ViTs)</h2>
+<p>When I was learning Medical Image Processing module, I learned that Mutual Information is considered the Gold Standard algorithm for <a href="https://itk.org/ITKSoftwareGuide/html/Book2/ITKSoftwareGuide-Book2ch3.html#x26-1030003.5" rel="external nofollow noopener" target="_blank">multi-modal image registration</a>.</p>
+
+<h2 id="kl-divergence-in-vision-transformers-vits">KL Divergence in Vision Transformers (ViTs)</h2>
 
 <p>If you are working with Vision Transformers, you are actually using these concepts every time you run a forward pass.</p>
 
@@ -316,22 +337,14 @@
 
 <p>Here, the Student is penalized if its output distribution diverges from the Teacher’s soft labels. This allows the Student to learn not just “This is a cat,” but “This is a cat, but it looks a little bit like a dog,” capturing the rich, dark knowledge hidden in the Teacher’s probabilities.</p>
 
-<h2 id="summary">Summary</h2>
-
-<ul>
-  <li>
-<strong>KL Divergence</strong> measures the extra bits wasted due to model imperfection</li>
-  <li>
-<strong>Forward KL</strong> ($D_{KL}(P | Q)$) is mean-seeking — covers all modes</li>
-  <li>
-<strong>Reverse KL</strong> ($D_{KL}(Q | P)$) is mode-seeking — focuses on one peak</li>
-  <li>
-<strong>Jensen-Shannon Divergence</strong> is a symmetric, bounded alternative</li>
-  <li>
-<strong>Mutual Information</strong> quantifies how much two variables tell us about each other</li>
-</ul>
-
 <p>Understanding these concepts is crucial for anyone working on generative models, knowledge distillation, or model interpretability.</p>
+
+<h2 id="references">References</h2>
+
+<ol>
+  <li><a href="https://towardsdatascience.com/an-intuitive-view-on-mutual-information-db0655535f84/" rel="external nofollow noopener" target="_blank">An Intuitive View on Mutual Information - Towards Data Science</a></li>
+  <li><a href="https://itk.org/ITKSoftwareGuide/html/Book2/ITKSoftwareGuide-Book2ch3.html#x26-1030003.5" rel="external nofollow noopener" target="_blank">ITK Software Guide on Multi modal medical image registration</a></li>
+</ol>
 
             </div>
 
@@ -418,7 +431,7 @@
     <footer class="swiss-footer">
         <div class="swiss-footer-inner">
             <div class="swiss-footer-cta">
-                <h4>Let's build something useful.</h4>
+                <h4>Building the next generation of Perception.</h4>
                 <p>Open for research collaborations and engineering opportunities.</p>
             </div>
             <div class="swiss-footer-social">
@@ -432,6 +445,10 @@
                     
                     <a href="https://twitter.com/SasikaA073" target="_blank" rel="external nofollow noopener"><i class="fab fa-twitter"></i></a>
                     
+                    <a href="https://huggingface.co/SasikaA073" target="_blank" rel="external nofollow noopener">
+                        <!-- Hugging Face Icon -->
+                        <img src="/assets/img/huggingface.png" alt="Hugging Face" class="swiss-hf-icon" style="height: 1.25em; width: auto;">
+                    </a>
                 </div>
                 <div class="swiss-footer-copy">
                     Designed &amp; Developed with <i class="fas fa-heart" style="color: var(--swiss-primary);"></i> by Sasika

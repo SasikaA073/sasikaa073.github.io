@@ -194,7 +194,7 @@
                 <h2 class="swiss-section-title">Writing</h2>
                 <ul class="swiss-writing-list">
                     {% assign sorted_posts = site.posts | sort: 'date' | reverse %}
-                    {% for post in sorted_posts limit: 5 %}
+                    {% for post in sorted_posts limit: 6 %}
                     <li class="swiss-writing-item">
                         <a href="{{ post.url | relative_url }}">
                             <h3 class="swiss-writing-title">
