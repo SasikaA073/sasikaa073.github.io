@@ -19,8 +19,8 @@ other_content: false
 visualizations: true # show the visualization tools that I have built
 ---
 
-Final-year Electronic & Telecommunication Engineering undergraduate at [University of Moratuwa, Sri Lanka](https://uom.lk)
+Final-year Electronic & Telecommunication Engineering undergraduate at [University of Moratuwa, Sri Lanka](https://uom.lk).
 
 Focusing on **Spatio-Temporal 3D Visual Grounding** on Dynamic Point Clouds, advised by [Dr. Ranga Rodrigo](https://scholar.google.com/citations?user=YaEJbvYAAAAJ&hl=en), and [Dr. Vigneshwaran Subbaraju](https://scholar.google.com.sg/citations?user=a-XmypoAAAAJ&hl=en). 
 
-Passionate about *3D Computer Vision*, *Multimodal Learning*, *Embodied AI*, and *Computational Photography*.
+Passionate about *Computer Vision*, *Multimodal Learning*, and *Embodied AI*.
