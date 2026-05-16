@@ -1,263 +1,66 @@
 ---
+layout: swiss-base
 ---
-<!DOCTYPE html>
-<html lang="{{ site.lang }}">
-<head>
-    {% include head.liquid %}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://rawcdn.githack.com/nextapps-de/spotlight/0.7.8/dist/spotlight.bundle.js" defer></script>
-    
-    <style>
-        /* Adapt Gallery Styles to Swiss Theme */
-        .swiss-gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem; /* More breathing room for Swiss style */
-            margin-top: 2rem;
-        }
+<!-- Content (Intro Text) -->
+<div class="swiss-gallery-intro">
+    {{ content }}
+</div>
 
-        .spotlight {
-            width: 100%;
-            aspect-ratio: 3/4; /* Consistent portrait aspect ratio */
-            position: relative;
-            overflow: hidden;
-            background-color: var(--swiss-surface);
-            border: 1px solid var(--swiss-border);
-            display: block; /* Ensure anchor acts as block */
-        }
-
-        .spotlight img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .spotlight:hover img {
-            transform: scale(1.05); /* Subtle zoom on hover */
-        }
-
-        /* Blur-up Animation */
-        .blur-load {
-            opacity: 0;
-            filter: blur(10px);
-            transition: opacity 0.5s ease-out, filter 0.5s ease-out, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .blur-load.loaded {
-            opacity: 1;
-            filter: blur(0);
-        }
-
-        /* Overlay styling */
-        .gallery-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            padding: 1.5rem 1rem 1rem 1rem;
-            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
-            color: white;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.875rem;
-            letter-spacing: 0.05em;
-            text-align: center;
-        }
-
-        .spotlight:hover .gallery-overlay {
-            opacity: 1;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .swiss-gallery-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1rem;
-            }
-        }
+<!-- Gallery Grid -->
+<div class="swiss-gallery-grid spotlight-group">
+    {% comment %} Logic to sort and display photos {% endcomment %}
+     {% assign photos_2025 = "" | split: "" %}
+     {% assign photos_2024 = "" | split: "" %}
+     {% assign photos_2023 = "" | split: "" %}
+     {% assign photos_2022 = "" | split: "" %}
+     {% assign photos_2021 = "" | split: "" %}
+     {% assign photos_2018 = "" | split: "" %}
+     {% assign photos_other = "" | split: "" %}
+      
+      {% for photo in site.data.photos_details %}
+        {% assign filename = photo[0] %}
+        {% assign photo_data = photo[1] %}
+        {% assign photo_entry = filename | append: "|" | append: photo_data.place | append: "|" | append: photo_data.year %}                        
         
-        @media (max-width: 480px) {
-             .swiss-gallery-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+        {% if photo_data.year == 2025 %}
+          {% assign photos_2025 = photos_2025 | push: photo_entry %}
+        {% elsif photo_data.year == 2024 %}
+          {% assign photos_2024 = photos_2024 | push: photo_entry %}
+        {% elsif photo_data.year == 2023 %}
+          {% assign photos_2023 = photos_2023 | push: photo_entry %}
+        {% elsif photo_data.year == 2022 %}
+          {% assign photos_2022 = photos_2022 | push: photo_entry %}
+        {% elsif photo_data.year == 2021 %}
+          {% assign photos_2021 = photos_2021 | push: photo_entry %}
+        {% elsif photo_data.year == 2018 %}
+          {% assign photos_2018 = photos_2018 | push: photo_entry %}
+        {% else %}
+          {% assign photos_other = photos_other | push: photo_entry %}                                                                              
+        {% endif %}
+      {% endfor %}
+      
+      {% assign all_photos = photos_2025 | concat: photos_2024 | concat: photos_2023 | concat: photos_2022 | concat: photos_2021 | concat: photos_2018 | concat: photos_other %}                                                    
+      
+      {% for photo_entry in all_photos %}
+        {% assign photo_parts = photo_entry | split: "|" %}
+        {% assign filename = photo_parts[0] %}
+        {% assign place = photo_parts[1] %}
+        {% assign year = photo_parts[2] %}
+        {% assign image_path = "/assets/img/Photography/photos/" | append: filename %}                                                              
         
-        /* Intro text styling */
-        .swiss-gallery-intro {
-            max-width: 48rem;
-            margin: 4rem 0 4rem 0;
-            text-align: left;
-            font-size: 1.125rem;
-            color: var(--swiss-muted);
-            line-height: 1.7;
-        }
+        {% if place and year %}
+          {% assign caption = place | append: " • " | append: year %}                                                                               
+        {% elsif place %}
+          {% assign caption = place %}
+        {% elsif year %}
+          {% assign caption = "Unknown • " | append: year %}
+        {% else %}
+          {% assign caption = "Unknown" %}
+        {% endif %}
         
-        .swiss-gallery-intro p {
-            margin-bottom: 1.5rem;
-        }
-        
-        .swiss-gallery-intro a {
-            color: var(--swiss-primary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        
-        .swiss-gallery-intro a:hover {
-             text-decoration: underline;
-        }
-        
-        .instagram-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600 !important;
-        }
-    </style>
-</head>
-<body class="swiss-page">
-    
-    <!-- Swiss Header -->
-    <header class="swiss-header">
-        <div class="swiss-header-inner">
-            <a href="{{ site.baseurl }}/" class="swiss-logo">SA.</a>
-            <nav class="swiss-nav">
-                <a href="{{ '/' | relative_url }}">About</a>
-                <a href="{{ '/' | relative_url }}#experience">Experience</a>
-                <a href="{{ '/blog/' | relative_url }}">Blog</a>
-                <a href="{{ '/' | relative_url }}#projects">Projects</a>
-                <a href="{{ '/' | relative_url }}#skills">Skills</a>
-                <a href="{{ '/photography/' | relative_url }}" class="active">Photos</a>
-            </nav>
-           <button class="swiss-theme-toggle" aria-label="Toggle Dark Mode" onclick="const html = document.documentElement; const currentTheme = html.getAttribute('data-theme'); html.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark'); localStorage.setItem('theme', currentTheme === 'dark' ? 'light' : 'dark');">
-                <i class="fas fa-moon swiss-icon-light"></i>
-                <i class="fas fa-sun swiss-icon-dark"></i>
-            </button>
-            <button class="swiss-mobile-toggle" aria-label="Toggle Menu" onclick="document.querySelector('.swiss-nav').classList.toggle('active'); document.querySelector('.swiss-mobile-overlay').classList.toggle('active');">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
-        <div class="swiss-mobile-overlay" onclick="document.querySelector('.swiss-nav').classList.remove('active'); document.querySelector('.swiss-mobile-overlay').classList.remove('active');"></div>
-        <script>
-            // Close mobile menu when a link is clicked
-            document.querySelectorAll('.swiss-nav a').forEach(link => {
-                link.addEventListener('click', () => {
-                    document.querySelector('.swiss-nav').classList.remove('active');
-                    document.querySelector('.swiss-mobile-overlay').classList.remove('active');
-                });
-            });
-        </script>
-        </div>
-    </header>
-
-    <main class="swiss-main">
-        
-
-
-        <!-- Content (Intro Text) -->
-        <div class="swiss-gallery-intro">
-            {{ content }}
-        </div>
-
-        <!-- Gallery Grid -->
-        <div class="swiss-gallery-grid spotlight-group">
-            {% comment %} Logic to sort and display photos {% endcomment %}
-             {% assign photos_2025 = "" | split: "" %}
-             {% assign photos_2024 = "" | split: "" %}
-             {% assign photos_2023 = "" | split: "" %}
-             {% assign photos_2022 = "" | split: "" %}
-             {% assign photos_2021 = "" | split: "" %}
-             {% assign photos_2018 = "" | split: "" %}
-             {% assign photos_other = "" | split: "" %}
-              
-              {% for photo in site.data.photos_details %}
-                {% assign filename = photo[0] %}
-                {% assign photo_data = photo[1] %}
-                {% assign photo_entry = filename | append: "|" | append: photo_data.place | append: "|" | append: photo_data.year %}
-                
-                {% if photo_data.year == 2025 %}
-                  {% assign photos_2025 = photos_2025 | push: photo_entry %}
-                {% elsif photo_data.year == 2024 %}
-                  {% assign photos_2024 = photos_2024 | push: photo_entry %}
-                {% elsif photo_data.year == 2023 %}
-                  {% assign photos_2023 = photos_2023 | push: photo_entry %}
-                {% elsif photo_data.year == 2022 %}
-                  {% assign photos_2022 = photos_2022 | push: photo_entry %}
-                {% elsif photo_data.year == 2021 %}
-                  {% assign photos_2021 = photos_2021 | push: photo_entry %}
-                {% elsif photo_data.year == 2018 %}
-                  {% assign photos_2018 = photos_2018 | push: photo_entry %}
-                {% else %}
-                  {% assign photos_other = photos_other | push: photo_entry %}
-                {% endif %}
-              {% endfor %}
-              
-              {% assign all_photos = photos_2025 | concat: photos_2024 | concat: photos_2023 | concat: photos_2022 | concat: photos_2021 | concat: photos_2018 | concat: photos_other %}
-              
-              {% for photo_entry in all_photos %}
-                {% assign photo_parts = photo_entry | split: "|" %}
-                {% assign filename = photo_parts[0] %}
-                {% assign place = photo_parts[1] %}
-                {% assign year = photo_parts[2] %}
-                {% assign image_path = "/assets/img/Photography/photos/" | append: filename %}
-                
-                {% if place and year %}
-                  {% assign caption = place | append: " • " | append: year %}
-                {% elsif place %}
-                  {% assign caption = place %}
-                {% elsif year %}
-                  {% assign caption = "Unknown • " | append: year %}
-                {% else %}
-                  {% assign caption = "Unknown" %}
-                {% endif %}
-                
-                <a class="spotlight" href="{{ image_path | relative_url }}" data-title="{{ caption }}">
-                  <img src="{{ image_path | relative_url }}" alt="{{ filename }}" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">
-                  <div class="gallery-overlay">{{ caption }}</div>
-                </a>
-              {% endfor %}
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="swiss-footer">
-        <div class="swiss-footer-inner">
-            <div class="swiss-footer-cta">
-                <h4>Building the next generation of Perception.</h4>
-                <p>Open for research collaborations and engineering opportunities.</p>
-            </div>
-            <div class="swiss-footer-social">
-                <div class="swiss-footer-icons">
-                    {% if site.github_username %}
-                    <a href="https://github.com/{{ site.github_username }}" target="_blank"><i class="fab fa-github"></i></a>
-                    {% endif %}
-                    {% if site.linkedin_username %}
-                    <a href="https://linkedin.com/in/{{ site.linkedin_username }}" target="_blank"><i class="fab fa-linkedin"></i></a>
-                    {% endif %}
-                    {% if site.x_username %}
-                    <a href="https://twitter.com/{{ site.x_username }}" target="_blank"><i class="fab fa-twitter"></i></a>
-                    {% endif %}
-                    <a href="https://huggingface.co/SasikaA073" target="_blank">
-                        <!-- Hugging Face Icon -->
-                        <img src="{{ '/assets/img/huggingface.png' | relative_url }}" alt="Hugging Face" class="swiss-hf-icon" style="height: 1.25em; width: auto;">
-                    </a>
-                </div>
-                <div class="swiss-footer-copy">
-                    Designed & Developed with <i class="fas fa-heart" style="color: var(--swiss-primary);"></i> by Sasika
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    {% include scripts/jquery.liquid %}
-    {% include scripts/bootstrap.liquid %}
-    {% include scripts/misc.liquid %}
-    {% include scripts/analytics.liquid %}
-</body>
-</html>
+        <a class="spotlight" href="{{ image_path | relative_url }}" data-title="{{ caption }}">                                                     
+          <img src="{{ image_path | relative_url }}" alt="{{ filename }}" loading="lazy" class="blur-load" onload="this.classList.add('loaded')">   
+          <div class="gallery-overlay">{{ caption }}</div>
+        </a>
+      {% endfor %}
+</div>
