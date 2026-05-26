@@ -2561,7 +2561,7 @@ If your Python virtual environment works fine, then in the command line should b
 
 <p>In this project, I have trained an image classifier to recognize different species of flowers.  I used <a href="http://www.robots.ox.ac.uk/~vgg/data/flowers/102/index.html" rel="external nofollow noopener" target="_blank">this dataset</a> of 102 flower categories. These are some examples.</p>
 
-<p><img src="/assets/Flowers.png" alt="flower_intro"></p>
+<p><img src="/assets/img/flower-classifier-m/Flowers.png" alt="flower_intro"></p>
 
 <p>The project is broken down into multiple steps:</p>
 
@@ -2966,7 +2966,7 @@ output_layer_size = len(cat_to_name)
 <span class="n">plt</span><span class="p">.</span><span class="nf">title</span><span class="p">(</span><span class="sh">'</span><span class="s">Epochs vs Losses</span><span class="sh">'</span><span class="p">);</span>
 </code></pre></div></div>
 
-<p><img src="/assets/output_17_0.png" alt="png"></p>
+<p><img src="/assets/img/flower-classifier-m/output_17_0.png" alt="png"></p>
 
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">plt</span><span class="p">.</span><span class="nf">plot</span><span class="p">(</span><span class="n">model_performance_df</span><span class="p">[</span><span class="sh">'</span><span class="s">epoch</span><span class="sh">'</span><span class="p">],</span> <span class="n">model_performance_df</span><span class="p">[</span><span class="sh">'</span><span class="s">valid_accuracy</span><span class="sh">'</span><span class="p">])</span>
 <span class="n">plt</span><span class="p">.</span><span class="nf">xlabel</span><span class="p">(</span><span class="sh">'</span><span class="s">Epochs</span><span class="sh">'</span><span class="p">)</span>
@@ -2976,7 +2976,7 @@ output_layer_size = len(cat_to_name)
 <span class="n">plt</span><span class="p">.</span><span class="nf">ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
 </code></pre></div></div>
 
-<p><img src="/assets/output_18_0.png" alt="png"></p>
+<p><img src="/assets/img/flower-classifier-m/output_18_0.png" alt="png"></p>
 
 <h2 id="testing-the-network">Testing the network</h2>
 
@@ -3128,7 +3128,7 @@ torch.save(checkpoint, 'checkpoint.pth')
 
 <p>Even if the testing accuracy is high, it’s always good to check that there aren’t obvious bugs. Use <code class="language-plaintext highlighter-rouge">matplotlib</code> to plot the probabilities for the top 5 classes as a bar graph, along with the input image. It should look like this:</p>
 
-<p><img src="/assets/inference_example.png" alt="inference_example"></p>
+<p><img src="/assets/img/flower-classifier-m/inference_example.png" alt="inference_example"></p>
 
 <p>The class integer encoding can be converted to actual flower names with the <code class="language-plaintext highlighter-rouge">cat_to_name.json</code> file (should have been loaded earlier in the notebook). To show a PyTorch tensor as an image, use the <code class="language-plaintext highlighter-rouge">imshow</code> function defined above.</p>
 
@@ -3140,7 +3140,7 @@ torch.save(checkpoint, 'checkpoint.pth')
     <span class="nf">imshow</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>    
 </code></pre></div></div>
 
-<p><img src="/assets/output_33_0.png" alt="inference_flower"></p>
+<p><img src="/assets/img/flower-classifier-m/output_33_0.png" alt="inference_flower"></p>
 
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">probs</span><span class="p">,</span> <span class="n">classes</span> <span class="o">=</span> <span class="nf">predict</span><span class="p">(</span><span class="n">sample_img_dir</span><span class="p">,</span> <span class="n">imported_model</span><span class="p">)</span>
 </code></pre></div></div>
@@ -3156,7 +3156,7 @@ Classes: ['84', '62', '7', '20', '2']
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">plt</span><span class="p">.</span><span class="nf">barh</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">probs</span><span class="p">);</span>
 </code></pre></div></div>
 
-<p><img src="/assets/output_37_0.png" alt="flower_predictions"></p>
+<p><img src="/assets/img/flower-classifier-m/output_37_0.png" alt="flower_predictions"></p>
 
 
                         </div>
