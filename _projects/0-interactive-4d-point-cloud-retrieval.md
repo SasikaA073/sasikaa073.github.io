@@ -13,7 +13,34 @@ date: 2026-07-14T23:01:26+05:30
 draft: false
 tags : ['Vector Database', 'Python', 'CL4D', 'Point Cloud', 'AI']
 github: 
-redirect_link: https://youtu.be/xnmf0HK2Gew
 
 year: 2026
 ---
+
+This project implements an **Interactive 4D (Dynamic) Point Cloud Retrieval System** designed to index and search spatio-temporal 3D representations (dynamic point clouds over time) using natural language commands. 
+
+The system leverages the **CL4D (Contrastive Language–4D Pretraining)** model to encode dynamic point clouds and text queries into a shared embedding space, allowing users to query complex 3D human actions and physical interactions.
+
+## 📐 System Architecture
+
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        {% include figure.liquid loading="eager" path="assets/img/projects/interactive_4d_point_cloud_retrieval.jpg" title="Interactive 4D Point Cloud Retrieval System Overview" class="img-fluid rounded z-depth-1" %}
+    </div>
+</div>
+<div class="caption">
+    System architecture overview: Spatio-temporal sequences of action point clouds are encoded using the CL4D Encoder, stored in a Vector Database, and queried interactively via natural language commands mapped to text embeddings.
+</div>
+
+## 🎬 Demonstration Video
+
+Below is the demonstration of the interactive query processing and retrieval visualization interface:
+
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0" style="text-align: center;">
+        {% include video.liquid path="https://www.youtube.com/embed/xnmf0HK2Gew" class="img-fluid rounded z-depth-1" width="100%" height="450px" %}
+    </div>
+</div>
+<div class="caption">
+    Interactive query retrieval visualization showing dynamic point cloud frames (e.g., drilling a hole) matched to a user command.
+</div>
