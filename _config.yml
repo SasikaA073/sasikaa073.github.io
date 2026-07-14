@@ -224,6 +224,7 @@ exclude:
   - package.json
   - package-lock.json
   - purgecss.config.js
+  - docs
 
   - vendor
   - my_projects
