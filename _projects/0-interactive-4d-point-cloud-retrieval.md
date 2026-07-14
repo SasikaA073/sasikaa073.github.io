@@ -38,7 +38,7 @@ Below is the demonstration of the interactive query processing and retrieval vis
 
 <div class="row">
     <div class="col-sm mt-3 mt-md-0" style="text-align: center;">
-        {% include video.liquid path="https://www.youtube.com/embed/xnmf0HK2Gew" class="img-fluid rounded z-depth-1" width="100%" height="450px" %}
+        {% include video.liquid path="https://www.youtube.com/embed/xnmf0HK2Gew" class="img-fluid rounded z-depth-1" width="100%" height="550px" %}
     </div>
 </div>
 <div class="caption">
