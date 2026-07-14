@@ -544,7 +544,7 @@
                 
                 <div class="swiss-project-wrapper">
                     
-                    <a href="https://youtu.be/xnmf0HK2Gew" target="_blank" class="swiss-project-card" rel="external nofollow noopener">
+                    <a href="/projects/0-interactive-4d-point-cloud-retrieval/" class="swiss-project-card">
                     
                         <div class="swiss-project-image">
                             
@@ -572,7 +572,51 @@
                     </a>
                     <div class="swiss-project-preview">
                         <div class="swiss-preview-content">
-                            
+                            <p>This project implements an <strong>Interactive 4D (Dynamic) Point Cloud Retrieval System</strong> designed to index and search spatio-temporal 3D representations (dynamic point clouds over time) using natural language commands.</p>
+
+<p>The system leverages the <strong>CL4D (Contrastive Language–4D Pretraining)</strong> model to encode dynamic point clouds and text queries into a shared embedding space, allowing users to query complex 3D human actions and physical interactions.</p>
+
+<h2 id="-system-architecture">📐 System Architecture</h2>
+
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        
+
+<figure>
+  <picture>
+    <!-- Auto scaling with imagemagick -->
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      <source class="responsive-img-srcset" srcset="/assets/img/projects/interactive_4d_point_cloud_retrieval-480.webp 480w,/assets/img/projects/interactive_4d_point_cloud_retrieval-800.webp 800w,/assets/img/projects/interactive_4d_point_cloud_retrieval-1400.webp 1400w," sizes="95vw" type="image/webp"></source>
+    
+    <img src="/assets/img/projects/interactive_4d_point_cloud_retrieval.jpg" class="img-fluid rounded z-depth-1" width="100%" height="auto" title="Interactive 4D Point Cloud Retrieval System Overview" loading="eager" onerror="this.onerror=null; $('.responsive-img-srcset').remove();">
+  </picture>
+
+  
+</figure>
+
+    </div>
+</div>
+<div class="caption">
+    System architecture overview: Spatio-temporal sequences of action point clouds are encoded using the CL4D Encoder, stored in a Vector Database, and queried interactively via natural language commands mapped to text embeddings.
+</div>
+
+<h2 id="-demonstration-video">🎬 Demonstration Video</h2>
+
+<p>Below is the demonstration of the interactive query processing and retrieval visualization interface:</p>
+
+<div>
+<center>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/xnmf0HK2Gew?si=AW0CQfVwrT9yJsBC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe>
+</center> 
+</div>
+
+<div class="caption">
+    Interactive query retrieval visualization showing dynamic point cloud frames (e.g., drilling a hole) matched to a user command.
+</div>
 
                         </div>
                     </div>

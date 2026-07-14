@@ -36,11 +36,12 @@ The system leverages the **CL4D (Contrastive Language–4D Pretraining)** model 
 
 Below is the demonstration of the interactive query processing and retrieval visualization interface:
 
-<div class="row">
-    <div class="col-sm mt-3 mt-md-0" style="text-align: center;">
-        {% include video.liquid path="https://www.youtube.com/embed/xnmf0HK2Gew" class="img-fluid rounded z-depth-1" width="100%" height="550px" %}
-    </div>
+<div >
+<center>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/xnmf0HK2Gew?si=AW0CQfVwrT9yJsBC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</center> 
 </div>
+
 <div class="caption">
     Interactive query retrieval visualization showing dynamic point cloud frames (e.g., drilling a hole) matched to a user command.
 </div>
