@@ -73,18 +73,30 @@
                 </div>
 
                 <!-- Project Links -->
-                {% if page.github or page.website %}
+                {% if page.github or page.website or page.project_page or page.arxiv %}
                 <div class="swiss-hero-buttons" style="margin-top: 1.5rem; margin-bottom: 2rem;">
-                    {% if page.github %}
-                    <a href="{{ page.github }}" class="swiss-btn" target="_blank">
-                        <i class="fab fa-github"></i>
-                        <span>View Source</span>
+                    {% if page.project_page %}
+                    <a href="{{ page.project_page }}" class="swiss-btn swiss-btn-primary" target="_blank" rel="noopener">
+                        <i class="fas fa-globe"></i>
+                        <span>Project Page</span>
+                    </a>
+                    {% endif %}
+                    {% if page.arxiv %}
+                    <a href="{{ page.arxiv }}" class="swiss-btn" target="_blank">
+                        <i class="ai ai-arxiv"></i>
+                        <span>arXiv</span>
                     </a>
                     {% endif %}
                     {% if page.website %}
                     <a href="{{ page.website }}" class="swiss-btn" target="_blank">
                         <i class="fas fa-external-link-alt"></i>
                         <span>Live Demo</span>
+                    </a>
+                    {% endif %}
+                    {% if page.github %}
+                    <a href="{{ page.github }}" class="swiss-btn" target="_blank">
+                        <i class="fab fa-github"></i>
+                        <span>View Source</span>
                     </a>
                     {% endif %}
                 </div>
@@ -143,6 +155,9 @@
                     {% endif %}
                     {% if site.x_username %}
                     <a href="https://twitter.com/{{ site.x_username }}" target="_blank"><i class="fab fa-twitter"></i></a>
+                    {% endif %}
+                    {% if site.scholar_userid %}
+                    <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
                     {% endif %}
                     <a href="https://huggingface.co/SasikaA073" target="_blank"><i class="fas fa-robot"></i></a>
                 </div>

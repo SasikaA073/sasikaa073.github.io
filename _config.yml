@@ -11,7 +11,7 @@ description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Sasika Amarasinghe's website | Engineer | Researcher | Developer | Multimodal Learning | 3D Computer Vision | Embodied AI | Explainable AI 
 footer_text: "Inspired by <a href='https://github.com/alshedivat/al-folio'>alfolio</a>"
  
-keywords: sasika-amarasinghe, deep-learning, computational-photography, explainableAI, interpretableAI # add your own keywords or leave empty
+keywords: Sasika Amarasinghe, sasika-amarasinghe, 4D Vision, CL4D, Dynamic Point Clouds, 3D Computer Vision, Spatio-Temporal 3D Visual Grounding, deep-learning, computational-photography, explainableAI # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.jpg # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -57,8 +57,8 @@ max_width: 800px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
 og_image: # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
@@ -72,7 +72,7 @@ mastodon_username: # your mastodon instance+username in the format instance.tld/
 linkedin_username: sasika-amarasinghe # your LinkedIn user name
 telegram_username: # your Telegram user name
 huggingface_username: SasikaA073 # your Hugging Face user name
-scholar_userid:  # your Google Scholar ID
+scholar_userid: K_jw1YIAAAAJ # your Google Scholar ID
 semanticscholar_id: # your Semantic Scholar ID
 whatsapp_number: # your WhatsApp number (full phone number in international format. Omit any zeroes, brackets, or dashes when adding the phone number in international format.)
 orcid_id: # your ORCID ID
