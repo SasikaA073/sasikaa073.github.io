@@ -1,0 +1,8 @@
+# Organisations shown as hover cards in the bio, via {% include org_card.liquid key="..." %}
+rad:
+  name: Robotic Assistance Devices
+  tagline: An AITX company
+  url: https://radsecurity.com/
+  domain: radsecurity.com
+  logo: /assets/img/rad_logo_small.png
+  description: Builds autonomous security robots and AI-driven monitoring systems.

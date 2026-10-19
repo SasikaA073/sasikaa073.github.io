@@ -12,38 +12,41 @@ layout: swiss-base
                     <div class="swiss-hero-bio">
                         {{ content }}
                     </div>
-                    <div class="swiss-hero-buttons">
-                        {% if site.github_username %}
-                        <a href="https://github.com/{{ site.github_username }}" class="swiss-btn" target="_blank">
-                            <i class="fab fa-github"></i>
-                            <span>GitHub</span>
-                        </a>
-                        {% endif %}
-                        {% if site.linkedin_username %}
-                        <a href="https://linkedin.com/in/{{ site.linkedin_username }}" class="swiss-btn" target="_blank">
-                            <i class="fab fa-linkedin"></i>
-                            <span>LinkedIn</span>
-                        </a>
-                        {% endif %}
-                        {% if site.x_username %}
-                        <a href="https://twitter.com/{{ site.x_username }}" class="swiss-btn" target="_blank">
-                            <i class="fab fa-twitter"></i>
-                            <span>Twitter</span>
-                        </a>
-                        {% endif %}
-                        <a href="https://scholar.google.com/citations?user={{ site.scholar_userid | default: 'K_jw1YIAAAAJ' }}" class="swiss-btn" target="_blank">
-                            <i class="ai ai-google-scholar"></i>
-                            <span>Scholar</span>
-                        </a>
-
-                        <a href="https://huggingface.co/SasikaA073" class="swiss-btn" target="_blank">
-                            <img src="{{ '/assets/img/huggingface.png' | relative_url }}" alt="Hugging Face" class="swiss-hf-icon" style="height: 1.5em; width: auto; margin-right: 0.5em;">
-                            <span>Hugging Face</span>
-                        </a>
-                        <a href="{{ '/assets/pdf/Sasika_CV.pdf' | relative_url }}" class="swiss-btn" target="_blank">
-                            <i class="fas fa-file-pdf"></i>
-                            <span>CV</span>
-                        </a>
+                </div>
+                <div class="swiss-hero-profile">
+                    {% if page.profile.image %}
+                    <div class="swiss-profile-image">
+                        <img src="{{ '/assets/img/' | append: page.profile.image | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }} Portrait" loading="eager">
+                    </div>
+                    {% endif %}
+                    <div class="swiss-hero-contacts">
+                        <div class="swiss-contact-links">
+                            {% if site.github_username %}
+                            <a href="https://github.com/{{ site.github_username }}" class="swiss-btn swiss-btn-icon" target="_blank" title="GitHub" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            {% endif %}
+                            {% if site.linkedin_username %}
+                            <a href="https://linkedin.com/in/{{ site.linkedin_username }}" class="swiss-btn swiss-btn-icon" target="_blank" title="LinkedIn" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            {% endif %}
+                            {% if site.x_username %}
+                            <a href="https://twitter.com/{{ site.x_username }}" class="swiss-btn swiss-btn-icon" target="_blank" title="Twitter" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            {% endif %}
+                            <a href="https://scholar.google.com/citations?user={{ site.scholar_userid | default: 'K_jw1YIAAAAJ' }}" class="swiss-btn swiss-btn-icon" target="_blank" title="Google Scholar" aria-label="Google Scholar">
+                                <i class="ai ai-google-scholar"></i>
+                            </a>
+                            <a href="https://huggingface.co/SasikaA073" class="swiss-btn swiss-btn-icon" target="_blank" title="Hugging Face" aria-label="Hugging Face">
+                                <img src="{{ '/assets/img/huggingface.png' | relative_url }}" alt="" class="swiss-hf-icon" style="height: 1.25em; width: auto;">
+                            </a>
+                            <a href="{{ '/assets/pdf/Sasika_CV.pdf' | relative_url }}" class="swiss-btn" target="_blank">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>CV</span>
+                            </a>
+                        </div>
                         <div class="swiss-btn swiss-btn-primary swiss-email-group">
                             <i class="fas fa-envelope"></i>
                             <span class="swiss-email-text">{{ site.email }}</span>
@@ -59,14 +62,6 @@ layout: swiss-base
                         </div>
                     </div>
                 </div>
-                <div class="swiss-hero-profile">
-                    {% if page.profile.image %}
-                    <div class="swiss-profile-image">
-                        <img src="{{ '/assets/img/' | append: page.profile.image | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }} Portrait" loading="eager">
-                    </div>
-                    {% endif %}
-                    <div class="swiss-profile-label">Engineer / Researcher / Developer</div>
-                </div>
             </div>
         </section>
 
@@ -78,27 +73,31 @@ layout: swiss-base
                 <div class="swiss-affiliations-label">I have Worked / studied AT</div>
                 <div class="swiss-logos">
                     <a href="https://radsecurity.com/" target="_blank" rel="noopener">
-                        <img src="{{ '/assets/img/rad_logo_small.png' | relative_url }}" alt="Robotic Assistance Devices" style="height: 3.5rem;" loading="eager">
+                        <img src="{{ '/assets/img/rad_logo_small.png' | relative_url }}" alt="Robotic Assistance Devices" style="height: 2.75rem;" loading="eager">
+                    </a>
+                    <a href="https://www.a-star.edu.sg/ihpc" target="_blank" rel="noopener">
+                        <img src="{{ '/assets/img/logos/astar-light.png' | relative_url }}" alt="A*STAR" class="swiss-logo-light" style="height: 3rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/astar-dark.png' | relative_url }}" alt="A*STAR" class="swiss-logo-dark" style="height: 3rem;" loading="eager">
                     </a>
                     <a href="https://m3s.mit.edu/" target="_blank" rel="noopener">
-                        <img src="{{ '/assets/img/logos/m3s-light.svg' | relative_url }}" alt="M3S Lab" class="swiss-logo-light" style="height: 4rem;" loading="eager">
-                        <img src="{{ '/assets/img/logos/m3s-dark.svg' | relative_url }}" alt="M3S Lab" class="swiss-logo-dark" style="height: 4rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/m3s-light.svg' | relative_url }}" alt="M3S Lab" class="swiss-logo-light" style="height: 2.875rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/m3s-dark.svg' | relative_url }}" alt="M3S Lab" class="swiss-logo-dark" style="height: 2.875rem;" loading="eager">
                     </a>
                     <a href="https://computing.smu.edu.sg/" target="_blank" rel="noopener">
-                        <img src="{{ '/assets/img/logos/smu-light.png' | relative_url }}" alt="SMU" class="swiss-logo-light" style="height: 4rem;" loading="eager">
-                        <img src="{{ '/assets/img/logos/smu-dark.png' | relative_url }}" alt="SMU" class="swiss-logo-dark" style="height: 4rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/smu-light.png' | relative_url }}" alt="SMU" class="swiss-logo-light" style="height: 3.5rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/smu-dark.png' | relative_url }}" alt="SMU" class="swiss-logo-dark" style="height: 3.5rem;" loading="eager">
                     </a>
                     <a href="https://uom.lk/" target="_blank" rel="noopener">
-                        <img src="{{ '/assets/img/logos/uom-light.png' | relative_url }}" alt="University of Moratuwa" class="swiss-logo-light" style="height: 6rem;" loading="eager">
-                        <img src="{{ '/assets/img/logos/uom-dark.png' | relative_url }}" alt="University of Moratuwa" class="swiss-logo-dark" style="height: 6rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/uom-light.png' | relative_url }}" alt="University of Moratuwa" class="swiss-logo-light" style="height: 5.625rem; margin: 0 -1rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/uom-dark.png' | relative_url }}" alt="University of Moratuwa" class="swiss-logo-dark" style="height: 5.625rem; margin: 0 -1rem;" loading="eager">
                     </a>
                     <a href="https://ent.uom.lk/" target="_blank" rel="noopener">
-                        <img src="{{ '/assets/img/logos/entc-light.svg' | relative_url }}" alt="ENTC" class="swiss-logo-light" style="height: 2.5rem;" loading="eager">
-                        <img src="{{ '/assets/img/logos/entc-dark.svg' | relative_url }}" alt="ENTC" class="swiss-logo-dark" style="height: 2.5rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/entc-light.svg' | relative_url }}" alt="ENTC" class="swiss-logo-light" style="height: 2.875rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/entc-dark.svg' | relative_url }}" alt="ENTC" class="swiss-logo-dark" style="height: 2.875rem;" loading="eager">
                     </a>
                     <a href="https://edu.ieee.org/lk-uomsps/" target="_blank" rel="noopener">
-                        <img src="{{ '/assets/img/logos/sps-light.png' | relative_url }}" alt="IEEE SPS" class="swiss-logo-light" style="height: 4rem;" loading="eager">
-                        <img src="{{ '/assets/img/logos/sps-dark.png' | relative_url }}" alt="IEEE SPS" class="swiss-logo-dark" style="height: 4rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/sps-light.png' | relative_url }}" alt="IEEE SPS" class="swiss-logo-light" style="height: 3.875rem; margin: 0 -0.5rem 0 -0.75rem;" loading="eager">
+                        <img src="{{ '/assets/img/logos/sps-dark.png' | relative_url }}" alt="IEEE SPS" class="swiss-logo-dark" style="height: 3.875rem; margin: 0 -0.5rem 0 -0.75rem;" loading="eager">
                     </a>
                 </div>
             </div>
@@ -113,7 +112,7 @@ layout: swiss-base
                 <ol class="swiss-writing-list" style="list-style: decimal; margin-left: 1.25rem;">
                     <li class="swiss-writing-item" style="margin-bottom: 0rem; padding-left: 0.5rem;">
                         <h3 class="swiss-writing-title" style="margin-bottom: 0.5rem; line-height: 1.4; font-size: 1.125rem;">
-                            <a href="https://4d-vision-uom.github.io/" target="_blank" style="text-decoration: none; color: inherit;">CL4D: Contrastive Language–4D Pretraining for Zero-Shot Action-to-Text Retrieval and 4D Large Language Models</a>
+                            <a href="https://4d-vision-uom.github.io/" target="_blank" style="text-decoration: none; color: inherit;">CL4D: Contrastive Language–4D Pretraining for Vision-Language Reasoning in Dynamic Scenes</a>
                         </h3>
                         <div style="font-size: 0.95rem; margin-bottom: 0.25rem; color: var(--swiss-muted);">
                             Kumal Hewagamage*, Isuranga Udaravi Bandara Senavirathne*, <strong>Sasika Amarasinghe</strong>*, Hasitha Gallella*, Dulanga Weerakoon, Vigneshwaran Subbaraju, Ranga Rodrigo <span style="font-size: 0.8rem; opacity: 0.8;">(* equal contribution)</span>

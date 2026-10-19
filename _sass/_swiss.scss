@@ -424,11 +424,204 @@ html[data-theme="dark"] .swiss-theme-toggle {
     }
 }
 
+// Hover card for organisation links in the bio (_includes/org_card.liquid)
+.swiss-org {
+    position: relative;
+}
+
+.swiss-org-card {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: 0;
+    z-index: 50;
+    width: 21rem;
+    max-width: calc(100vw - 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1.125rem;
+    background: var(--swiss-bg);
+    border: 1px solid var(--swiss-border-hover);
+    border-top: 3px solid var(--swiss-primary);
+    box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.35);
+    font-family: $font-sans;
+    font-size: 0.875rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.55;
+    text-align: left;
+    white-space: normal;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
+
+    // Invisible bridge over the gap so the card stays open while the pointer moves onto it
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        height: calc(0.75rem + 3px);
+    }
+
+    .swiss-org:hover &,
+    .swiss-org:focus-within & {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition: opacity 0.18s ease 0.1s, transform 0.18s ease 0.1s, visibility 0s linear 0.1s;
+    }
+
+    // Touch devices have no hover, and narrow screens have no room; the link just opens the site
+    @media (hover: none), (max-width: 767px) {
+        display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transform: none;
+    }
+}
+
+.swiss-org-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+.swiss-org-card-logo {
+    flex: none;
+    width: 3.25rem;
+    height: 3.25rem;
+    display: grid;
+    place-items: center;
+    background: #fff; // logos are drawn for a light background, in both themes
+    border: 1px solid var(--swiss-border);
+
+    img {
+        width: 82%;
+        height: auto;
+    }
+}
+
+.swiss-org-card-name {
+    display: block;
+    font-family: $font-display;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--swiss-text);
+}
+
+.swiss-org-card-tagline {
+    display: block;
+    margin-top: 0.25rem;
+    font-family: monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--swiss-muted);
+}
+
+.swiss-org-card-desc {
+    display: block;
+    color: var(--swiss-muted);
+}
+
+.swiss-org-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--swiss-border);
+    font-family: monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--swiss-primary);
+
+    i {
+        font-size: 0.625rem;
+    }
+}
+
+// Button row used on project pages
 .swiss-hero-buttons {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
     margin-top: 3rem;
+}
+
+// Contact block under the photo, same width as the photo
+.swiss-hero-contacts {
+    width: 100%;
+    max-width: 20rem;
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .swiss-btn {
+        height: 2.75rem;
+        padding: 0 1rem !important;
+        gap: 0.5rem;
+        justify-content: center;
+        border-width: 1.5px !important;
+    }
+
+    .swiss-email-group {
+        border: none !important; // solid fill, no outline (dark mode used to draw a white one)
+        justify-content: flex-start;
+        gap: 0.625rem;
+        padding-left: 0.875rem !important;
+        padding-right: 0.25rem !important;
+    }
+
+    .swiss-email-text {
+        flex: 1;
+        min-width: 0;
+        margin-right: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 0.8125rem;
+    }
+
+    .swiss-email-separator {
+        margin: 0;
+    }
+}
+
+// Five icon squares plus a wider CV button, filling the photo width exactly
+.swiss-contact-links {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr) 1.6fr;
+    gap: 0.5rem;
+
+    .swiss-btn {
+        min-width: 0;
+        padding: 0 !important;
+    }
+
+    // Links are borderless until hovered or focused; the transparent border keeps the size fixed
+    .swiss-btn {
+        border-color: transparent !important;
+
+        html[data-theme="dark"] & {
+            border-color: transparent !important;
+        }
+
+        &:hover,
+        &:focus-visible {
+            border-color: var(--swiss-text) !important;
+
+            html[data-theme="dark"] & {
+                border-color: white !important;
+            }
+        }
+    }
 }
 
 .swiss-btn {
@@ -550,22 +743,6 @@ html[data-theme="dark"] .swiss-theme-toggle {
     }
 }
 
-.swiss-profile-label {
-    margin-top: 1rem;
-    font-family: monospace;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--swiss-muted);
-    text-align: center;
-
-    @media (min-width: 1024px) {
-        text-align: center;
-        width: 100%;
-        max-width: 20rem;
-    }
-}
-
 // ============================================
 // DIVIDERS
 // ============================================
@@ -586,16 +763,11 @@ html[data-theme="dark"] .swiss-theme-toggle {
     margin-bottom: 0;
 }
 
+// Label sits above the logos so the whole row of logos fits on one line
 .swiss-affiliations-grid {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-
-    @media (min-width: 1024px) {
-        flex-direction: row;
-        align-items: center; // Vertically center label with logos
-        justify-content: space-between; // Push label left, logos right
-    }
+    gap: 1.5rem;
 }
 
 .swiss-affiliations-label {
@@ -622,10 +794,7 @@ html[data-theme="dark"] .swiss-theme-toggle {
     transition: all 0.5s;
 
     @media (min-width: 1024px) {
-        justify-content: flex-end; // Push logos to the right on desktop
-        width: auto;
-        flex: 1; // Take remaining space
-        gap: 2.5rem; // Slightly more space on desktop
+        flex-wrap: nowrap; // Spread across the full width on one line
     }
 
     &:hover {

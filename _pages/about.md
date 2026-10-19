@@ -19,8 +19,9 @@ other_content: false
 visualizations: true # show the visualization tools that I have built
 ---
 
-AI Research Engineer at [Robotic Assistance Devices (RAD)](https://radsecurity.com/), which builds autonomous security robots and AI-driven monitoring systems.
+AI Research Engineer at {% include org_card.liquid key="rad" text="Robotic Assistance Devices (RAD)" %}. Studied Electronic & Telecommunication Engineering at the [University of Moratuwa](https://uom.lk), Sri Lanka's premier engineering faculty.
 
-I graduated from the [University of Moratuwa, Sri Lanka](https://uom.lk) in 2026 with a B.Sc. in Electronic & Telecommunication Engineering (First Class Honours). Before RAD, I was a research intern at A*STAR IHPC, working on language-based 4D visual grounding on dynamic point clouds with [Dr. Vigneshwaran Subbaraju](https://scholar.google.com.sg/citations?user=a-XmypoAAAAJ&hl=en) and [Dr. Ranga Rodrigo](https://scholar.google.com/citations?user=YaEJbvYAAAAJ&hl=en). Part of that work became [CL4D](https://4d-vision-uom.github.io/), accepted at ECCV 2026. Before that, I interned at Singapore Management University / SMART, where I worked on transferring knowledge from large vision-language models into compact ones.
+Previously a research intern at A*STAR IHPC, working on 4D visual reasoning ([CL4D](https://4d-vision-uom.github.io/), ECCV 2026).<br>
+Before that, interned at SMU / SMART on distilling large vision-language models into compact ones.
 
-I'm mostly interested in *Computer Vision*, *Multimodal Learning*, and *Embodied AI*.
+Passionate about *Computer Vision*, *Multimodal Learning*, and *Embodied AI*.
