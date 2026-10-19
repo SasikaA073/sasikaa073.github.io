@@ -225,6 +225,16 @@ exclude:
   - package-lock.json
   - purgecss.config.js
   - docs
+  - README.md
+  - TODO.md
+  - docker-compose-slim.yml
+  - fix_remaining_mixed_decls.rb
+  - fix_swiss_logos.rb
+  - generate_icons.py
+  - update_projects.py
+  - reference_post_templates
+  - reports
+  - stitch_swiss_design_portfolio_landing_page_v1*
 
   - vendor
   - my_projects
