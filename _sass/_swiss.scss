@@ -602,27 +602,6 @@ html[data-theme="dark"] .swiss-theme-toggle {
         justify-content: center;
         border-width: 1.5px !important;
     }
-
-    .swiss-email-group {
-        border: none !important; // solid fill, no outline (dark mode used to draw a white one)
-        justify-content: flex-start;
-        gap: 0.625rem;
-        padding-left: 0.875rem !important;
-        padding-right: 0.25rem !important;
-    }
-
-    .swiss-email-text {
-        flex: 1;
-        min-width: 0;
-        margin-right: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        font-size: 0.8125rem;
-    }
-
-    .swiss-email-separator {
-        margin: 0;
-    }
 }
 
 // Five icon squares plus a wider CV button, filling the photo width exactly
