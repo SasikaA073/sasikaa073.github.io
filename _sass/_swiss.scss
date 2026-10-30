@@ -513,6 +513,11 @@ html[data-theme="dark"] .swiss-theme-toggle {
 }
 
 // Fixed height, width follows the logo so wide wordmarks stay legible
+.swiss-org-card-logos {
+    display: flex;
+    gap: 0.5rem;
+}
+
 .swiss-org-card-logo {
     flex: none;
     height: 3.25rem;

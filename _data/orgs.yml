@@ -9,10 +9,12 @@ rad:
 
 uom:
   name: University of Moratuwa
-  tagline: Sri Lanka
+  tagline: Dept. of Electronic & Telecommunication Engineering
   url: https://ent.uom.lk/
   domain: ent.uom.lk
-  logo: /assets/img/logos/uom-light.png
+  logos:
+    - /assets/img/logos/uom-light.png
+    - /assets/img/logos/entc-light.svg
   description: Sri Lanka's leading technological university, home to the country's premier engineering faculty.
 
 astar:
@@ -21,7 +23,7 @@ astar:
   url: https://www.a-star.edu.sg/ihpc
   domain: a-star.edu.sg/ihpc
   logo: /assets/img/logos/astar-light.png
-  description: A*STAR's research institute for computational modelling, simulation and AI.
+  description: Singapore's lead public sector research and development (R&D) agency.
 
 smu:
   name: Singapore Management University
@@ -29,7 +31,6 @@ smu:
   url: https://computing.smu.edu.sg/
   domain: computing.smu.edu.sg
   logo: /assets/img/logos/smu-light.png
-  description: Singapore university whose computing school works on AI, data and systems research.
 
 smart:
   name: Singapore-MIT Alliance for Research and Technology
@@ -37,4 +38,4 @@ smart:
   url: https://m3s.mit.edu/
   domain: m3s.mit.edu
   logo: /assets/img/logos/m3s-light.svg
-  description: MIT's research centre in Singapore. The M3S group studies how people, AI and robots work together.
+  description: MIT's research centre in Singapore.
