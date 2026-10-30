@@ -19,9 +19,10 @@ other_content: false
 visualizations: true # show the visualization tools that I have built
 ---
 
-AI Research Engineer at {% include org_card.liquid key="rad" text="Robotic Assistance Devices (RAD)" %}. Studied Electronic & Telecommunication Engineering at the [University of Moratuwa](https://uom.lk), Sri Lanka's premier engineering faculty.
+AI Research Engineer at {% include org_card.liquid key="rad" text="Robotic Assistance Devices (RAD)" %}.<br>
+Studied Electronic & Telecommunication Engineering at the {% include org_card.liquid key="uom" text="University of Moratuwa" %}, home to Sri Lanka's premier engineering faculty.
 
-Previously a research intern at A*STAR IHPC, working on 4D visual reasoning ([CL4D](https://4d-vision-uom.github.io/), ECCV 2026).<br>
-Before that, interned at SMU / SMART on distilling large vision-language models into compact ones.
+Previously a research intern at {% include org_card.liquid key="astar" text="A*STAR IHPC" %}, working on 4D visual reasoning ([CL4D](https://4d-vision-uom.github.io/), ECCV 2026).<br>
+Before that, interned at {% include org_card.liquid key="smu" text="SMU" %} / {% include org_card.liquid key="smart" text="SMART M3S" %} on distilling large vision-language models into compact ones.
 
-Passionate about *Computer Vision*, *Multimodal Learning*, and *Embodied AI*.
+Passionate about *Computer Vision*, *Multimodal Learning*, *Autonomous Systems*, and *Physical AI*.

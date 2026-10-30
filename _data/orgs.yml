@@ -6,3 +6,35 @@ rad:
   domain: radsecurity.com
   logo: /assets/img/rad_logo_small.png
   description: Builds autonomous security robots and AI-driven monitoring systems.
+
+uom:
+  name: University of Moratuwa
+  tagline: Sri Lanka
+  url: https://ent.uom.lk/
+  domain: ent.uom.lk
+  logo: /assets/img/logos/uom-light.png
+  description: Sri Lanka's leading technological university, home to the country's premier engineering faculty.
+
+astar:
+  name: A*STAR Institute of High Performance Computing
+  tagline: Singapore
+  url: https://www.a-star.edu.sg/ihpc
+  domain: a-star.edu.sg/ihpc
+  logo: /assets/img/logos/astar-light.png
+  description: A*STAR's research institute for computational modelling, simulation and AI.
+
+smu:
+  name: Singapore Management University
+  tagline: School of Computing and Information Systems
+  url: https://computing.smu.edu.sg/
+  domain: computing.smu.edu.sg
+  logo: /assets/img/logos/smu-light.png
+  description: Singapore university whose computing school works on AI, data and systems research.
+
+smart:
+  name: Singapore-MIT Alliance for Research and Technology
+  tagline: M3S · Mens, Manus and Machina
+  url: https://m3s.mit.edu/
+  domain: m3s.mit.edu
+  logo: /assets/img/logos/m3s-light.svg
+  description: MIT's research centre in Singapore. The M3S group studies how people, AI and robots work together.

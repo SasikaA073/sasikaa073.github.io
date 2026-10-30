@@ -429,6 +429,24 @@ html[data-theme="dark"] .swiss-theme-toggle {
     position: relative;
 }
 
+// Organisation names read as tinted chips, not as underlined red links
+.swiss-hero-bio .swiss-org > a {
+    color: var(--swiss-text);
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.05em 0.35em;
+    background: color-mix(in srgb, var(--swiss-primary) 10%, transparent);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone; // keeps padding on both halves when a name wraps
+    transition: background 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+        text-decoration: none;
+        background: color-mix(in srgb, var(--swiss-primary) 20%, transparent);
+    }
+}
+
 .swiss-org-card {
     position: absolute;
     top: calc(100% + 0.75rem);
@@ -486,24 +504,32 @@ html[data-theme="dark"] .swiss-theme-toggle {
     }
 }
 
+// Logo on its own row, name and tagline below at full card width
 .swiss-org-card-head {
     display: flex;
-    align-items: center;
-    gap: 0.875rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
 }
 
+// Fixed height, width follows the logo so wide wordmarks stay legible
 .swiss-org-card-logo {
     flex: none;
-    width: 3.25rem;
     height: 3.25rem;
-    display: grid;
-    place-items: center;
+    min-width: 3.25rem;
+    max-width: 7.5rem;
+    padding: 0.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: #fff; // logos are drawn for a light background, in both themes
     border: 1px solid var(--swiss-border);
 
     img {
-        width: 82%;
-        height: auto;
+        height: 100%;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
     }
 }
 
