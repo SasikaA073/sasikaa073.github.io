@@ -1,4 +1,5 @@
-# Organisations shown as hover cards in the bio, via {% include org_card.liquid key="..." %}
+# Organisations shown as hover cards in the bio, via {% include org_card.liquid key="..." %},
+# and as logos in the Experience timeline (mark / mark_dark)
 rad:
   name: Robotic Assistance Devices
   tagline: An AITX company
@@ -6,6 +7,9 @@ rad:
   domain: radsecurity.com
   logo: /assets/img/rad_logo_small.png
   description: Builds autonomous security robots and AI-driven monitoring systems.
+  mark: /assets/img/rad_logo_small.png # Experience timeline, light theme
+  mark_dark: /assets/img/rad_logo_small.png
+  mark_style: "height: 2.75rem;" # same as the logo bar
 
 uom:
   name: University of Moratuwa
@@ -16,6 +20,9 @@ uom:
     - /assets/img/logos/uom-light.png
     - /assets/img/logos/entc-light.svg
   description: Sri Lanka's leading technological university, home to the country's premier engineering faculty.
+  mark: /assets/img/logos/uom-light.png # Experience timeline, light theme
+  mark_dark: /assets/img/logos/uom-dark.png
+  mark_style: "height: 5.625rem; margin: -1.5rem -1rem -1.5rem 0;" # same as the logo bar
 
 astar:
   name: A*STAR Institute of High Performance Computing
@@ -24,6 +31,9 @@ astar:
   domain: a-star.edu.sg/ihpc
   logo: /assets/img/logos/astar-light.png
   description: Singapore's lead public sector research and development (R&D) agency.
+  mark: /assets/img/logos/astar-light.png # Experience timeline, light theme
+  mark_dark: /assets/img/logos/astar-dark.png
+  mark_style: "height: 3rem;" # same as the logo bar
 
 smu:
   name: Singapore Management University
@@ -31,6 +41,9 @@ smu:
   url: https://computing.smu.edu.sg/
   domain: computing.smu.edu.sg
   logo: /assets/img/logos/smu-light.png
+  mark: /assets/img/logos/smu-light.png # Experience timeline, light theme
+  mark_dark: /assets/img/logos/smu-dark.png
+  mark_style: "height: 3.5rem;" # same as the logo bar
 
 smart:
   name: Singapore-MIT Alliance for Research and Technology
@@ -39,3 +52,16 @@ smart:
   domain: m3s.mit.edu
   logo: /assets/img/logos/m3s-light.svg
   description: MIT's research centre in Singapore.
+  mark: /assets/img/logos/m3s-light.svg # Experience timeline, light theme
+  mark_dark: /assets/img/logos/m3s-dark.svg
+  mark_style: "height: 2.875rem;" # same as the logo bar
+
+sps:
+  name: IEEE Signal Processing Society Student Branch Chapter
+  tagline: University of Moratuwa
+  url: https://signalprocessingsociety.org/
+  domain: signalprocessingsociety.org
+  logo: /assets/img/logos/sps-light.png
+  mark: /assets/img/logos/sps-light.png # Experience timeline, light theme
+  mark_dark: /assets/img/logos/sps-dark.png
+  mark_style: "height: 3.875rem; margin: -0.5rem 0 -0.5rem 0;" # same as the logo bar

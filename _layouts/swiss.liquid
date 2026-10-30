@@ -56,6 +56,11 @@ layout: swiss-base
                                 </a>
                             </div>
                         </div>
+                        <a href="{{ '/assets/pdf/Sasika_CV.pdf' | relative_url }}" class="swiss-email-group swiss-cv-row" target="_blank" rel="noopener">
+                            <i class="fas fa-file-pdf"></i>
+                            <span class="swiss-email-text">Curriculum Vitae</span>
+                            <span class="swiss-action-btn" aria-hidden="true"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -117,6 +122,10 @@ layout: swiss-base
                             <a href="https://eccv.ecva.net/Conferences/2026" target="_blank" style="text-decoration: none; color: inherit;">ECCV 2026</a>
                         </div>
                     </li>
+                    <li class="swiss-writing-item" style="margin-top: 1.5rem; margin-bottom: 0rem; padding-left: 0.5rem;">
+                        <h3 class="swiss-writing-title" style="margin-bottom: 0.5rem; line-height: 1.4; font-size: 1.125rem;">FreqPAC: Frequency-based Attention Adaptation in VLMs</h3>
+                        <div style="font-size: 0.875rem; color: var(--swiss-muted); font-style: italic;">Under review</div>
+                    </li>
                 </ol>
             </div>
         </section>
@@ -144,41 +153,23 @@ layout: swiss-base
         <section class="swiss-section" id="experience">
             <div class="swiss-section-grid">
                 <h2 class="swiss-section-title">Experience</h2>
+                <div>
+                {% assign roles = site.news | where_exp: 'item', 'item.award != true' | where_exp: 'item', 'item.kind != "service"' | sort: 'date' | reverse %}
                 <div class="swiss-timeline">
-                    {% assign news = site.news | where_exp: 'item', 'item.award != true' | sort: 'date' | reverse %}
-                    {% for item in news %}
-                    <div class="swiss-timeline-item {% if forloop.first %}swiss-current{% endif %}">
-                        <div class="swiss-timeline-header">
-                            <h3 class="swiss-timeline-title">
-                                {% if item.dedicated %}
-                                <a href="{{ item.url | relative_url }}" style="text-decoration: none; color: inherit;">
-                                    {{ item.position }} <i class="fas fa-arrow-right" style="font-size: 0.8em; margin-left: 0.5rem; opacity: 0.7;"></i>
-                                </a>
-                                {% else %}
-                                {{ item.position | default: item.title }}
-                                {% endif %}
-                            </h3>
-                            <span class="swiss-timeline-date">{% if item.duration %}{{ item.duration }}{% else %}{{ item.date | date: "%b %Y" }}{% endif %}</span>
-                        </div>
-                        <h4 class="swiss-timeline-org">{{ item.location }}</h4>
-                        {% if item.advisor_section %}
-                        <div class="swiss-advisor-info">
-                            {{ item.advisor_section }}
-                        </div>
-                        {% endif %}
-                        {% if item.work %}
-                        <ul class="swiss-timeline-list">
-                            {% for work_item in item.work %}
-                            <li>{{ work_item | markdownify | remove: '<p>' | remove: '</p>' }}</li>
-                            {% endfor %}
-                        </ul>
-                        {% elsif item.dedicated != true %}
-                        <div class="swiss-timeline-content" style="color: var(--swiss-muted); line-height: 1.6;">
-                            {{ item.content }}
-                        </div>
-                        {% endif %}
-                    </div>
+                    {% for item in roles %}
+                    {% include exp_item.liquid item=item current=forloop.first %}
                     {% endfor %}
+                </div>
+
+                {% assign service = site.news | where: 'kind', 'service' | sort: 'date' | reverse %}
+                {% if service.size > 0 %}
+                <h3 class="swiss-exp-subhead">Service</h3>
+                <div class="swiss-timeline">
+                    {% for item in service %}
+                    {% include exp_item.liquid item=item %}
+                    {% endfor %}
+                </div>
+                {% endif %}
                 </div>
             </div>
         </section>

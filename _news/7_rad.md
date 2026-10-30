@@ -9,4 +9,7 @@ work:
   - "Working on AI research for RAD's autonomous security products."
 
 dedicated: false
+org: rad
+org_name: "Robotic Assistance Devices (RAD)"
+place: Remote
 ---

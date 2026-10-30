@@ -2,7 +2,7 @@
 // EMAIL ROW COMPONENT
 // ============================================
 
-// Quiet row between hairlines: red envelope, plain address, icon actions.
+// Quiet row between hairlines: icon and text in the text colour like the social icons, muted actions.
 // Hover tints match the org chips in the bio.
 .swiss-email-group {
     display: flex;
@@ -15,7 +15,7 @@
     color: var(--swiss-text);
 
     > i {
-        color: var(--swiss-primary);
+        color: var(--swiss-text); // matches the social icons above
         font-size: 0.875rem;
     }
 }
@@ -69,5 +69,23 @@
     i {
         font-size: 0.875rem;
         margin: 0 !important;
+    }
+}
+
+// CV row: same look as the email row, sharing its bottom hairline
+a.swiss-cv-row {
+    margin-top: -0.5rem; // cancels the contact stack gap so the rows share a line
+    border-top: none;
+    color: var(--swiss-text); // not the red default link colour
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        text-decoration: none;
+
+        .swiss-email-text,
+        .swiss-action-btn {
+            color: var(--swiss-primary);
+        }
     }
 }

@@ -225,21 +225,6 @@ body.swiss-page {
     }
 }
 
-// CV link in the nav, set apart in the accent colour
-.swiss-nav a.swiss-nav-cv {
-    color: var(--swiss-primary);
-
-    i {
-        font-size: 0.625em;
-        margin-left: 0.25em;
-        vertical-align: 0.1em;
-    }
-
-    &:hover {
-        color: var(--swiss-text);
-    }
-}
-
 .swiss-mobile-toggle {
     display: flex;
     align-items: center;
@@ -1002,6 +987,96 @@ html[data-theme="dark"] .swiss-theme-toggle {
     font-family: monospace;
     font-size: 0.875rem;
     font-weight: 500;
+    color: var(--swiss-muted);
+}
+
+// Experience: organisation (with logo) leads, role and details on one muted line
+.swiss-exp-org {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    min-width: 0;
+}
+
+// Logos sit left of the timeline line on wide screens, inline before the name otherwise
+.swiss-exp-logos {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.625rem;
+
+    @media (min-width: 1024px) {
+        position: absolute;
+        top: 0;
+        right: calc(100% + 3.75rem); // clears the timeline line and its marker
+    }
+
+    @media (max-width: 1023px) {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.swiss-exp-logo {
+    display: block;
+    height: 2.25rem; // per-logo heights come from mark_style in _data/orgs.yml
+    width: auto;
+    max-width: none;
+
+    &.swiss-logo-dark {
+        display: none;
+    }
+
+    html[data-theme="dark"] & {
+        &.swiss-logo-light {
+            display: none;
+        }
+
+        &.swiss-logo-dark {
+            display: block;
+        }
+    }
+}
+
+#experience .swiss-timeline-header {
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+}
+
+#experience .swiss-timeline-date {
+    flex: none;
+    white-space: nowrap;
+}
+
+.swiss-exp-meta {
+    margin: 0.5rem 0 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--swiss-muted);
+
+    a {
+        color: inherit;
+        text-decoration: underline dotted;
+        text-underline-offset: 3px;
+
+        &:hover {
+            color: var(--swiss-primary);
+        }
+    }
+}
+
+.swiss-exp-role {
+    color: var(--swiss-text);
+    font-weight: 500;
+}
+
+.swiss-exp-subhead {
+    margin: 1rem 0 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--swiss-muted);
 }
 

@@ -1,0 +1,31 @@
+{%- comment -%}
+  One Experience timeline entry: logos left of the line, organisation, role line, bullets.
+  Usage: {% include exp_item.liquid item=item current=forloop.first %}
+{%- endcomment -%}
+{%- assign item = include.item -%}
+<div class="swiss-timeline-item {% if include.current %}swiss-current{% endif %}">
+    <div class="swiss-timeline-header">
+        <div class="swiss-exp-org">
+            {% if item.org %}
+            <span class="swiss-exp-logos">
+                {% for key in item.org %}{% assign org = site.data.orgs[key] %}
+                <img src="{{ org.mark | relative_url }}" alt="{{ org.name }}" class="swiss-exp-logo swiss-logo-light"{% if org.mark_style %} style="{{ org.mark_style }}"{% endif %} loading="lazy">
+                <img src="{{ org.mark_dark | relative_url }}" alt="{{ org.name }}" class="swiss-exp-logo swiss-logo-dark"{% if org.mark_style %} style="{{ org.mark_style }}"{% endif %} loading="lazy">
+                {% endfor %}
+            </span>
+            {% endif %}
+            <h3 class="swiss-timeline-title">{{ item.org_name | default: item.location }}</h3>
+        </div>
+        <span class="swiss-timeline-date">{% if item.duration %}{{ item.duration }}{% else %}{{ item.date | date: "%b %Y" }}{% endif %}</span>
+    </div>
+    <p class="swiss-exp-meta">
+        <span class="swiss-exp-role">{{ item.position }}</span>{% if item.place %} · {{ item.place }}{% endif %}{% if item.advisor_section %} · {{ item.advisor_section }}{% endif %}
+    </p>
+    {% if item.work %}
+    <ul class="swiss-timeline-list">
+        {% for work_item in item.work %}
+        <li>{{ work_item | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
