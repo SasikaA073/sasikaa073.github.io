@@ -1,0 +1,18 @@
+# Short dated updates and awards for the News section on the home page, newest first.
+# Markdown is allowed in text.
+- date: Sep 2026
+  text: 🇸🇪 Attended [ECCV 2026](https://eccv.ecva.net/Conferences/2026) in Malmö, Sweden, in person for [CL4D](https://4d-vision-uom.github.io/).
+- date: Aug 2026
+  text: 💼 Joined Robotic Assistance Devices (RAD) as an AI Research Engineer.
+- date: Jun 2026
+  text: 🎓 Graduated from the University of Moratuwa (B.Sc. Eng., Electronic & Telecommunication Engineering) with First Class Honours.
+- date: Jul 2025
+  text: 🇸🇬 Joined the A*STAR Institute of High Performance Computing (IHPC) as a remote Research Intern.
+- date: Dec 2024
+  text: 🇸🇬 Joined Singapore Management University & M3S, SMART Lab as a Research Intern.
+- date: Nov 2024
+  text: "🏅 Honourable mention at the [IEEE ComSoc Student Competition 2024](https://www.comsoc.org/membership/ieee-comsoc-student-competition/winners) for *LOTEN and LOTUDP*, secure real-time communication for IoT devices ([more](/news/3_comsoc_student/))."
+- date: Sep 2024
+  text: "🏆 Won the Spark Challenge 2024 at UoM with team EcoNova's agri-voltaic solar project, with a 600,000 LKR grant for the pilot ([more](/news/2_spark/))."
+- date: Aug 2024
+  text: 🥇 Won ComFix 2024 (IEEE ComSoc UoM) with team QSentinel's IoT security suite.

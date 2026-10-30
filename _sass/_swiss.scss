@@ -445,9 +445,30 @@ html[data-theme="dark"] .swiss-theme-toggle {
 }
 
 // Organisation names read as tinted chips, not as underlined red links
+.swiss-hero-bio strong {
+    font-weight: 500;
+    color: var(--swiss-text);
+}
+
+// Links within the site (e.g. photography): quiet dotted underline, red on hover
+.swiss-hero-bio a.swiss-bio-internal {
+    color: inherit;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--swiss-primary);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--swiss-primary);
+        text-decoration-style: solid;
+    }
+}
+
 .swiss-hero-bio .swiss-org > a {
     color: var(--swiss-text);
-    font-weight: 500;
+    font-weight: inherit;
     text-decoration: none;
     padding: 0.05em 0.35em;
     background: color-mix(in srgb, var(--swiss-primary) 10%, transparent);
@@ -865,6 +886,11 @@ html[data-theme="dark"] .swiss-theme-toggle {
 
 .swiss-section {
     margin-bottom: 4rem;
+
+    // Let the divider's own margin set the gap so space above and below it matches
+    &:has(+ .swiss-divider) {
+        margin-bottom: 0;
+    }
 }
 
 .swiss-section-grid {
@@ -979,6 +1005,47 @@ html[data-theme="dark"] .swiss-theme-toggle {
     color: var(--swiss-muted);
 }
 
+// News: date column plus one-line updates, newest first
+.swiss-news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.swiss-news-item {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1.5rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--swiss-border);
+    line-height: 1.6;
+
+    &:first-child {
+        padding-top: 0;
+    }
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    @media (max-width: 767px) {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+}
+
+.swiss-news-date {
+    font-family: monospace;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--swiss-muted);
+    padding-top: 0.125rem;
+}
+
+.swiss-news-text a {
+    color: var(--swiss-primary);
+}
+
 .swiss-timeline-org {
     font-size: 1.125rem;
     font-weight: 500;
@@ -1035,8 +1102,18 @@ html[data-theme="dark"] .swiss-theme-toggle {
         display: block;
         text-decoration: none;
 
-        &:hover // Publication titles: plain until hovered, then red and underlined
-.swiss-pub-link {
+        &:hover .swiss-writing-title {
+            color: var(--swiss-primary);
+        }
+
+        &:hover .swiss-arrow {
+            opacity: 1;
+        }
+    }
+}
+
+// Publication titles: plain until hovered, then red and underlined
+.swiss-writing-title a.swiss-pub-link {
     color: inherit;
     text-decoration: none;
     text-underline-offset: 0.2em;
@@ -1047,16 +1124,6 @@ html[data-theme="dark"] .swiss-theme-toggle {
         color: var(--swiss-primary);
         text-decoration: underline;
         text-decoration-thickness: 1px;
-    }
-}
-
-.swiss-writing-title {
-            color: var(--swiss-primary);
-        }
-
-        &:hover .swiss-arrow {
-            opacity: 1;
-        }
     }
 }
 

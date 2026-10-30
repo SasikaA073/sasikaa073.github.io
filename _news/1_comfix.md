@@ -2,6 +2,7 @@
 layout: swiss-news
 date: 2024-08-17 01:30:00-0400
 related_posts: false
+award: true # listed under News, not Experience
 duration: "Aug 2024"
 position: "Winner - Team QSentinel"
 location: "ComFix 2024, IEEE ComSoc UoM"

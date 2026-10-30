@@ -25,4 +25,5 @@ Studied Electronic & Telecommunication Engineering at the {% include org_card.li
 Previously a research intern at {% include org_card.liquid key="astar" text="A*STAR IHPC" %}, working on 4D visual reasoning ([CL4D](https://4d-vision-uom.github.io/), ECCV 2026).<br>
 Before that, interned at {% include org_card.liquid key="smu" text="SMU" %} / {% include org_card.liquid key="smart" text="SMART M3S" %} on vision-language model sensing for embodied AI applications.
 
-Passionate about *Computer Vision*, *Multimodal Learning*, *Autonomous Systems*, and *Physical AI*.
+Passionate about **Computer Vision**, **Multimodal Learning**, **Autonomous Systems**, and **Physical AI**.<br>
+Outside work, I love [photography](/photography/){: .swiss-bio-internal}, music, hiking and the gym.

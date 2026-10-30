@@ -123,12 +123,29 @@ layout: swiss-base
 
         <hr class="swiss-divider">
 
+        <!-- News Section -->
+        <section class="swiss-section" id="news">
+            <div class="swiss-section-grid">
+                <h2 class="swiss-section-title">News</h2>
+                <ul class="swiss-news-list">
+                    {% for item in site.data.news %}
+                    <li class="swiss-news-item">
+                        <span class="swiss-news-date">{{ item.date }}</span>
+                        <span class="swiss-news-text">{{ item.text | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+
+        <hr class="swiss-divider">
+
         <!-- Experience Section -->
         <section class="swiss-section" id="experience">
             <div class="swiss-section-grid">
-                <h2 class="swiss-section-title">Experience & Updates</h2>
+                <h2 class="swiss-section-title">Experience</h2>
                 <div class="swiss-timeline">
-                    {% assign news = site.news | sort: 'date' | reverse %}
+                    {% assign news = site.news | where_exp: 'item', 'item.award != true' | sort: 'date' | reverse %}
                     {% for item in news %}
                     <div class="swiss-timeline-item {% if forloop.first %}swiss-current{% endif %}">
                         <div class="swiss-timeline-header">

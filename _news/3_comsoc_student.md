@@ -2,6 +2,7 @@
 layout: swiss-news
 date: 2024-11-10 01:26:00+0530
 related_posts: false
+award: true # listed under News, not Experience
 duration: "Nov 2024"
 position: "Honorary Mention - Team QSentinel"
 location: "IEEE ComSoc Student Competition 2024"

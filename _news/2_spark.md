@@ -2,6 +2,7 @@
 layout: swiss-news
 date: 2024-09-28 01:26:00+0530
 related_posts: false
+award: true # listed under News, not Experience
 duration: "Sep 2024"
 position: "Winner - Team EcoNova"
 location: "Spark Challenge 2024, UoM"
