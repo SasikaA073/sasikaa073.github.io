@@ -12,7 +12,7 @@ place: Singapore
 advisor_section: "Advisor: <a href='https://scholar.google.com/citations?user=a0YC5VAAAAAJ&hl=en'>Prof. Archan Misra</a>, with <a href='https://scholar.google.com/citations?user=WK3bdIwAAAAJ&hl=en'>Dr. Dulanga Weerakoon</a>"
 
 work:
-  - "Worked on adapting compact vision-language models for embodied AI, including an edge inference demo on HoloLens 2 and Jetson Orin Nano. Led to FreqPAC (under review)."
+  - "Worked on adapting compact vision-language models for embodied AI, including an edge inference demo on HoloLens 2 and Jetson Orin Nano. Led to FreqPAC (manuscript in preparation)."
 
 dedicated: false
 ---
