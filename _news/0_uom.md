@@ -9,7 +9,7 @@ org: uom
 org_name: "University of Moratuwa"
 place: Sri Lanka
 work:
-  - "First Class Division"
+  - "Grade: First Class Division"
 
 dedicated: false
 kind: education
