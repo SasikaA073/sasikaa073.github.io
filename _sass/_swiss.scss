@@ -1159,6 +1159,17 @@ html[data-theme="dark"] .swiss-theme-toggle {
             color: var(--swiss-text);
         }
     }
+
+    // People's names: same dotted style as the advisor line
+    a.swiss-person {
+        color: inherit;
+        text-decoration: underline dotted;
+        text-underline-offset: 3px;
+
+        &:hover {
+            color: var(--swiss-primary);
+        }
+    }
 }
 
 // ============================================
