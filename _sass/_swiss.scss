@@ -1072,12 +1072,18 @@ html[data-theme="dark"] .swiss-theme-toggle {
 }
 
 .swiss-exp-subhead {
-    margin: 1rem 0 2rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
+    margin: 3rem 0 1.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--swiss-border);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--swiss-muted);
+    color: var(--swiss-primary);
+}
+
+.swiss-exp-subhead-first {
+    margin-top: 0;
 }
 
 // News: date column plus one-line updates, newest first

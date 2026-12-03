@@ -154,12 +154,23 @@ layout: swiss-base
             <div class="swiss-section-grid">
                 <h2 class="swiss-section-title">Experience</h2>
                 <div>
-                {% assign roles = site.news | where_exp: 'item', 'item.award != true' | where_exp: 'item', 'item.kind != "service"' | sort: 'date' | reverse %}
+                {% assign roles = site.news | where_exp: 'item', 'item.award != true' | where_exp: 'item', 'item.kind != "service"' | where_exp: 'item', 'item.kind != "education"' | sort: 'date' | reverse %}
+                <h3 class="swiss-exp-subhead swiss-exp-subhead-first">Work</h3>
                 <div class="swiss-timeline">
                     {% for item in roles %}
                     {% include exp_item.liquid item=item current=forloop.first %}
                     {% endfor %}
                 </div>
+
+                {% assign education = site.news | where: 'kind', 'education' | sort: 'date' | reverse %}
+                {% if education.size > 0 %}
+                <h3 class="swiss-exp-subhead">Education</h3>
+                <div class="swiss-timeline">
+                    {% for item in education %}
+                    {% include exp_item.liquid item=item %}
+                    {% endfor %}
+                </div>
+                {% endif %}
 
                 {% assign service = site.news | where: 'kind', 'service' | sort: 'date' | reverse %}
                 {% if service.size > 0 %}
