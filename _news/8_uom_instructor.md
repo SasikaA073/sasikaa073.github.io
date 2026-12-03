@@ -3,7 +3,7 @@ layout: swiss-news
 date: 2026-07-01 08:30:00+0530
 related_posts: false
 duration: "Jul 2026 - Present"
-position: "Visiting Instructor (Part-time)"
+position: "Visiting Instructor"
 location: "University of Moratuwa"
 advisor_section: "Module coordinator: <a href='https://ranga.staff.uom.lk/'>Prof. Ranga Rodrigo</a>"
 work:
