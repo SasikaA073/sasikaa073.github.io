@@ -1687,6 +1687,27 @@ html[data-theme="dark"] .swiss-theme-toggle {
     font-style: italic;
 }
 
+.swiss-blog-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--swiss-muted);
+    border: 1px solid currentColor;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--swiss-text);
+        text-decoration: none;
+    }
+}
+
 .swiss-gallery-intro {
     font-size: 0.875rem;
     color: var(--swiss-muted);

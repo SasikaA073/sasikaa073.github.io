@@ -1,0 +1,61 @@
+# Browser-based editor for the blog, served at /admin/.
+# It can only touch the collections listed here: posts in _posts/ and images in
+# assets/img/blog/. Every save is a commit to `refactor`, which redeploys the site.
+backend:
+  name: github
+  repo: SasikaA073/sasikaa073.github.io
+  branch: refactor
+  commit_messages:
+    create: "Blog: add {{slug}}"
+    update: "Blog: update {{slug}}"
+    delete: "Blog: delete {{slug}}"
+    uploadMedia: "Blog: upload {{path}}"
+    deleteMedia: "Blog: delete {{path}}"
+
+site_url: https://sasikaa073.github.io/blog/
+display_url: https://sasikaa073.github.io/blog/
+logo_url: /assets/img/favicon.jpg
+
+media_folder: assets/img/blog
+public_folder: /assets/img/blog
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Post
+    folder: _posts
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: Drafts, field: published, pattern: false }
+      - { label: Published, field: published, pattern: true }
+    preview_path: "blog/{{year}}/{{slug}}/"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: date
+        label: Date
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+      - { name: description, label: Short description, widget: string, required: false }
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        hint: "e.g. deep-learning, computer-vision, photography, thoughts"
+      - name: categories
+        label: Category
+        widget: select
+        options: [article, thoughts]
+        multiple: false
+        required: false
+      - { name: published, label: Published (off = draft), widget: boolean, default: false }
+      - { name: featured, label: Pin to Featured, widget: boolean, default: false, required: false }
+      - { name: giscus_comments, label: Allow comments, widget: boolean, default: true }
+      - { name: layout, widget: hidden, default: swiss-post }
+      - { name: body, label: Body, widget: markdown }
