@@ -267,6 +267,10 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: "admin"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
