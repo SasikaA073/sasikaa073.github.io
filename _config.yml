@@ -233,6 +233,7 @@ exclude:
   - generate_icons.py
   - update_projects.py
   - reference_post_templates
+  - admin-src
   - reports
   - stitch_swiss_design_portfolio_landing_page_v1*
 
@@ -280,7 +281,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt"]
+  exclude: ["robots.txt", "admin/*"]
   uglifier_args:
     harmony: true
 
