@@ -5,6 +5,7 @@ backend:
   name: github
   repo: SasikaA073/sasikaa073.github.io
   branch: refactor
+  base_url: https://sveltia-cms-auth.sasikapamith2016.workers.dev
   commit_messages:
     create: "Blog: add {{slug}}"
     update: "Blog: update {{slug}}"
